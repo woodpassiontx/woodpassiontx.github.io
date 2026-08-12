@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[97367,["/_next/static/chunks/158myu8e_yme3.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"style":{"minHeight":"100vh","background":"#0b0b0b","color":"white","display":"flex","alignItems":"center","justifyContent":"center","textAlign":"center","fontFamily":"Arial, sans-serif","padding":"24px"},"children":["$","div",null,{"children":[["$","h1",null,{"style":{"fontSize":"48px","marginBottom":"16px"},"children":["WOODPASSION",["$","span",null,{"style":{"color":"#f47a00"},"children":"TX"}]]}],["$","h2",null,{"children":"Website Construction Area 🚧"}],["$","p",null,{"style":{"color":"#aaa","marginTop":"16px"},"children":"You're getting an early look while we build."}],["$","a",null,{"href":"/go","style":{"display":"inline-block","marginTop":"30px","color":"#f47a00","fontWeight":"bold","textDecoration":"none"},"children":"← Back"}]]}]}],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"4rkH59xhoRJY03u6VeqTT"}
+4:null

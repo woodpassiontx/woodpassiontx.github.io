@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[97367,["/_next/static/chunks/158myu8e_yme3.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+:HL["/woodpassiontx-businesscard.png","image"]
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"style":{"minHeight":"100vh","background":"#0b0b0b","color":"white","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center","padding":"24px","fontFamily":"Arial, sans-serif"},"children":[["$","h1",null,{"style":{"marginBottom":"20px","textAlign":"center"},"children":["WOODPASSION",["$","span",null,{"style":{"color":"#f47a00"},"children":"TX"}]]}],["$","img",null,{"src":"/woodpassiontx-businesscard.png","alt":"WOODPASSIONTX Business Card","style":{"width":"100%","maxWidth":"1000px","height":"auto","borderRadius":"12px"}}],["$","a",null,{"href":"/go","style":{"marginTop":"28px","color":"#f47a00","textDecoration":"none","fontWeight":"bold"},"children":"← Back"}]]}],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"4rkH59xhoRJY03u6VeqTT"}
+4:null
