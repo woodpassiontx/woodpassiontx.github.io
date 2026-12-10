@@ -122,24 +122,24 @@
     <svg id="t90Svg" viewBox="0 0 340 170" preserveAspectRatio="xMidYMid meet"></svg>
     <div class="bar"><span>1. Lo que conoces</span></div>
     <div class="card">
-      <div class="lab">Elige dos datos<span class="sub">Con la base y la altura te doy la hipotenusa</span></div>
+      <div class="lab">Elige dos datos<span class="sub">Pon el largo y el ancho y te doy la diagonal</span></div>
       <select id="mMode">
-        <option value="XY">Base y altura → hipotenusa</option>
-        <option value="XT">Base y ángulo θ</option>
-        <option value="YT">Altura y ángulo θ</option>
-        <option value="XR">Base e hipotenusa</option>
-        <option value="YR">Altura e hipotenusa</option>
+        <option value="XY">Largo y ancho → diagonal</option>
+        <option value="XT">Largo y ángulo θ</option>
+        <option value="YT">Ancho y ángulo θ</option>
+        <option value="XR">Largo y diagonal</option>
+        <option value="YR">Ancho y diagonal</option>
       </select>
-      <div class="row"><div class="lab" id="mL1">Base (cateto adyacente)</div><input type="text" id="m1" value="100'" inputmode="text"></div>
-      <div class="row"><div class="lab" id="mL2">Altura (cateto opuesto)</div><input type="text" id="m2" value="50'" inputmode="text"></div>
+      <div class="row"><div class="lab" id="mL1">Largo</div><input type="text" id="m1" value="100'" inputmode="text"></div>
+      <div class="row"><div class="lab" id="mL2">Ancho</div><input type="text" id="m2" value="50'" inputmode="text"></div>
       <div class="err" id="mErr"></div>
     </div>
     <div class="bar"><span>2. Resultados</span></div>
     <div class="card">
       <div class="grid">
-        <div class="res"><div class="rt">Base (adyacente)</div><div class="rv" id="oX">—</div><div class="rs" id="oXs"></div></div>
-        <div class="res"><div class="rt">Altura (opuesto)</div><div class="rv" id="oY">—</div><div class="rs" id="oYs"></div></div>
-        <div class="res hl"><div class="rt">Hipotenusa</div><div class="rv" id="oR">—</div><div class="rs" id="oRs"></div></div>
+        <div class="res"><div class="rt">Largo (X)</div><div class="rv" id="oX">—</div><div class="rs" id="oXs"></div></div>
+        <div class="res"><div class="rt">Ancho (Y)</div><div class="rv" id="oY">—</div><div class="rs" id="oYs"></div></div>
+        <div class="res hl"><div class="rt">Diagonal (hipotenusa)</div><div class="rv" id="oR">—</div><div class="rs" id="oRs"></div></div>
         <div class="res hl"><div class="rt">Ángulo θ</div><div class="rv" id="oT">—</div><div class="rs" id="oP"></div></div>
         <div class="res full"><div class="rt">Área del triángulo</div><div class="rv" id="oAr">—</div></div>
       </div>
@@ -268,7 +268,7 @@ function draw345(on) {
 }
 
 /* ---------- 3. triángulo 90° ---------- */
-var LABELS = { XY: ["Base (cateto adyacente)", "Altura (cateto opuesto)"], XT: ["Base (cateto adyacente)", "θ (grados)"], YT: ["Altura (cateto opuesto)", "θ (grados)"], XR: ["Base (cateto adyacente)", "Hipotenusa"], YR: ["Altura (cateto opuesto)", "Hipotenusa"] };
+var LABELS = { XY: ["Largo", "Ancho"], XT: ["Largo", "θ (grados)"], YT: ["Ancho", "θ (grados)"], XR: ["Largo", "Diagonal (hipotenusa)"], YR: ["Ancho", "Diagonal (hipotenusa)"] };
 function calcTri() {
   var mode = $("mMode").value; setT("mL1", LABELS[mode][0]); setT("mL2", LABELS[mode][1]);
   var a = parseImperial($("m1").value), b = $("m2").value, err = "", X, Y, R, T;
@@ -276,8 +276,8 @@ function calcTri() {
   b = isAngle ? parseFloat(String(b).replace(",", ".")) : parseImperial(b);
   if (!(a > 0) || !(b > 0)) err = "Escribe los dos datos";
   else if (isAngle && b >= 90) err = "El ángulo debe ser menor de 90°";
-  else if (mode === "XR" && b <= a) err = "R debe ser mayor que X";
-  else if (mode === "YR" && b <= a) err = "R debe ser mayor que Y";
+  else if (mode === "XR" && b <= a) err = "La diagonal debe ser mayor que el largo";
+  else if (mode === "YR" && b <= a) err = "La diagonal debe ser mayor que el ancho";
   setT("mErr", err);
   if (err) { ["oX", "oY", "oR", "oT", "oAr"].forEach(function (i) { setT(i, "—"); }); ["oXs", "oYs", "oRs", "oP"].forEach(function (i) { setT(i, ""); }); drawTri(0); lastCopy = ""; return; }
   var rad = Math.PI / 180;
@@ -290,7 +290,7 @@ function calcTri() {
   setT("oT", T.toFixed(2) + "°"); setT("oP", "Pitch " + (Math.tan(T * rad) * 12).toFixed(2) + "/12");
   var area = X * Y / 2 / 144; setT("oAr", area.toFixed(2) + " ft²");
   drawTri(1);
-  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\nTriángulo 90°\nX: " + fmtFt(X) + "\nY: " + fmtFt(Y) + "\nR: " + fmtFt(R) + " (" + fmtIn(R) + ")\nθ: " + T.toFixed(2) + "°\nÁrea: " + area.toFixed(2) + " ft²";
+  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\nTriángulo 90°\nLargo: " + fmtFt(X) + "\nAncho: " + fmtFt(Y) + "\nDiagonal: " + fmtFt(R) + " (" + fmtIn(R) + ")\nθ: " + T.toFixed(2) + "°\nÁrea: " + area.toFixed(2) + " ft²";
 }
 function drawTri(on) {
   var s = $("t90Svg");
