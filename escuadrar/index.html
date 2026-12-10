@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Escuadrar">
+<meta name="theme-color" content="#14100d">
+<title>ADA CORE/OS | WoodPassionTX — Módulo//:>Escuadrar</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Calculadora para escuadrar un área de obra. Da la diagonal que deben medir dos esquinas opuestas, revisa si un rectángulo está a escuadra, calcula la escuadra 3-4-5 y resuelve un triángulo de 90 grados. Estilo oscuro en tonos madera y dorado.">
+<style>
+  :root{--bg:#14100d;--panel:#1e1813;--card:#282019;--input:#17120e;--gold:#d49a42;--amber:#b87324;--cream:#f4ece1;--muted:#a69583;--green:#22c55e;--red:#ef6a4a;--border:#3d3024}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--cream);line-height:1.4;padding-bottom:40px}
+  .brand-header{background:linear-gradient(135deg,#1b140f 0%,#2a1f16 60%,#19130e 100%);border-bottom:2px solid var(--gold);padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+  .ada-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .ada-tag{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--green);background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 6px var(--green)}
+  .brand-title{font-size:18px;font-weight:800;color:var(--gold);margin:4px 0 2px}
+  .brand-module{font-family:ui-monospace,Menlo,monospace;color:var(--cream);font-weight:600;font-size:14px}
+  .brand-author{font-size:12px;color:var(--muted)}
+  .container{max-width:720px;margin:0 auto;padding:14px}
+  .tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .tab{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);border:0;background:transparent;cursor:pointer}
+  .tab.on{background:var(--gold);color:#14100d}
+  .panel{display:none}.panel.on{display:block}
+  .bar{background:linear-gradient(90deg,var(--amber),#7c4912);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .card{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:12px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(61,48,36,.6);gap:10px}
+  .row:last-child{border-bottom:none}
+  .lab{font-size:14px;font-weight:600}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  input[type=text],select{background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:9px 10px;border-radius:8px;font-size:16px;font-weight:700;width:150px;text-align:right;outline:none}
+  select{text-align:left;width:100%;margin-top:6px}
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .res{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 10px}
+  .res.hl{border-left-color:var(--green);background:rgba(34,197,94,.08)}
+  .res.full{grid-column:1/-1}
+  .rt{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .rv{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .res.hl .rv{color:var(--green)}
+  .rs{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+  .verdict{border-radius:10px;padding:12px;font-weight:800;font-size:15px;margin-bottom:10px;text-align:center;border:1px solid var(--border);background:var(--card);color:var(--muted)}
+  .verdict.ok{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+  .verdict.bad{background:rgba(239,106,74,.14);border-color:var(--red);color:var(--red)}
+  .verdict small{display:block;font-weight:600;font-size:12px;margin-top:4px;color:var(--cream)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{flex:1;min-width:70px;background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 4px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+  .btn{width:100%;background:var(--gold);color:#14100d;border:0;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer}
+  svg{width:100%;height:170px;display:block;background:#090706;border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
+  .note{font-size:12px;color:var(--muted);padding:2px 2px 0}
+  .err{color:var(--red);font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="brand-header">
+  <div class="ada-top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO ESCUADRAR</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">Módulo//:&gt;Escuadrar</span></div>
+  <div class="brand-author">por: Carlos A. Carranco</div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab on" data-p="tri90" type="button">Triángulo 90°</button>
+    <button class="tab" data-p="rect" type="button">Rectángulo</button>
+    <button class="tab" data-p="tri345" type="button">3-4-5</button>
+  </div>
+
+  <!-- 1. RECTÁNGULO -->
+  <div class="panel" id="p-rect">
+    <svg id="rectSvg" viewBox="0 0 340 170" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="bar"><span>1. Medidas del área</span><span style="font-size:11px">Ej: 12' o 144</span></div>
+    <div class="card">
+      <div class="row"><div class="lab">Largo<span class="sub">Pulgadas o pies + pulgadas</span></div><input type="text" id="rL" value="16'" inputmode="text"></div>
+      <div class="row"><div class="lab">Ancho<span class="sub">Pulgadas o pies + pulgadas</span></div><input type="text" id="rA" value="12'" inputmode="text"></div>
+      <div class="row" style="flex-direction:column;align-items:stretch"><div class="lab">Tolerancia</div>
+        <select id="rTol"><option value="0.0625">1/16" (muy fino)</option><option value="0.125" selected>1/8" (carpintería)</option><option value="0.25">1/4" (cimientos / concreto)</option><option value="0.5">1/2" (rústico)</option></select></div>
+    </div>
+
+    <div class="bar"><span>2. La diagonal debe medir</span></div>
+    <div class="card">
+      <div class="grid"><div class="res hl full"><div class="rt">Diagonal exacta (las dos iguales)</div><div class="rv" id="rDiag">—</div><div class="rs" id="rDiagSub"></div></div></div>
+      <div class="note">Mide de esquina a esquina las dos diagonales. Si las dos dan esta medida, está a escuadra.</div>
+    </div>
+
+    <div class="bar"><span>3. Revisar lo que mediste</span></div>
+    <div class="card">
+      <div class="row"><div class="lab">Diagonal 1 medida<span class="sub">Esquina A → esquina C</span></div><input type="text" id="rD1" placeholder="vacío" inputmode="text"></div>
+      <div class="row"><div class="lab">Diagonal 2 medida<span class="sub">Esquina B → esquina D</span></div><input type="text" id="rD2" placeholder="vacío" inputmode="text"></div>
+      <div class="verdict" id="rVerdict">Escribe lo que mediste</div>
+    </div>
+  </div>
+
+  <!-- 2. 3-4-5 -->
+  <div class="panel" id="p-tri345">
+    <svg id="t345Svg" viewBox="0 0 340 170" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="bar"><span>1. Lado A (sobre la línea)</span></div>
+    <div class="card">
+      <div class="row"><div class="lab">Lado A<span class="sub">Mientras más grande, más exacto</span></div><input type="text" id="tA" value="6'" inputmode="text"></div>
+      <div class="chips">
+        <div class="chip" data-a="3'">3-4-5</div><div class="chip" data-a="6'">6-8-10</div><div class="chip" data-a="9'">9-12-15</div><div class="chip" data-a="12'">12-16-20</div>
+      </div>
+    </div>
+    <div class="bar"><span>2. Marcas</span></div>
+    <div class="card">
+      <div class="grid">
+        <div class="res"><div class="rt">Lado A (línea 1)</div><div class="rv" id="tAo">—</div></div>
+        <div class="res"><div class="rt">Lado B (línea 2, a 90°)</div><div class="rv" id="tBo">—</div></div>
+        <div class="res hl full"><div class="rt">Diagonal entre las marcas</div><div class="rv" id="tCo">—</div><div class="rs" id="tCs"></div></div>
+      </div>
+      <div class="note">Marca A desde la esquina por un lado y B por el otro. Mueve la línea 2 hasta que la diagonal entre las dos marcas dé la medida verde.</div>
+    </div>
+  </div>
+
+  <!-- 3. TRIÁNGULO 90 -->
+  <div class="panel on" id="p-tri90">
+    <svg id="t90Svg" viewBox="0 0 340 170" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="bar"><span>1. Lo que conoces</span></div>
+    <div class="card">
+      <div class="lab">Elige dos datos<span class="sub">Con la base y la altura te doy la hipotenusa</span></div>
+      <select id="mMode">
+        <option value="XY">Base y altura → hipotenusa</option>
+        <option value="XT">Base y ángulo θ</option>
+        <option value="YT">Altura y ángulo θ</option>
+        <option value="XR">Base e hipotenusa</option>
+        <option value="YR">Altura e hipotenusa</option>
+      </select>
+      <div class="row"><div class="lab" id="mL1">Base (cateto adyacente)</div><input type="text" id="m1" value="100'" inputmode="text"></div>
+      <div class="row"><div class="lab" id="mL2">Altura (cateto opuesto)</div><input type="text" id="m2" value="50'" inputmode="text"></div>
+      <div class="err" id="mErr"></div>
+    </div>
+    <div class="bar"><span>2. Resultados</span></div>
+    <div class="card">
+      <div class="grid">
+        <div class="res"><div class="rt">Base (adyacente)</div><div class="rv" id="oX">—</div><div class="rs" id="oXs"></div></div>
+        <div class="res"><div class="rt">Altura (opuesto)</div><div class="rv" id="oY">—</div><div class="rs" id="oYs"></div></div>
+        <div class="res hl"><div class="rt">Hipotenusa</div><div class="rv" id="oR">—</div><div class="rs" id="oRs"></div></div>
+        <div class="res hl"><div class="rt">Ángulo θ</div><div class="rv" id="oT">—</div><div class="rs" id="oP"></div></div>
+        <div class="res full"><div class="rt">Área del triángulo</div><div class="rv" id="oAr">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" id="copyBtn" type="button">📋 Copiar Resumen</button>
+</div>
+
+<script>
+var lastCopy = "";
+
+/* ---------- medidas ---------- */
+function parseImperial(str) {
+  if (typeof str === "number") return str;
+  if (!str) return NaN;
+  var s = String(str).toLowerCase()
+    .replace(/[’′‘`]/g, "'").replace(/[”″“]/g, '"').replace(/,/g, ".")
+    .replace(/\b(feet|foot|ft|pies|pie)\b\.?/g, "'")
+    .replace(/\b(inches|inch|in|pulgadas|pulgada|pulg)\b\.?/g, '"')
+    .replace(/"/g, " ").trim();
+  if (!s) return NaN;
+  var feet = 0, rest = s, p = s.indexOf("'");
+  if (p !== -1) { feet = parseFloat(s.slice(0, p)) || 0; rest = s.slice(p + 1); }
+  rest = rest.replace(/^[\s\-]+/, "").replace(/(\d)\s*-\s*(\d+\s*\/)/g, "$1 $2").trim();
+  var inches = 0, t = rest ? rest.split(/\s+/) : [];
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].indexOf("/") !== -1) {
+      var f = t[i].split("/"), n = parseFloat(f[0]), d = parseFloat(f[1]);
+      if (d && !isNaN(n)) inches += n / d;
+    } else { var v = parseFloat(t[i]); if (!isNaN(v)) inches += v; }
+  }
+  return feet * 12 + inches;
+}
+function gcd(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+function parts(inch, d) {
+  d = d || 16;
+  var neg = inch < 0, u = Math.round(Math.abs(inch) * d), whole = Math.floor(u / d), r = u % d, f = "";
+  if (r) { var g = gcd(r, d); f = (r / g) + "/" + (d / g); }
+  return { neg: neg, whole: whole, f: f };
+}
+function fmtFt(inch) {
+  var p = parts(inch), ft = Math.floor(p.whole / 12), i = p.whole % 12;
+  return (p.neg ? "-" : "") + ft + "' " + i + (p.f ? " " + p.f : "") + '"';
+}
+function fmtIn(inch) {
+  var p = parts(inch);
+  return (p.neg ? "-" : "") + p.whole + (p.f ? " " + p.f : "") + '"';
+}
+function $(id) { return document.getElementById(id); }
+function setT(id, t) { $(id).textContent = t; }
+
+/* ---------- 1. rectángulo ---------- */
+function calcRect() {
+  var L = parseImperial($("rL").value), A = parseImperial($("rA").value), tol = parseFloat($("rTol").value);
+  var v = $("rVerdict"); v.className = "verdict";
+  if (!(L > 0) || !(A > 0)) {
+    setT("rDiag", "—"); setT("rDiagSub", ""); v.textContent = "Escribe largo y ancho"; drawRect(0, 0); lastCopy = ""; return;
+  }
+  var D = Math.sqrt(L * L + A * A);
+  setT("rDiag", fmtFt(D)); setT("rDiagSub", fmtIn(D) + "  (" + D.toFixed(3) + '")');
+  var d1 = parseImperial($("rD1").value), d2 = parseImperial($("rD2").value);
+  var h1 = d1 > 0, h2 = d2 > 0, msg = "", sub = "", cls = "";
+  if (!h1 && !h2) { msg = "Escribe lo que mediste"; }
+  else if (h1 && h2) {
+    var diff = Math.abs(d1 - d2), avg = (d1 + d2) / 2;
+    if (Math.abs(avg - D) > Math.max(tol * 2, 0.25)) {
+      cls = "bad"; msg = "✗ Revisa las medidas";
+      sub = "Las diagonales no cuadran con el largo y el ancho. Vuelve a medir los lados.";
+    } else if (diff <= tol + 1e-9) {
+      cls = "ok"; msg = "✓ A ESCUADRA"; sub = "Diferencia entre diagonales: " + fmtIn(diff);
+    } else {
+      cls = "bad"; msg = "✗ FUERA DE ESCUADRA por " + fmtIn(diff);
+      var big = d1 > d2 ? "1" : "2";
+      sub = "La diagonal " + big + " es la más larga. Acerca las esquinas de la diagonal " + big + " o abre las de la otra, hasta que las dos igualen (" + fmtFt(D) + ").";
+    }
+  } else {
+    var d = h1 ? d1 : d2, n = h1 ? "1" : "2", e = d - D;
+    if (Math.abs(e) <= tol + 1e-9) { cls = "ok"; msg = "✓ Diagonal " + n + " correcta"; sub = "Falta medir la otra para confirmar."; }
+    else { cls = "bad"; msg = "Diagonal " + n + ": " + (e > 0 ? "larga" : "corta") + " por " + fmtIn(Math.abs(e)); sub = "Debe medir " + fmtFt(D) + "."; }
+  }
+  v.className = "verdict " + cls; v.innerHTML = msg + (sub ? "<small>" + sub + "</small>" : "");
+  drawRect(L, A);
+  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\n" +
+    "Área: " + fmtFt(L) + " × " + fmtFt(A) + "\nDiagonal exacta: " + fmtFt(D) + " (" + fmtIn(D) + ")\nTolerancia: " + fmtIn(tol) +
+    (h1 ? "\nDiagonal 1 medida: " + fmtFt(d1) : "") + (h2 ? "\nDiagonal 2 medida: " + fmtFt(d2) : "") +
+    "\nResultado: " + (msg.replace(/<[^>]+>/g, ""));
+}
+function drawRect(L, A) {
+  var s = $("rectSvg");
+  if (!(L > 0)) { s.innerHTML = ""; return; }
+  var W = 220, H = 100, r = L / A;
+  if (r >= 220 / 100) H = W / r; else W = H * r;
+  var x0 = 170 - W / 2, y0 = 85 - H / 2, x1 = x0 + W, y1 = y0 + H;
+  s.innerHTML =
+    '<polygon points="' + x0 + ',' + y0 + ' ' + x1 + ',' + y0 + ' ' + x1 + ',' + y1 + ' ' + x0 + ',' + y1 + '" fill="#3d3126" stroke="#d49a42" stroke-width="2"/>' +
+    '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4"/>' +
+    '<line x1="' + x1 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4"/>' +
+    '<text x="' + (x0 - 6) + '" y="' + (y0 - 6) + '" fill="#f4ece1" font-size="13" font-weight="bold" text-anchor="end">A</text>' +
+    '<text x="' + (x1 + 6) + '" y="' + (y0 - 6) + '" fill="#f4ece1" font-size="13" font-weight="bold">B</text>' +
+    '<text x="' + (x1 + 6) + '" y="' + (y1 + 14) + '" fill="#f4ece1" font-size="13" font-weight="bold">C</text>' +
+    '<text x="' + (x0 - 6) + '" y="' + (y1 + 14) + '" fill="#f4ece1" font-size="13" font-weight="bold" text-anchor="end">D</text>' +
+    '<text x="170" y="' + (y0 - 8) + '" fill="#d49a42" font-size="12" font-weight="bold" text-anchor="middle">' + fmtFt(L) + '</text>' +
+    '<text x="' + (x1 + 22) + '" y="' + (85 + 4) + '" fill="#d49a42" font-size="12" font-weight="bold">' + fmtFt(A) + '</text>' +
+    '<text x="170" y="86" fill="#22c55e" font-size="12" font-weight="bold" text-anchor="middle" style="paint-order:stroke;stroke:#090706;stroke-width:4px">diagonal</text>';
+}
+
+/* ---------- 2. 3-4-5 ---------- */
+function calc345() {
+  var a = parseImperial($("tA").value);
+  if (!(a > 0)) { ["tAo", "tBo", "tCo"].forEach(function (i) { setT(i, "—"); }); setT("tCs", ""); lastCopy = ""; draw345(0); return; }
+  var b = a * 4 / 3, c = a * 5 / 3;
+  setT("tAo", fmtFt(a)); setT("tBo", fmtFt(b)); setT("tCo", fmtFt(c)); setT("tCs", fmtIn(c));
+  draw345(1);
+  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\nEscuadra 3-4-5\nLado A: " + fmtFt(a) + "\nLado B: " + fmtFt(b) + "\nDiagonal: " + fmtFt(c) + " (" + fmtIn(c) + ")";
+}
+function draw345(on) {
+  var s = $("t345Svg");
+  if (!on) { s.innerHTML = ""; return; }
+  s.innerHTML =
+    '<polygon points="60,140 290,140 60,32" fill="#3d3126" stroke="#d49a42" stroke-width="2"/>' +
+    '<rect x="60" y="124" width="16" height="16" fill="none" stroke="#f4ece1" stroke-width="1.5"/>' +
+    '<text x="175" y="160" fill="#d49a42" font-size="13" font-weight="bold" text-anchor="middle">B (línea 2)</text>' +
+    '<text x="50" y="90" fill="#d49a42" font-size="13" font-weight="bold" text-anchor="end">A</text>' +
+    '<text x="190" y="78" fill="#22c55e" font-size="13" font-weight="bold">diagonal</text>';
+}
+
+/* ---------- 3. triángulo 90° ---------- */
+var LABELS = { XY: ["Base (cateto adyacente)", "Altura (cateto opuesto)"], XT: ["Base (cateto adyacente)", "θ (grados)"], YT: ["Altura (cateto opuesto)", "θ (grados)"], XR: ["Base (cateto adyacente)", "Hipotenusa"], YR: ["Altura (cateto opuesto)", "Hipotenusa"] };
+function calcTri() {
+  var mode = $("mMode").value; setT("mL1", LABELS[mode][0]); setT("mL2", LABELS[mode][1]);
+  var a = parseImperial($("m1").value), b = $("m2").value, err = "", X, Y, R, T;
+  var isAngle = mode === "XT" || mode === "YT";
+  b = isAngle ? parseFloat(String(b).replace(",", ".")) : parseImperial(b);
+  if (!(a > 0) || !(b > 0)) err = "Escribe los dos datos";
+  else if (isAngle && b >= 90) err = "El ángulo debe ser menor de 90°";
+  else if (mode === "XR" && b <= a) err = "R debe ser mayor que X";
+  else if (mode === "YR" && b <= a) err = "R debe ser mayor que Y";
+  setT("mErr", err);
+  if (err) { ["oX", "oY", "oR", "oT", "oAr"].forEach(function (i) { setT(i, "—"); }); ["oXs", "oYs", "oRs", "oP"].forEach(function (i) { setT(i, ""); }); drawTri(0); lastCopy = ""; return; }
+  var rad = Math.PI / 180;
+  if (mode === "XY") { X = a; Y = b; R = Math.hypot(X, Y); T = Math.atan2(Y, X) / rad; }
+  if (mode === "XT") { X = a; T = b; Y = X * Math.tan(T * rad); R = X / Math.cos(T * rad); }
+  if (mode === "YT") { Y = a; T = b; X = Y / Math.tan(T * rad); R = Y / Math.sin(T * rad); }
+  if (mode === "XR") { X = a; R = b; Y = Math.sqrt(R * R - X * X); T = Math.acos(X / R) / rad; }
+  if (mode === "YR") { Y = a; R = b; X = Math.sqrt(R * R - Y * Y); T = Math.asin(Y / R) / rad; }
+  setT("oX", fmtFt(X)); setT("oXs", fmtIn(X)); setT("oY", fmtFt(Y)); setT("oYs", fmtIn(Y)); setT("oR", fmtFt(R)); setT("oRs", fmtIn(R));
+  setT("oT", T.toFixed(2) + "°"); setT("oP", "Pitch " + (Math.tan(T * rad) * 12).toFixed(2) + "/12");
+  var area = X * Y / 2 / 144; setT("oAr", area.toFixed(2) + " ft²");
+  drawTri(1);
+  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\nTriángulo 90°\nX: " + fmtFt(X) + "\nY: " + fmtFt(Y) + "\nR: " + fmtFt(R) + " (" + fmtIn(R) + ")\nθ: " + T.toFixed(2) + "°\nÁrea: " + area.toFixed(2) + " ft²";
+}
+function drawTri(on) {
+  var s = $("t90Svg");
+  if (!on) { s.innerHTML = ""; return; }
+  s.innerHTML =
+    '<polygon points="40,140 290,140 290,40" fill="#3d3126" stroke="#d49a42" stroke-width="2"/>' +
+    '<line x1="40" y1="140" x2="290" y2="40" stroke="#ef6a4a" stroke-width="3"/>' +
+    '<line x1="40" y1="140" x2="290" y2="140" stroke="#22c55e" stroke-width="3"/>' +
+    '<line x1="290" y1="140" x2="290" y2="40" stroke="#6ec6ff" stroke-width="3"/>' +
+    '<rect x="274" y="124" width="16" height="16" fill="none" stroke="#f4ece1" stroke-width="1.5"/>' +
+    '<text x="165" y="160" fill="#22c55e" font-size="13" font-weight="bold" text-anchor="middle">X</text>' +
+    '<text x="306" y="95" fill="#6ec6ff" font-size="13" font-weight="bold">Y</text>' +
+    '<text x="150" y="86" fill="#ef6a4a" font-size="13" font-weight="bold">R</text>' +
+    '<text x="86" y="134" fill="#d49a42" font-size="13" font-weight="bold">θ</text>';
+}
+
+/* ---------- control ---------- */
+var current = "tri90";
+function showPanel(p) {
+  current = p;
+  ["rect", "tri345", "tri90"].forEach(function (k) { $("p-" + k).classList.toggle("on", k === p); });
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("on", tabs[i].getAttribute("data-p") === p);
+  run();
+}
+function run() { if (current === "rect") calcRect(); else if (current === "tri345") calc345(); else calcTri(); }
+
+function copiar() {
+  if (!lastCopy) return;
+  var done = function () { var b = $("copyBtn"), o = "📋 Copiar Resumen"; b.textContent = "✅ ¡Copiado!"; setTimeout(function () { b.textContent = o; }, 1600); };
+  var fb = function () {
+    try {
+      var ta = document.createElement("textarea"); ta.value = lastCopy; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e) {}
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastCopy).then(done, fb); else fb();
+}
+
+(function init() {
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener("click", function () { showPanel(this.getAttribute("data-p")); });
+  ["rL", "rA", "rD1", "rD2", "tA", "m1", "m2"].forEach(function (id) { $(id).addEventListener("input", run); });
+  ["rTol", "mMode"].forEach(function (id) { $(id).addEventListener("change", function () {
+    if (id === "mMode") { var m = $("mMode").value; if (m === "XT" || m === "YT") $("m2").value = "30"; else if (m === "XY") { $("m1").value = "100'"; $("m2").value = "50'"; } else { $("m1").value = "60'"; $("m2").value = "100'"; } }
+    run(); }); });
+  var chips = document.querySelectorAll(".chip");
+  for (var j = 0; j < chips.length; j++) chips[j].addEventListener("click", function () { $("tA").value = this.getAttribute("data-a"); run(); });
+  $("copyBtn").addEventListener("click", copiar);
+  run();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
