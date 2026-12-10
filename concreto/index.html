@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<!-- Woodie Concreto v6 — 2026-12-09 21:01 (America/Chicago) -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Woodie Concreto">
+<title>ADA CORE/OS | WoodPassionTX — Módulo//:>Woodie (Concreto)</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14100d">
+<style>
+  :root {
+    --bg-dark: #14100d;
+    --bg-panel: #1e1813;
+    --bg-card: #282019;
+    --bg-input: #17120e;
+    --wood-gold: #d49a42;
+    --wood-amber: #b87324;
+    --wood-cream: #f4ece1;
+    --wood-muted: #a69583;
+    --ada-green: #22c55e;
+    --ada-green-dim: rgba(34, 197, 94, 0.16);
+    --border-wood: #3d3024;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--wood-cream);
+    line-height: 1.4;
+    padding-bottom: 40px;
+  }
+
+  .brand-header {
+    background: linear-gradient(135deg, #1b140f 0%, #2a1f16 60%, #19130e 100%);
+    border-bottom: 2px solid var(--wood-gold);
+    padding: 16px 16px 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.65);
+  }
+
+  .ada-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .ada-tag {
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--ada-green);
+    background: var(--ada-green-dim);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background-color: var(--ada-green);
+    border-radius: 50%;
+    margin-right: 5px;
+    box-shadow: 0 0 6px var(--ada-green);
+  }
+
+  .brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--wood-gold);
+    letter-spacing: 0.3px;
+    margin: 4px 0 2px 0;
+  }
+
+  .brand-module {
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    color: var(--wood-cream);
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .brand-author {
+    font-size: 12px;
+    color: var(--wood-muted);
+    font-weight: 500;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .diagram-card {
+    background: #0e0b09;
+    border: 1px solid var(--border-wood);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 14px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+  }
+
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--wood-muted);
+    margin-bottom: 6px;
+    padding: 0 4px;
+  }
+
+  svg#slabDiagram {
+    width: 100%;
+    height: 175px;
+    display: block;
+    border-radius: 8px;
+    background: #090706;
+  }
+
+  .section-bar {
+    background: linear-gradient(90deg, var(--wood-amber), #7c4912);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 7px 12px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-wood);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(61, 48, 36, 0.6);
+    gap: 10px;
+  }
+
+  .input-row:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .input-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wood-cream);
+  }
+
+  .input-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--wood-muted);
+    font-weight: 400;
+  }
+
+  input[type="text"], input[type="number"] {
+    background: var(--bg-input);
+    border: 1.5px solid var(--wood-amber);
+    color: var(--wood-cream);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    width: 155px;
+    text-align: right;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: var(--ada-green);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+  }
+
+  .seg-group {
+    display: flex;
+    background: var(--bg-input);
+    border: 1px solid var(--border-wood);
+    border-radius: 8px;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .seg-option {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .seg-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    left: 0;
+    top: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .seg-option span {
+    display: block;
+    text-align: center;
+    padding: 10px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--wood-muted);
+    transition: all 0.15s;
+  }
+
+  .seg-option input[type="radio"]:checked + span {
+    background: var(--wood-gold);
+    color: #14100d;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .res-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-wood);
+    border-left: 3px solid var(--wood-gold);
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+
+  .res-box.highlight {
+    border-left-color: var(--ada-green);
+    background: rgba(34, 197, 94, 0.08);
+  }
+
+  .res-title {
+    font-size: 11px;
+    color: var(--wood-muted);
+    text-transform: uppercase;
+  }
+
+  .res-val {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--wood-cream);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .res-box.highlight .res-val {
+    color: var(--ada-green);
+  }
+
+  .res-subval {
+    font-size: 11px;
+    color: var(--wood-gold);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .action-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .btn-action {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--wood-gold);
+    color: var(--wood-gold);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn-action.primary {
+    background: var(--wood-gold);
+    color: #14100d;
+  }
+
+  .bag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bag-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border-wood);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .bag-row.active-bag {
+    background: rgba(34, 197, 94, 0.14);
+    border-color: var(--ada-green);
+  }
+
+  .bag-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--wood-gold);
+  }
+
+  .bag-row.active-bag .bag-title {
+    color: var(--ada-green);
+  }
+
+  .bag-sub {
+    font-size: 11px;
+    color: var(--wood-muted);
+  }
+
+  .bag-nums {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bag-main-num {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--wood-cream);
+  }
+
+  .bag-extra-num {
+    font-size: 11px;
+    color: var(--wood-gold);
+    font-weight: 600;
+  }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    .brand-header { position: static; background: #fff; color: #000; border-bottom: 2px solid #000; }
+    .brand-title, .brand-module, .brand-author, .ada-tag { color: #000 !important; }
+    .diagram-card, .card, .bag-row, .res-box { background: #fff !important; color: #000 !important; border-color: #999 !important; }
+    .res-val, .bag-title, .bag-main-num { color: #000 !important; }
+    .action-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="brand-header">
+  <div class="ada-top-bar">
+    <span class="ada-tag"><span class="status-dot"></span>ADA CORE/OS</span>
+    <span style="font-size:11px; color:var(--wood-muted); font-family:monospace;">MÓDULO CONCRETO</span>
+  </div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">Módulo//:&gt;Woodie</span></div>
+  <div class="brand-author">por: Carlos A. Carranco</div>
+</header>
+
+<div class="container">
+
+  <div class="diagram-card">
+    <div class="diagram-header">
+      <span>VISTA PREVIA DE LOSA / ELEMENTO</span>
+      <span id="diag-dim-badge" style="color:var(--wood-gold); font-weight:700;">48" × 48" × 4"</span>
+    </div>
+    <svg id="slabDiagram" viewBox="0 0 680 175" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <div class="section-bar">
+    <span>1. Dimensiones y Saco</span>
+    <span style="font-size:11px; opacity:0.9;">Ej: 48 o 4' 6"</span>
+  </div>
+  <div class="card">
+    <div class="input-row">
+      <div class="input-label">
+        Largo (Length)
+        <span class="input-sub">Pulgadas o pies + pulgadas (ej. 4' o 48)</span>
+      </div>
+      <input type="text" id="largo" value="48" inputmode="text" oninput="calcular()" onchange="calcular()">
+    </div>
+
+    <div class="input-row">
+      <div class="input-label">
+        Ancho (Width)
+        <span class="input-sub">Pulgadas o pies + pulgadas</span>
+      </div>
+      <input type="text" id="ancho" value="48" inputmode="text" oninput="calcular()" onchange="calcular()">
+    </div>
+
+    <div class="input-row">
+      <div class="input-label">
+        Grosor / Espesor (Thickness)
+        <span class="input-sub">Espesor en pulgadas (ej. 4 o 3 1/2)</span>
+      </div>
+      <input type="text" id="grosor" value="4" inputmode="text" oninput="calcular()" onchange="calcular()">
+    </div>
+
+    <div class="input-row">
+      <div class="input-label">
+        Cantidad de Piezas / Secciones
+        <span class="input-sub">Multiplicador para zapatas o losas iguales</span>
+      </div>
+      <input type="number" id="cantidad" value="1" min="1" max="500" step="1" inputmode="numeric" oninput="calcular()" onchange="calcular()">
+    </div>
+
+    <div class="input-row" style="flex-direction:column; align-items:flex-start;">
+      <div class="input-label">Presentación del Saco de Concreto</div>
+      <div class="seg-group" id="bagSizeGroup">
+        <label class="seg-option">
+          <input type="radio" name="bagRadio" value="50" data-yield="0.375" checked onclick="calcular()" onchange="calcular()">
+          <span>50 lb (0.375 ft³)</span>
+        </label>
+        <label class="seg-option">
+          <input type="radio" name="bagRadio" value="60" data-yield="0.45" onclick="calcular()" onchange="calcular()">
+          <span>60 lb (0.45 ft³)</span>
+        </label>
+        <label class="seg-option">
+          <input type="radio" name="bagRadio" value="80" data-yield="0.60" onclick="calcular()" onchange="calcular()">
+          <span>80 lb (0.60 ft³)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="input-row" style="flex-direction:column; align-items:flex-start;">
+      <div class="input-label">Margen de Desperdicio (Waste)</div>
+      <div class="seg-group" id="wasteGroup">
+        <label class="seg-option">
+          <input type="radio" name="wasteRadio" value="0" onclick="calcular()" onchange="calcular()">
+          <span>0% (Exacto)</span>
+        </label>
+        <label class="seg-option">
+          <input type="radio" name="wasteRadio" value="0.05" onclick="calcular()" onchange="calcular()">
+          <span>+5%</span>
+        </label>
+        <label class="seg-option">
+          <input type="radio" name="wasteRadio" value="0.10" checked onclick="calcular()" onchange="calcular()">
+          <span>+10% (Rec.)</span>
+        </label>
+        <label class="seg-option">
+          <input type="radio" name="wasteRadio" value="0.15" onclick="calcular()" onchange="calcular()">
+          <span>+15%</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-bar">
+    <span>2. Resultados de Concreto</span>
+    <span id="bagBadge" style="font-size:11px;">SACO 50 LB</span>
+  </div>
+  <div class="card">
+    <div class="results-grid">
+      <div class="res-box highlight">
+        <div class="res-title">Sacos Necesarios</div>
+        <div class="res-val" id="sacosTotal">15 sacos</div>
+        <div class="res-subval" id="exactoSub">Exacto: 14.22 sacos</div>
+      </div>
+      <div class="res-box">
+        <div class="res-title" id="extraTitle">Con +10% Desperdicio</div>
+        <div class="res-val" id="sacosExtra">16 sacos</div>
+        <div class="res-subval" id="pesoTotalSub">Peso aprox: 800 lb</div>
+      </div>
+      <div class="res-box">
+        <div class="res-title">Volumen Total</div>
+        <div class="res-val" id="piesCubicos">5.33 ft³</div>
+        <div class="res-subval" id="yardasSub">0.20 yd³ (Yardas cúbicas)</div>
+      </div>
+      <div class="res-box">
+        <div class="res-title">Área Superficial</div>
+        <div class="res-val" id="areaSqFt">16.00 ft²</div>
+        <div class="res-subval" id="aguaSub">Agua aprox: ~32.0 qt (8.0 gal)</div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn-action primary" id="copyBtn" onclick="copiarResumen()">📋 Copiar Resumen</button>
+      <button type="button" class="btn-action" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+  </div>
+
+  <div class="section-bar">
+    <span>3. Comparativa Rápida por Saco</span>
+    <span style="font-size:11px;">Toca para seleccionar</span>
+  </div>
+  <div class="card">
+    <div id="comparisonList" class="bag-list"></div>
+  </div>
+
+</div>
+
+<script>
+var lastCopyText = "";
+
+function getSelectedBag() {
+  var radios = document.getElementsByName("bagRadio");
+  for (var i = 0; i < radios.length; i++) {
+    if (radios[i].checked) {
+      return {
+        lb: parseInt(radios[i].value, 10),
+        yld: parseFloat(radios[i].getAttribute("data-yield"))
+      };
+    }
+  }
+  return { lb: 50, yld: 0.375 };
+}
+
+function getSelectedWaste() {
+  var radios = document.getElementsByName("wasteRadio");
+  for (var i = 0; i < radios.length; i++) {
+    if (radios[i].checked) {
+      return parseFloat(radios[i].value);
+    }
+  }
+  return 0.10;
+}
+
+function selectBagByLb(lb) {
+  var radios = document.getElementsByName("bagRadio");
+  for (var i = 0; i < radios.length; i++) {
+    if (parseInt(radios[i].value, 10) === lb) {
+      radios[i].checked = true;
+    }
+  }
+  calcular();
+}
+
+function parseImperial(str) {
+  if (typeof str === "number") return str;
+  if (!str) return 0;
+  var s = String(str).toLowerCase()
+    .replace(/[’′‘`]/g, "'")
+    .replace(/[”″“]/g, '"')
+    .replace(/,/g, ".")
+    .replace(/\b(feet|foot|ft|pies|pie)\b\.?/g, "'")
+    .replace(/\b(inches|inch|in|pulgadas|pulgada|pulg)\b\.?/g, '"')
+    .replace(/"/g, " ")
+    .trim();
+  if (!s) return 0;
+
+  var feet = 0;
+  var rest = s;
+  var p = s.indexOf("'");
+  if (p !== -1) {
+    feet = parseFloat(s.slice(0, p)) || 0;
+    rest = s.slice(p + 1);
+  }
+  // 4'-6"  y  3-1/2  -> espacio
+  rest = rest.replace(/^[\s\-]+/, "").replace(/(\d)\s*-\s*(\d+\s*\/)/g, "$1 $2");
+
+  var inches = 0;
+  var tokens = rest.split(/\s+/);
+  for (var i = 0; i < tokens.length; i++) {
+    var t = tokens[i];
+    if (!t) continue;
+    if (t.indexOf("/") !== -1) {
+      var frac = t.split("/");
+      var num = parseFloat(frac[0]);
+      var den = parseFloat(frac[1]);
+      if (den && !isNaN(num)) inches += num / den;
+    } else {
+      var v = parseFloat(t);
+      if (!isNaN(v)) inches += v;
+    }
+  }
+  return feet * 12 + inches;
+}
+
+function fmt(n) { return String(Math.round(n * 100) / 100); }
+
+function calcular() {
+  var bag = getSelectedBag();
+  var wastePct = getSelectedWaste();
+
+  var l = parseImperial(document.getElementById("largo").value);
+  var a = parseImperial(document.getElementById("ancho").value);
+  var g = parseImperial(document.getElementById("grosor").value);
+  var qty = Math.max(1, parseInt(document.getElementById("cantidad").value, 10) || 1);
+
+  var cuFtSingle = (l * a * g) / 1728;
+  var cuFt = cuFtSingle * qty;
+  var cuYd = cuFt / 27;
+  var sqFt = ((l * a) / 144) * qty;
+
+  var exacto = cuFt / bag.yld;
+  var redondeado = Math.ceil(exacto - 1e-9);
+  var conExtra = Math.ceil((exacto * (1 + wastePct)) - 1e-9);
+
+  var totalLbs = conExtra * bag.lb;
+  var qtPerBag = bag.lb === 50 ? 2.0 : (bag.lb === 60 ? 2.5 : 3.0);
+  var totalQt = (conExtra * qtPerBag).toFixed(1);
+
+  document.getElementById("bagBadge").textContent = "SACO " + bag.lb + " LB (" + bag.yld + " FT³)";
+  document.getElementById("sacosTotal").textContent = redondeado + (redondeado === 1 ? " saco" : " sacos");
+  document.getElementById("exactoSub").textContent = "Exacto: " + exacto.toFixed(2) + " sacos";
+
+  var pctLabel = Math.round(wastePct * 100);
+  document.getElementById("extraTitle").textContent = pctLabel > 0 ? ("Con +" + pctLabel + "% Desperdicio") : "Sin Desperdicio Extra";
+  document.getElementById("sacosExtra").textContent = conExtra + (conExtra === 1 ? " saco" : " sacos");
+  document.getElementById("pesoTotalSub").textContent = "Peso total (" + conExtra + " sacos): " + totalLbs.toLocaleString() + " lb";
+
+  document.getElementById("piesCubicos").textContent = cuFt.toFixed(2) + " ft³";
+  document.getElementById("yardasSub").textContent = cuYd.toFixed(2) + " yd³ (Yardas cúbicas)";
+
+  document.getElementById("areaSqFt").textContent = sqFt.toFixed(2) + " ft²";
+  document.getElementById("aguaSub").textContent = "Agua aprox: ~" + totalQt + " qt (" + (totalQt * 0.25).toFixed(1) + " gal)";
+
+  var qtyTag = qty > 1 ? (" (×" + qty + ")") : "";
+  document.getElementById("diag-dim-badge").textContent = fmt(l) + '" × ' + fmt(a) + '" × ' + fmt(g) + '"' + qtyTag;
+
+  renderComparison(cuFt, bag.lb, wastePct);
+  renderDiagram(l, a, g, qty);
+
+  var nl = String.fromCharCode(10);
+  lastCopyText =
+    "ADA CORE/OS | WoodPassionTX - Módulo//:>Woodie" + nl +
+    "Autor: Carlos A. Carranco" + nl +
+    "Medidas: " + fmt(l) + '" × ' + fmt(a) + '" × ' + fmt(g) + '"' + qtyTag + nl +
+    "Volumen: " + cuFt.toFixed(2) + " ft³ (" + cuYd.toFixed(2) + " yd³)" + nl +
+    "Saco seleccionado: " + bag.lb + " lb (" + bag.yld + " ft³)" + nl +
+    "Sacos exactos: " + exacto.toFixed(2) + " -> " + redondeado + " sacos" + nl +
+    "Con +" + pctLabel + "% desperdicio: " + conExtra + " sacos (" + totalLbs + " lb)";
+}
+
+function renderComparison(cuFt, selectedLb, wastePct) {
+  var options = [
+    { lb: 50, y: 0.375, desc: "Saco ligero / manejo rápido" },
+    { lb: 60, y: 0.45,  desc: "Estándar residencial" },
+    { lb: 80, y: 0.60,  desc: "Alto rendimiento / losas grandes" }
+  ];
+
+  var list = document.getElementById("comparisonList");
+  list.innerHTML = "";
+
+  for (var i = 0; i < options.length; i++) {
+    var opt = options[i];
+    var ex = cuFt / opt.y;
+    var baseBags = Math.ceil(ex - 1e-9);
+    var wasteBags = Math.ceil((ex * (1 + wastePct)) - 1e-9);
+    var isSelected = opt.lb === selectedLb;
+
+    var row = document.createElement("div");
+    row.className = "bag-row" + (isSelected ? " active-bag" : "");
+    row.setAttribute("onclick", "selectBagByLb(" + opt.lb + ")");
+
+    row.innerHTML =
+      '<div>' +
+        '<div class="bag-title">Saco de ' + opt.lb + ' lb (' + opt.y + ' ft³)</div>' +
+        '<div class="bag-sub">' + opt.desc + '</div>' +
+      '</div>' +
+      '<div class="bag-nums">' +
+        '<div class="bag-main-num">' + baseBags + (baseBags === 1 ? ' saco' : ' sacos') + '</div>' +
+        '<div class="bag-extra-num">+' + Math.round(wastePct * 100) + '%: ' + wasteBags + ' (' + (wasteBags * opt.lb) + ' lb)</div>' +
+      '</div>';
+    list.appendChild(row);
+  }
+}
+
+function renderDiagram(l, a, g, qty) {
+  var svg = document.getElementById("slabDiagram");
+  var safeL = Math.max(l, 1);
+  var safeA = Math.max(a, 1);
+  var safeG = Math.max(g, 0.5);
+
+  var ratio = Math.min(Math.max(safeL / safeA, 0.45), 2.2);
+  var lenPx = 130 * Math.sqrt(ratio);
+  var widPx = 130 / Math.sqrt(ratio);
+  var thickPx = Math.min(Math.max((safeG / Math.max(safeL, safeA)) * 180, 12), 40);
+
+  var c = 0.866, s = 0.5;
+  var pTop = { x: 0, y: 0 };
+  var pRight = { x: lenPx * c, y: lenPx * s };
+  var pLeft = { x: -widPx * c, y: widPx * s };
+  var pBot = { x: pRight.x - widPx * c, y: pRight.y + widPx * s };
+  var bRight = { x: pRight.x, y: pRight.y + thickPx };
+  var bLeft = { x: pLeft.x, y: pLeft.y + thickPx };
+  var bBot = { x: pBot.x, y: pBot.y + thickPx };
+
+  var midL = { x: (pTop.x + pRight.x) / 2 + 10, y: (pTop.y + pRight.y) / 2 - 6 };
+  var midA = { x: (pTop.x + pLeft.x) / 2 - 10, y: (pTop.y + pLeft.y) / 2 - 6 };
+  var cen = { x: (pTop.x + pBot.x) / 2, y: (pTop.y + pBot.y) / 2 };
+
+  // El dibujo se ajusta solo al espacio: nunca se corta
+  var minX = midA.x - 80;
+  var maxX = Math.max(pRight.x + 80, midL.x + 80);
+  var minY = -20;
+  var maxY = pBot.y + thickPx + 10;
+  svg.setAttribute("viewBox", minX + " " + minY + " " + (maxX - minX) + " " + (maxY - minY));
+
+  var html = "";
+  html += '<polygon points="' + pLeft.x + ',' + pLeft.y + ' ' + pBot.x + ',' + pBot.y + ' ' + bBot.x + ',' + bBot.y + ' ' + bLeft.x + ',' + bLeft.y + '" fill="#5c4b3b" stroke="#d49a42" stroke-width="1.2"/>';
+  html += '<polygon points="' + pBot.x + ',' + pBot.y + ' ' + pRight.x + ',' + pRight.y + ' ' + bRight.x + ',' + bRight.y + ' ' + bBot.x + ',' + bBot.y + '" fill="#3d3126" stroke="#d49a42" stroke-width="1.2"/>';
+  html += '<polygon points="' + pTop.x + ',' + pTop.y + ' ' + pRight.x + ',' + pRight.y + ' ' + pBot.x + ',' + pBot.y + ' ' + pLeft.x + ',' + pLeft.y + '" fill="#8c7d6e" stroke="#f4ece1" stroke-width="1.4"/>';
+
+  html += '<circle cx="' + (cen.x - 10) + '" cy="' + (cen.y - 4) + '" r="1.5" fill="#d49a42" opacity="0.6"/>';
+  html += '<circle cx="' + (cen.x + 18) + '" cy="' + (cen.y + 3) + '" r="1.2" fill="#f4ece1" opacity="0.5"/>';
+  html += '<circle cx="' + (cen.x + 4) + '" cy="' + (cen.y - 12) + '" r="1.3" fill="#22c55e" opacity="0.5"/>';
+
+  html += '<text x="' + midL.x + '" y="' + midL.y + '" fill="#d49a42" font-size="13" font-weight="bold" text-anchor="start">L: ' + fmt(l) + '"</text>';
+  html += '<text x="' + midA.x + '" y="' + midA.y + '" fill="#d49a42" font-size="13" font-weight="bold" text-anchor="end">A: ' + fmt(a) + '"</text>';
+
+  html += '<line x1="' + (pRight.x + 10) + '" y1="' + pRight.y + '" x2="' + (bRight.x + 10) + '" y2="' + bRight.y + '" stroke="#22c55e" stroke-width="1.5"/>';
+  html += '<text x="' + (pRight.x + 16) + '" y="' + ((pRight.y + bRight.y) / 2 + 4) + '" fill="#22c55e" font-size="13" font-weight="bold">G: ' + fmt(g) + '"</text>';
+
+  if (qty > 1) {
+    html += '<rect x="' + (minX + 4) + '" y="' + (minY + 2) + '" width="104" height="24" rx="5" fill="#14100d" stroke="#22c55e" stroke-width="1"/>';
+    html += '<text x="' + (minX + 56) + '" y="' + (minY + 18) + '" fill="#22c55e" font-size="12" font-weight="bold" text-anchor="middle">× ' + qty + ' PIEZAS</text>';
+  }
+
+  svg.innerHTML = html;
+}
+
+function copiarResumen() {
+  if (!lastCopyText) return;
+  var fallback = function() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = lastCopyText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+    showCopied();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastCopyText).then(showCopied, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function showCopied() {
+  var btn = document.getElementById("copyBtn");
+  var orig = btn.textContent;
+  btn.textContent = "✅ ¡Resumen Copiado!";
+  setTimeout(function() { btn.textContent = orig; }, 1800);
+}
+
+calcular();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>

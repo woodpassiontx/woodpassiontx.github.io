@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<!-- Baluster Pro offline — 2026-12-09 21:20 (America/Chicago) -->
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Balaustres">
+  <meta name="theme-color" content="#14100d">
+  <title>ADA CORE/OS | WoodPassionTX — Módulo//:>Balaustres</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+  <meta name="claude:search" content="Calculadora de balaustres para barandales y escaleras. Se escribe la distancia, el ancho del balaustre y la inclinación, y muestra cuántos caben, el espacio libre y las marcas de centro con un dibujo interactivo. Estilo oscuro en tonos madera y dorado.">
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #eadfd2}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,Roboto,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SF Mono,Menlo,Consolas,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#a69583}input::placeholder,textarea::placeholder{opacity:1;color:#a69583}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-3{left:.75rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.top-0{top:0}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.col-span-5{grid-column:span 5/span 5}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mr-1\.5{margin-right:.375rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.max-h-\[680px\]{max-height:680px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-32{width:8rem}.w-36{width:9rem}.w-4{width:1rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.touch-manipulation{touch-action:manipulation}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-gray-800\/80>:not([hidden])~:not([hidden]){border-color:rgba(61,48,36,.8)}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-accentBlue{--tw-border-opacity:1;border-color:rgb(212 154 66/var(--tw-border-opacity,1))}.border-accentBlue\/30{border-color:rgba(212,154,66,.3)}.border-accentBlue\/70{border-color:rgba(212,154,66,.7)}.border-accentGreen{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-accentGreen\/40{border-color:rgba(34,197,94,.4)}.border-amber-500\/50{border-color:rgba(245,158,11,.5)}.border-gray-600{--tw-border-opacity:1;border-color:rgb(90 74 58/var(--tw-border-opacity,1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(74 58 43/var(--tw-border-opacity,1))}.border-gray-700\/60{border-color:rgba(74,58,43,.6)}.border-gray-700\/70{border-color:rgba(74,58,43,.7)}.border-gray-800{--tw-border-opacity:1;border-color:rgb(61 48 36/var(--tw-border-opacity,1))}.border-gray-800\/80{border-color:rgba(61,48,36,.8)}.border-green-500\/40{border-color:rgba(34,197,94,.4)}.border-red-500\/60{border-color:rgba(239,68,68,.6)}.border-l-accentGreen{--tw-border-opacity:1;border-left-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-l-accentMagenta{--tw-border-opacity:1;border-left-color:rgb(166 149 131/var(--tw-border-opacity,1))}.border-l-transparent{border-left-color:transparent}.bg-\[\#0e0b09\]{--tw-bg-opacity:1;background-color:rgb(14 11 9/var(--tw-bg-opacity,1))}.bg-\[\#17120e\]{--tw-bg-opacity:1;background-color:rgb(23 18 14/var(--tw-bg-opacity,1))}.bg-\[\#1e1813\]{--tw-bg-opacity:1;background-color:rgb(30 24 19/var(--tw-bg-opacity,1))}.bg-\[\#201a14\]{--tw-bg-opacity:1;background-color:rgb(32 26 20/var(--tw-bg-opacity,1))}.bg-\[\#282019\]{--tw-bg-opacity:1;background-color:rgb(40 32 25/var(--tw-bg-opacity,1))}.bg-accentBlue{--tw-bg-opacity:1;background-color:rgb(212 154 66/var(--tw-bg-opacity,1))}.bg-accentBlue\/10{background-color:rgba(212,154,66,.1)}.bg-accentBlue\/20{background-color:rgba(212,154,66,.2)}.bg-accentGreen{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-accentGreen\/20{background-color:rgba(34,197,94,.2)}.bg-accentOrange{--tw-bg-opacity:1;background-color:rgb(243 146 0/var(--tw-bg-opacity,1))}.bg-accentYellow{--tw-bg-opacity:1;background-color:rgb(234 179 8/var(--tw-bg-opacity,1))}.bg-amber-950\/80{background-color:rgba(69,26,3,.8)}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-cardBg{--tw-bg-opacity:1;background-color:rgb(30 24 19/var(--tw-bg-opacity,1))}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(74 58 43/var(--tw-bg-opacity,1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(30 24 19/var(--tw-bg-opacity,1))}.bg-green-950\/45{background-color:rgba(5,46,22,.45)}.bg-green-950\/70{background-color:rgba(5,46,22,.7)}.bg-inputBg{--tw-bg-opacity:1;background-color:rgb(23 18 14/var(--tw-bg-opacity,1))}.bg-inputBg\/80{background-color:rgba(23,18,14,.8)}.bg-panelBg{--tw-bg-opacity:1;background-color:rgb(40 32 25/var(--tw-bg-opacity,1))}.bg-panelBg\/70{background-color:rgba(40,32,25,.7)}.bg-red-950\/80{background-color:rgba(69,10,10,.8)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(244 236 225/var(--tw-bg-opacity,1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-\[\#1b140f\]{--tw-gradient-from:#1b140f var(--tw-gradient-from-position);--tw-gradient-to:rgba(27,20,15,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-woodAmber{--tw-gradient-from:#b87324 var(--tw-gradient-from-position);--tw-gradient-to:rgba(184,115,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#2a1f16\]{--tw-gradient-to:rgba(42,31,22,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#2a1f16 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#19130e\]{--tw-gradient-to:#19130e var(--tw-gradient-to-position)}.to-\[\#7c4912\]{--tw-gradient-to:#7c4912 var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-3{padding-bottom:.75rem}.pr-10{padding-right:2.5rem}.pr-7{padding-right:1.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SF Mono,Menlo,Consolas,monospace}.font-sans{font-family:-apple-system,BlinkMacSystemFont,SF Pro Display,Segoe UI,Roboto,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.text-\[\#14100d\]{--tw-text-opacity:1;color:rgb(20 16 13/var(--tw-text-opacity,1))}.text-accentBlue{--tw-text-opacity:1;color:rgb(212 154 66/var(--tw-text-opacity,1))}.text-accentGreen{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-accentOrange{--tw-text-opacity:1;color:rgb(243 146 0/var(--tw-text-opacity,1))}.text-accentOrange\/90{color:rgba(243,146,0,.9)}.text-accentYellow{--tw-text-opacity:1;color:rgb(234 179 8/var(--tw-text-opacity,1))}.text-accentYellow\/90{color:rgba(234,179,8,.9)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-gray-100{--tw-text-opacity:1;color:rgb(244 236 225/var(--tw-text-opacity,1))}.text-gray-200{--tw-text-opacity:1;color:rgb(234 223 210/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(205 191 174/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(166 149 131/var(--tw-text-opacity,1))}.text-green-300{--tw-text-opacity:1;color:rgb(134 239 172/var(--tw-text-opacity,1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(244 236 225/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-80{opacity:.8}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-black\/60{--tw-shadow-color:rgba(0,0,0,.6);--tw-shadow:var(--tw-shadow-colored)}.shadow-green-900\/50{--tw-shadow-color:rgba(20,83,45,.5);--tw-shadow:var(--tw-shadow-colored)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.selection\:bg-accentBlue ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(212 154 66/var(--tw-bg-opacity,1))}.selection\:bg-accentBlue ::selection{--tw-bg-opacity:1;background-color:rgb(212 154 66/var(--tw-bg-opacity,1))}.selection\:text-\[\#14100d\] ::-moz-selection{--tw-text-opacity:1;color:rgb(20 16 13/var(--tw-text-opacity,1))}.selection\:text-\[\#14100d\] ::selection{--tw-text-opacity:1;color:rgb(20 16 13/var(--tw-text-opacity,1))}.selection\:bg-accentBlue::-moz-selection{--tw-bg-opacity:1;background-color:rgb(212 154 66/var(--tw-bg-opacity,1))}.selection\:bg-accentBlue::selection{--tw-bg-opacity:1;background-color:rgb(212 154 66/var(--tw-bg-opacity,1))}.selection\:text-\[\#14100d\]::-moz-selection{--tw-text-opacity:1;color:rgb(20 16 13/var(--tw-text-opacity,1))}.selection\:text-\[\#14100d\]::selection{--tw-text-opacity:1;color:rgb(20 16 13/var(--tw-text-opacity,1))}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]:after{content:var(--tw-content);left:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-5:after{content:var(--tw-content);height:1.25rem}.after\:w-5:after{content:var(--tw-content);width:1.25rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:border:after{content:var(--tw-content);border-width:1px}.after\:border-gray-300:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(205 191 174/var(--tw-border-opacity,1))}.after\:bg-white:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(244 236 225/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-black\/40:hover{background-color:rgba(0,0,0,.4)}.hover\:bg-gray-700:hover{--tw-bg-opacity:1;background-color:rgb(74 58 43/var(--tw-bg-opacity,1))}.hover\:bg-panelBg\/60:hover{background-color:rgba(40,32,25,.6)}.hover\:bg-woodAmber:hover{--tw-bg-opacity:1;background-color:rgb(184 115 36/var(--tw-bg-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(244 236 225/var(--tw-text-opacity,1))}.focus\:border-accentBlue:focus{--tw-border-opacity:1;border-color:rgb(212 154 66/var(--tw-border-opacity,1))}.focus\:border-accentGreen:focus{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.peer:checked~.peer-checked\:bg-accentBlue{--tw-bg-opacity:1;background-color:rgb(212 154 66/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:after\:border-white:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(244 236 225/var(--tw-border-opacity,1))}.peer:focus~.peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:inline{display:inline}.sm\:gap-5{gap:1.25rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:inline{display:inline}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}
+
+    .ada-tag{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;font-weight:800;letter-spacing:1px;color:#22c55e;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+    .status-dot{display:inline-block;width:7px;height:7px;background:#22c55e;border-radius:50%;margin-right:5px;box-shadow:0 0 6px #22c55e}
+    body{background-color:#14100d;color:#f4ece1}
+    body {
+      background-color: #14100d;
+      color: #F3F4F6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #17120e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d3024;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5a4a3a;
+    }
+
+    /* Toggle Switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #2B8AE2;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #2B8AE2;
+    }
+
+    /* Print styles for workshop export */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+      }
+      .print-text-dark {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-accentBlue selection:text-[#14100d]">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-gradient-to-br from-[#1b140f] via-[#2a1f16] to-[#19130e] border-b-2 border-accentBlue shadow-lg shadow-black/60 px-4 py-3 no-print">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="ada-tag"><span class="status-dot"></span>ADA CORE/OS</span>
+          <span class="font-mono text-[10px] text-gray-400 hidden sm:inline">MÓDULO BALAUSTRES</span>
+        </div>
+        <div class="text-base font-extrabold text-accentBlue leading-tight">WoodPassionTX | <span class="font-mono text-[13px] font-semibold text-white">Módulo//:&gt;Balaustres</span></div>
+        <div class="text-[11px] text-gray-400 font-medium">por: Carlos A. Carranco</div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Precision Selector -->
+        <div class="flex items-center bg-inputBg border border-gray-700 rounded-lg px-2 py-1">
+          <span class="text-[11px] text-gray-400 mr-1.5 hidden sm:inline">Precisión:</span>
+          <select id="precisionSelect" class="bg-transparent text-xs font-mono font-semibold text-accentBlue focus:outline-none cursor-pointer">
+            <option value="16" selected>1/16"</option>
+            <option value="32">1/32"</option>
+            <option value="8">1/8"</option>
+          </select>
+        </div>
+
+        <!-- Print Button -->
+        <button onclick="window.print()" title="Imprimir / Guardar PDF" class="p-2 rounded-lg bg-panelBg hover:bg-gray-700 border border-gray-700 text-gray-200 transition flex items-center gap-1.5 text-xs font-medium">
+          <svg class="w-4 h-4 text-accentOrange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span class="hidden md:inline">Imprimir / PDF</span>
+        </button>
+
+        <!-- Help Modal Button -->
+        <button onclick="toggleHelpModal(true)" title="Ayuda y formatos" class="p-2 rounded-lg bg-panelBg hover:bg-gray-700 border border-gray-700 text-gray-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
+
+    <!-- Interactive CAD Diagram Section -->
+    <section class="bg-[#0e0b09] rounded-2xl border border-gray-800 shadow-2xl overflow-hidden print-card">
+      <!-- Top Zoomed Detail Header -->
+      <div class="bg-[#1e1813] px-3.5 py-2 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-accentGreen animate-pulse"></span>
+          <span class="font-semibold text-gray-200">Diagrama Interactivo</span>
+          <span class="text-gray-400 hidden sm:inline">• Toca o haz clic en cualquier balaustre para ver sus cotas</span>
+        </div>
+        <div class="flex items-center gap-3 font-mono text-[11px]">
+          <span class="flex items-center gap-1 text-accentYellow"><span class="w-2 h-2 rounded-full bg-accentYellow"></span>Izq (L)</span>
+          <span class="flex items-center gap-1 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Centro (C)</span>
+          <span class="flex items-center gap-1 text-accentOrange"><span class="w-2 h-2 rounded-full bg-accentOrange"></span>Der (R)</span>
+        </div>
+      </div>
+
+      <!-- Canvas Container -->
+      <div class="relative w-full select-none">
+        <canvas id="balusterCanvas" class="w-full block cursor-pointer touch-manipulation" style="height: 310px;"></canvas>
+      </div>
+
+      <!-- Quick Selected Baluster Bar -->
+      <div id="selectedInfoBar" class="bg-[#1e1813] border-t border-gray-800 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-accentGreen/20 text-accentGreen font-bold font-mono border border-accentGreen/40" id="selBalusterBadge">Balaustre #1</span>
+          <span class="text-gray-400" id="selRefLabel">(Medida Horizontal / Run)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-mono">
+          <div>
+            <span class="text-gray-400">Izq:</span>
+            <span id="selLeftVal" class="text-accentYellow font-bold">0' 3 13/16"</span>
+          </div>
+          <div>
+            <span class="text-gray-400">Centro:</span>
+            <span id="selCenterVal" class="text-white font-bold">0' 4 9/16"</span>
+          </div>
+          <div>
+            <span class="text-gray-400">Der:</span>
+            <span id="selRightVal" class="text-accentOrange font-bold">0' 5 5/16"</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Layout on Desktop: Left = Inputs & Results, Right = Center Marks List -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT COLUMN: INPUTS & SUMMARY RESULTS -->
+      <div class="lg:col-span-5 space-y-4 no-print">
+
+        <!-- INPUTS CARD -->
+        <div class="bg-cardBg rounded-2xl border border-gray-800 overflow-hidden shadow-lg">
+          <div class="bg-gradient-to-r from-woodAmber to-[#7c4912] px-4 py-2.5 flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+              </svg>
+              Parámetros (Inputs)
+            </h2>
+            <button onclick="resetDefaults()" class="text-[11px] bg-black/25 hover:bg-black/40 text-white px-2.5 py-1 rounded-lg transition font-medium">
+              Restaurar Ej.
+            </button>
+          </div>
+
+          <div class="p-3.5 space-y-3.5">
+
+            <!-- 1. Total Opening / Distance -->
+            <div class="bg-panelBg/70 p-3 rounded-xl border border-gray-700/70 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="totalOpeningInput" class="text-xs font-semibold text-gray-200 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-accentBlue"></span>
+                  Distancia Total (Opening)
+                </label>
+                <!-- Run vs Slope Toggle -->
+                <div class="flex rounded-lg bg-inputBg p-0.5 border border-gray-700 text-[11px]">
+                  <button type="button" id="distTypeRun" onclick="setDistanceType('run')" class="px-2 py-0.5 rounded-md font-semibold bg-accentBlue text-[#14100d] transition">
+                    Horizontal (Run)
+                  </button>
+                  <button type="button" id="distTypeSlope" onclick="setDistanceType('slope')" class="px-2 py-0.5 rounded-md font-semibold text-gray-400 hover:text-white transition">
+                    Inclinada (Rake)
+                  </button>
+                </div>
+              </div>
+
+              <div class="relative">
+                <input type="text" id="totalOpeningInput" value="40 7/8&quot;" placeholder='Ej: 40 7/8" o 3&apos; 4 7/8"'
+                  class="w-full bg-inputBg border-2 border-accentBlue/70 focus:border-accentGreen rounded-xl px-3.5 py-2.5 text-right font-mono text-lg font-bold text-white focus:outline-none transition" />
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-gray-400 font-mono" id="openingParsedHint">= 40.875"</span>
+              </div>
+
+              <!-- Triangle / Slope Readout when angled -->
+              <div id="slopeSummaryPill" class="hidden pt-1 border-t border-gray-700/60 grid grid-cols-3 gap-1.5 text-[11px] font-mono text-center">
+                <div class="bg-inputBg/80 rounded-lg py-1 px-1.5">
+                  <div class="text-gray-400 text-[10px]">Run (Horiz)</div>
+                  <div id="calcRunDisplay" class="text-gray-200 font-semibold">40 7/8"</div>
+                </div>
+                <div class="bg-inputBg/80 rounded-lg py-1 px-1.5">
+                  <div class="text-gray-400 text-[10px]">Slope (Riel)</div>
+                  <div id="calcSlopeDisplay" class="text-accentBlue font-semibold">40 7/8"</div>
+                </div>
+                <div class="bg-inputBg/80 rounded-lg py-1 px-1.5">
+                  <div class="text-gray-400 text-[10px]">Rise (Altura)</div>
+                  <div id="calcRiseDisplay" class="text-gray-200 font-semibold">0"</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Pitch / Angle Selector -->
+            <div class="bg-panelBg/70 p-3 rounded-xl border border-gray-700/70 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold text-gray-200">Inclinación (Escalera / Rampa)</label>
+                <span id="angleConversionBadge" class="text-[11px] font-mono text-accentBlue bg-accentBlue/10 border border-accentBlue/30 px-2 py-0.5 rounded-md">
+                  0.00° • 0/12 Pitch
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1 bg-inputBg p-1 rounded-xl border border-gray-700 text-xs">
+                <button type="button" id="slopeModeLevel" onclick="setSlopeMode('level')" class="py-1.5 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition">
+                  Nivelado (0°)
+                </button>
+                <button type="button" id="slopeModeDeg" onclick="setSlopeMode('deg')" class="py-1.5 rounded-lg font-semibold text-gray-400 hover:text-white transition">
+                  Grados (°)
+                </button>
+                <button type="button" id="slopeModePitch" onclick="setSlopeMode('pitch')" class="py-1.5 rounded-lg font-semibold text-gray-400 hover:text-white transition">
+                  Pitch (/12)
+                </button>
+              </div>
+
+              <!-- Degrees Input -->
+              <div id="degInputContainer" class="hidden flex items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-gray-300">Ángulo en Grados:</span>
+                <div class="relative w-36">
+                  <input type="number" id="degreesInput" value="35" step="0.1" min="0" max="75"
+                    class="w-full bg-inputBg border border-gray-600 focus:border-accentBlue rounded-xl px-3 py-2 text-right font-mono text-base font-bold text-white focus:outline-none pr-7" />
+                  <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-mono">°</span>
+                </div>
+              </div>
+
+              <!-- Pitch Input -->
+              <div id="pitchInputContainer" class="hidden flex items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-gray-300">Pitch (subida por 12"):</span>
+                <div class="relative w-36">
+                  <input type="number" id="pitchInput" value="7" step="0.25" min="0" max="36"
+                    class="w-full bg-inputBg border border-gray-600 focus:border-accentBlue rounded-xl px-3 py-2 text-right font-mono text-base font-bold text-white focus:outline-none pr-10" />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 font-mono text-xs">/12</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Calculation Mode (Max Gap vs Force Count) -->
+            <div class="bg-panelBg/70 p-3 rounded-xl border border-gray-700/70 space-y-2.5">
+              <label class="text-xs font-semibold text-gray-200 block">Modo de Cálculo</label>
+              <div class="grid grid-cols-2 gap-1.5 bg-inputBg p-1 rounded-xl border border-gray-700 text-xs">
+                <button type="button" id="calcModeMaxGap" onclick="setCalcMode('maxGap')" class="py-2 px-2 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition">
+                  Espacio Máx. (Auto)
+                </button>
+                <button type="button" id="calcModeForceCount" onclick="setCalcMode('forceCount')" class="py-2 px-2 rounded-lg font-semibold text-gray-400 hover:text-white transition">
+                  Forzar Nº Balaustres
+                </button>
+              </div>
+
+              <!-- Max Gap Input -->
+              <div id="maxGapRow" class="flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <span class="text-xs font-medium text-gray-200 block">Espacio Máximo (Max Gap)</span>
+                  <span class="text-[10px] text-gray-400">Código IRC estándar: 4" máx.</span>
+                </div>
+                <input type="text" id="maxGapInput" value="4&quot;"
+                  class="w-32 bg-inputBg border-2 border-accentBlue/70 focus:border-accentGreen rounded-xl px-3 py-2 text-right font-mono text-base font-bold text-white focus:outline-none" />
+              </div>
+
+              <!-- Force Baluster Count Input -->
+              <div id="forceCountRow" class="hidden flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <span class="text-xs font-medium text-gray-200 block">Cantidad de Balaustres</span>
+                  <span class="text-[10px] text-gray-400">Reparte los espacios iguales</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="adjustBalusterCount(-1)" class="w-9 h-9 rounded-xl bg-inputBg hover:bg-gray-700 border border-gray-600 font-bold text-lg text-white flex items-center justify-center">−</button>
+                  <input type="number" id="forceCountInput" value="7" min="1" max="200"
+                    class="w-16 bg-inputBg border-2 border-accentBlue rounded-xl py-1.5 text-center font-mono text-base font-bold text-white focus:outline-none" />
+                  <button type="button" onclick="adjustBalusterCount(1)" class="w-9 h-9 rounded-xl bg-inputBg hover:bg-gray-700 border border-gray-600 font-bold text-lg text-white flex items-center justify-center">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Baluster Width -->
+            <div class="bg-panelBg/70 p-3 rounded-xl border border-gray-700/70 flex items-center justify-between gap-3">
+              <div>
+                <label for="balusterWidthInput" class="text-xs font-semibold text-gray-200 block">Ancho del Balaustre</label>
+                <span id="effectiveWidthHint" class="text-[10px] text-gray-400 font-mono">Ej: 1 1/2" (madera) o 3/4" (hierro)</span>
+              </div>
+              <input type="text" id="balusterWidthInput" value="1 1/2&quot;"
+                class="w-32 bg-inputBg border-2 border-accentBlue/70 focus:border-accentBlue rounded-xl px-3 py-2 text-right font-mono text-base font-bold text-white focus:outline-none" />
+            </div>
+
+            <!-- 5. Advanced Inputs: Force First / Last Offset -->
+            <div class="pt-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-accentBlue mb-2 px-1">
+                Opciones Avanzadas (Offsets)
+              </div>
+
+              <div class="space-y-2.5">
+                <!-- Force First Gap -->
+                <div class="bg-panelBg/70 p-3 rounded-xl border border-gray-700/70 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-xs font-semibold text-gray-200 block">Forzar Offset Inicial (1st Gap)</span>
+                      <span class="text-[10px] text-gray-400">Espacio entre poste inicial y 1er balaustre</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" id="forceFirstToggle" class="sr-only peer">
+                      <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accentBlue"></div>
+                    </label>
+                  </div>
+                  <div id="forceFirstInputWrapper" class="hidden pt-1 flex items-center justify-between gap-2 border-t border-gray-700/60">
+                    <span class="text-xs text-gray-300">Medida 1er Espacio:</span>
+                    <input type="text" id="firstGapInput" value="3&quot;"
+                      class="w-32 bg-inputBg border border-accentBlue rounded-lg px-2.5 py-1.5 text-right font-mono text-sm font-bold text-white focus:outline-none" />
+                  </div>
+                </div>
+
+                <!-- Force Last Gap -->
+                <div class="bg-panelBg/70 p-3 rounded-xl border border-gray-700/70 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-xs font-semibold text-gray-200 block">Forzar Offset Final (Last Gap)</span>
+                      <span class="text-[10px] text-gray-400">Espacio entre último balaustre y poste final</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" id="forceLastToggle" class="sr-only peer">
+                      <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accentBlue"></div>
+                    </label>
+                  </div>
+                  <div id="forceLastInputWrapper" class="hidden pt-1 flex items-center justify-between gap-2 border-t border-gray-700/60">
+                    <span class="text-xs text-gray-300">Medida Último Espacio:</span>
+                    <input type="text" id="lastGapInput" value="3&quot;"
+                      class="w-32 bg-inputBg border border-accentBlue rounded-lg px-2.5 py-1.5 text-right font-mono text-sm font-bold text-white focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SUMMARY RESULTS CARD -->
+        <div class="bg-cardBg rounded-2xl border border-gray-800 overflow-hidden shadow-lg">
+          <div class="bg-gradient-to-r from-woodAmber to-[#7c4912] px-4 py-2.5 flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Resultados (Results)</h2>
+            <span id="codeComplianceBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-green-950/70 text-green-300 border border-green-500/40">
+              ✓ Cumple ≤ 4"
+            </span>
+          </div>
+
+          <div class="p-3.5 space-y-2">
+            <!-- Error / Warning Banner -->
+            <div id="validationAlert" class="hidden bg-red-950/80 border border-red-500/60 text-red-200 text-xs p-3 rounded-xl"></div>
+
+            <!-- Total Balusters -->
+            <div class="bg-inputBg border border-gray-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-sm font-semibold text-gray-200">Total de Balaustres</span>
+              <span id="resTotalBalusters" class="font-mono text-2xl font-extrabold text-white">7</span>
+            </div>
+
+            <!-- Gap (Horizontal & Slope) -->
+            <div class="bg-inputBg border-l-4 border-l-accentMagenta border border-gray-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-semibold text-gray-200 block">Espacio Libre (Gap)</span>
+                <span id="resGapSlopeSub" class="text-[11px] text-gray-400 font-mono hidden">Sobre riel: 0' 3 13/16"</span>
+              </div>
+              <span id="resGap" class="font-mono text-base font-bold text-white bg-panelBg px-2.5 py-1 rounded-lg">0' 3 13/16"</span>
+            </div>
+
+            <!-- Center to Center -->
+            <div class="bg-inputBg border-l-4 border-l-accentGreen border border-gray-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-semibold text-gray-200 block">Centro a Centro (O.C.)</span>
+                <span id="resCCSlopeSub" class="text-[11px] text-gray-400 font-mono hidden">Sobre riel: 0' 5 5/16"</span>
+              </div>
+              <span id="resCenterToCenter" class="font-mono text-base font-bold text-white bg-panelBg px-2.5 py-1 rounded-lg">0' 5 5/16"</span>
+            </div>
+
+            <!-- 1st Gap & Last Gap -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-inputBg border border-gray-800 rounded-xl px-3 py-2">
+                <span class="text-[11px] text-gray-400 block">1er Espacio (1st Gap)</span>
+                <span id="resFirstGap" class="font-mono text-sm font-bold text-gray-100">0' 3 13/16"</span>
+              </div>
+              <div class="bg-inputBg border border-gray-800 rounded-xl px-3 py-2">
+                <span class="text-[11px] text-gray-400 block">Último Espacio (Last)</span>
+                <span id="resLastGap" class="font-mono text-sm font-bold text-gray-100">0' 3 13/16"</span>
+              </div>
+            </div>
+
+            <!-- Wall to 1st Center -->
+            <div class="bg-inputBg border border-gray-800 rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
+              <span class="text-gray-300">Poste Inicial al 1er Centro:</span>
+              <span id="resFirstCenter" class="font-mono font-bold text-accentBlue">0' 4 9/16"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: CENTER MARKS LIST -->
+      <div class="lg:col-span-7 bg-cardBg rounded-2xl border border-gray-800 overflow-hidden shadow-lg print-card">
+        <!-- Header -->
+        <div class="bg-[#282019] px-4 py-3 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white print-text-dark flex items-center gap-2">
+              Lista de Marcas (Center Marks)
+              <span id="marksCountPill" class="text-xs font-mono bg-accentBlue/20 text-accentBlue px-2 py-0.5 rounded-full">7 marcas</span>
+            </h2>
+            <p class="text-[11px] text-gray-400">Mediciones acumuladas desde el poste/pared inicial (0' 0")</p>
+          </div>
+
+          <!-- Copy Button -->
+          <button type="button" id="copyMarksBtn" onclick="copyMarksToClipboard()" class="no-print bg-accentOrange hover:bg-amber-500 text-[#14100d] font-bold text-xs px-3 py-2 rounded-xl shadow transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+            </svg>
+            <span>Copiar Lista</span>
+          </button>
+        </div>
+
+        <!-- Filter & Reference Controls -->
+        <div class="bg-[#282019] px-3.5 py-2.5 border-b border-gray-800 flex flex-wrap items-center justify-between gap-2 no-print">
+          <!-- Show Marks Filter -->
+          <div class="flex items-center gap-1 bg-inputBg p-1 rounded-xl border border-gray-700 text-xs">
+            <button type="button" onclick="setMarkFilter('all')" id="filterAll" class="px-2.5 py-1 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition">Todas</button>
+            <button type="button" onclick="setMarkFilter('center')" id="filterCenter" class="px-2.5 py-1 rounded-lg font-semibold text-gray-400 hover:text-white transition">Centros</button>
+            <button type="button" onclick="setMarkFilter('left')" id="filterLeft" class="px-2.5 py-1 rounded-lg font-semibold text-gray-400 hover:text-white transition">Izq (L)</button>
+            <button type="button" onclick="setMarkFilter('right')" id="filterRight" class="px-2.5 py-1 rounded-lg font-semibold text-gray-400 hover:text-white transition">Der (R)</button>
+          </div>
+
+          <!-- Reference Axis Selector (Horizontal vs Slope) -->
+          <div id="refAxisSelector" class="flex items-center gap-1 bg-inputBg p-1 rounded-xl border border-gray-700 text-xs">
+            <button type="button" onclick="setRefAxis('run')" id="refRunBtn" class="px-2.5 py-1 rounded-lg font-semibold bg-gray-700 text-white transition">
+              Nivel / Run
+            </button>
+            <button type="button" onclick="setRefAxis('slope')" id="refSlopeBtn" class="px-2.5 py-1 rounded-lg font-semibold text-gray-400 hover:text-white transition">
+              Sobre Riel (Slope)
+            </button>
+          </div>
+        </div>
+
+        <!-- Legend for Rounding Symbols -->
+        <div class="px-4 py-1.5 bg-[#17120e] border-b border-gray-800/80 flex items-center justify-between text-[11px] text-gray-400">
+          <span>* Símbolos: <strong class="text-gray-200">+</strong> un poco más, <strong class="text-gray-200">−</strong> un poco menos, <strong class="text-gray-200">•</strong> exacto</span>
+          <span class="font-mono">Pies+Pulg | Pulg Total</span>
+        </div>
+
+        <!-- Marks List Container -->
+        <div id="marksListContainer" class="divide-y divide-gray-800/80 max-h-[680px] overflow-y-auto">
+          <!-- Dynamically populated rows -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-gray-900 border border-accentGreen text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+    <span class="w-2 h-2 rounded-full bg-accentGreen"></span>
+    <span id="toastMessage">Copiado al portapapeles</span>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-cardBg border border-gray-700 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <h3 class="text-base font-bold text-white">Guía Rápida de Uso</h3>
+        <button onclick="toggleHelpModal(false)" class="text-gray-400 hover:text-white p-1">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-gray-300 leading-relaxed">
+        <p><strong class="text-white">1. Formatos de medida aceptados:</strong> Puedes escribir pulgadas decimales (<code class="text-accentBlue">40.875</code>), pulgadas con fracción (<code class="text-accentBlue">40 7/8"</code>), o pies y pulgadas (<code class="text-accentBlue">3' 4 7/8"</code>).</p>
+        <p><strong class="text-white">2. Escaleras inclinadas (Pitch / Grados):</strong> Si ingresas un ángulo o pitch (ej. <code class="text-accentBlue">7/12</code> o <code class="text-accentBlue">35°</code>), la calculadora ajusta automáticamente la huella diagonal del balaustre (<code class="font-mono">ancho / cos(θ)</code>) para que el espacio libre perpendicular cumpla el código, y te permite alternar la lista de marcas entre <strong>Nivel / Run</strong> y <strong>Sobre Riel (Slope)</strong>.</p>
+        <p><strong class="text-white">3. Forzar Offsets o Cantidad:</strong> Activa <em>Forzar Offset Inicial/Final</em> si quieres dejar un espacio específico junto a los postes principales, o elige <em>Forzar Nº Balaustres</em> para repartir una cantidad exacta.</p>
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button onclick="toggleHelpModal(false)" class="bg-accentBlue hover:bg-woodAmber text-[#14100d] font-semibold text-xs px-4 py-2 rounded-xl">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & APPLICATION CONFIGURATION
+    // =========================================================================
+    const state = {
+      totalOpeningRaw: '40 7/8"',
+      distanceType: 'run',        // 'run' (horizontal) or 'slope' (along rake)
+      slopeMode: 'level',         // 'level', 'deg', 'pitch'
+      degrees: 35,
+      pitch: 7,
+      calcMode: 'maxGap',         // 'maxGap' or 'forceCount'
+      maxGapRaw: '4"',
+      forceCount: 7,
+      balusterWidthRaw: '1 1/2"',
+      forceFirst: false,
+      firstGapRaw: '3"',
+      forceLast: false,
+      lastGapRaw: '3"',
+      precision: 16,              // 8, 16, 32
+      selectedIndex: 0,           // 0-based index of highlighted baluster
+      markFilter: 'all',          // 'all', 'center', 'left', 'right'
+      refAxis: 'run',             // 'run' or 'slope'
+      computed: null
+    };
+
+    // =========================================================================
+    // FRACTION & IMPERIAL MEASUREMENT PARSER / FORMATTER
+    // =========================================================================
+
+    /**
+     * Parses strings like: "40 7/8\"", "3' 4 7/8\"", "3'4.875", "3/4", "40.875"
+     * Returns total inches as a float, or NaN if invalid.
+     */
+    function parseImperialToInches(str) {
+      if (typeof str === 'number') return str;
+      if (!str || typeof str !== 'string') return NaN;
+
+      let cleaned = str.toLowerCase()
+        .replace(/[’′‘`]/g, "'")
+        .replace(/[”″“]/g, '"')
+        .replace(/,/g, '.')
+        .replace(/\b(feet|foot|ft|pies|pie)\b\.?/g, "'")
+        .replace(/\b(inches|inch|in|pulgadas|pulgada|pulg)\b\.?/g, '"')
+        .replace(/"/g, ' ')
+        .trim();
+
+      if (!cleaned) return NaN;
+
+      let feet = 0;
+      let inchesPart = cleaned;
+      const p = cleaned.indexOf("'");
+      if (p !== -1) {
+        feet = parseFloat(cleaned.slice(0, p)) || 0;
+        inchesPart = cleaned.slice(p + 1);
+      }
+      // 3'-4 7/8"  y  40-7/8  ->  espacio
+      inchesPart = inchesPart.replace(/^[\s\-]+/, '').replace(/(\d)\s*-\s*(\d+\s*\/)/g, '$1 $2').trim();
+
+      if (!inchesPart) return feet * 12;
+
+      let inches = 0;
+      for (const token of inchesPart.split(/\s+/)) {
+        if (token.includes('/')) {
+          const f = token.split('/');
+          const num = parseFloat(f[0]);
+          const den = parseFloat(f[1]);
+          if (!isNaN(num) && !isNaN(den) && den !== 0) inches += num / den;
+        } else {
+          const val = parseFloat(token);
+          if (!isNaN(val)) inches += val;
+        }
+      }
+      return (feet * 12) + inches;
+    }
+
+    /**
+     * Greatest Common Divisor for fraction reduction
+     */
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b) {
+        const t = b;
+        b = a % b;
+        a = t;
+      }
+      return a;
+    }
+
+    /**
+     * Formats inches into both:
+     * 1) Feet + Inches + Fraction (e.g., "0' 4 9/16\"-")
+     * 2) Total Inches + Fraction (e.g., "4 9/16\"-")
+     * Includes precision rounding indicator (+, -, •)
+     */
+    function formatImperial(totalInches, denom = 16, includeIndicator = true) {
+      if (isNaN(totalInches) || !isFinite(totalInches)) {
+        return { ftIn: '0\' 0"', inOnly: '0"', indicator: '•' };
+      }
+
+      const sign = totalInches < -0.0001 ? '-' : '';
+      const absInches = Math.abs(totalInches);
+
+      // Nearest 1/denom of an inch
+      const totalSixteenthsExact = absInches * denom;
+      const roundedUnits = Math.round(totalSixteenthsExact);
+      const diff = totalSixteenthsExact - roundedUnits;
+
+      let indicator = '•';
+      if (diff > 0.06) indicator = '+';       // Actual value is slightly larger than shown
+      else if (diff < -0.06) indicator = '-'; // Actual value is slightly smaller than shown
+
+      const wholeInchesTotal = Math.floor(roundedUnits / denom);
+      const remUnits = roundedUnits % denom;
+
+      let fracStr = '';
+      if (remUnits > 0) {
+        const divisor = gcd(remUnits, denom);
+        fracStr = `${remUnits / divisor}/${denom / divisor}`;
+      }
+
+      // Build Total Inches string
+      let inOnlyCore = '';
+      if (wholeInchesTotal === 0 && fracStr) {
+        inOnlyCore = `${fracStr}"`;
+      } else if (fracStr) {
+        inOnlyCore = `${wholeInchesTotal} ${fracStr}"`;
+      } else {
+        inOnlyCore = `${wholeInchesTotal}"`;
+      }
+
+      // Build Feet + Inches string
+      const feet = Math.floor(wholeInchesTotal / 12);
+      const remInches = wholeInchesTotal % 12;
+
+      let ftInCore = '';
+      if (remInches === 0 && fracStr) {
+        ftInCore = `${feet}' ${fracStr}"`;
+      } else if (fracStr) {
+        ftInCore = `${feet}' ${remInches} ${fracStr}"`;
+      } else {
+        ftInCore = `${feet}' ${remInches}"`;
+      }
+
+      const suffix = includeIndicator ? indicator : '';
+      return {
+        ftIn: `${sign}${ftInCore}${suffix}`,
+        inOnly: `${sign}${inOnlyCore}${suffix}`,
+        indicator
+      };
+    }
+
+    // =========================================================================
+    // CORE GEOMETRY & BALUSTER DISTRIBUTION ENGINE
+    // =========================================================================
+
+    function calculateBalusters() {
+      const denom = parseInt(state.precision, 10) || 16;
+
+      // 1. Determine angle theta in radians
+      let thetaDeg = 0;
+      if (state.slopeMode === 'deg') {
+        thetaDeg = Math.max(0, Math.min(75, parseFloat(state.degrees) || 0));
+      } else if (state.slopeMode === 'pitch') {
+        const p = Math.max(0, Math.min(36, parseFloat(state.pitch) || 0));
+        thetaDeg = Math.atan(p / 12) * (180 / Math.PI);
+      }
+
+      const thetaRad = thetaDeg * (Math.PI / 180);
+      const cosTheta = Math.cos(thetaRad);
+      const sinTheta = Math.sin(thetaRad);
+      const pitchVal = Math.tan(thetaRad) * 12;
+
+      // Update angle conversion badge
+      document.getElementById('angleConversionBadge').textContent =
+        `${thetaDeg.toFixed(2)}° • ${pitchVal.toFixed(2)}/12 Pitch`;
+
+      // 2. Parse Total Opening & resolve Run (horizontal) vs Slope (along rake)
+      const rawOpening = parseImperialToInches(state.totalOpeningRaw);
+      const validOpening = (!isNaN(rawOpening) && rawOpening > 0) ? rawOpening : 40.875;
+
+      let totalRun = validOpening;
+      let totalSlope = validOpening;
+      if (thetaDeg > 0) {
+        if (state.distanceType === 'run') {
+          totalRun = validOpening;
+          totalSlope = validOpening / cosTheta;
+        } else {
+          totalSlope = validOpening;
+          totalRun = validOpening * cosTheta;
+        }
+      }
+      const totalRise = totalSlope * sinTheta;
+
+      // Update parsed hint and triangle summary
+      document.getElementById('openingParsedHint').textContent = `= ${validOpening.toFixed(3)}"`;
+      const slopePill = document.getElementById('slopeSummaryPill');
+      if (thetaDeg > 0.01) {
+        slopePill.classList.remove('hidden');
+        document.getElementById('calcRunDisplay').textContent = formatImperial(totalRun, denom, false).inOnly;
+        document.getElementById('calcSlopeDisplay').textContent = formatImperial(totalSlope, denom, false).inOnly;
+        document.getElementById('calcRiseDisplay').textContent = formatImperial(totalRise, denom, false).inOnly;
+      } else {
+        slopePill.classList.add('hidden');
+        // Force refAxis to 'run' when level
+        if (state.refAxis === 'slope') {
+          state.refAxis = 'run';
+          updateRefAxisButtons();
+        }
+      }
+
+      // 3. Parse Baluster Width & Max Gap
+      // Note: A vertical baluster of width W occupies horizontal width W,
+      // and along the sloped rail it occupies W / cos(theta).
+      const balusterWidthHoriz = Math.max(0.0625, parseImperialToInches(state.balusterWidthRaw) || 1.5);
+      const balusterWidthSlope = balusterWidthHoriz / cosTheta;
+
+      const maxGapHoriz = Math.max(0.25, parseImperialToInches(state.maxGapRaw) || 4.0);
+
+      // Update effective width hint if angled
+      const widthHintEl = document.getElementById('effectiveWidthHint');
+      if (thetaDeg > 0.01) {
+        widthHintEl.textContent = `Huella en riel: ${formatImperial(balusterWidthSlope, denom, false).inOnly}`;
+        widthHintEl.classList.add('text-accentBlue');
+      } else {
+        widthHintEl.textContent = `Ej: 1 1/2" (madera) o 3/4" (hierro)`;
+        widthHintEl.classList.remove('text-accentBlue');
+      }
+
+      // 4. Handle Offsets (First Gap & Last Gap in horizontal perpendicular terms)
+      const firstGapForced = state.forceFirst ? Math.max(0, parseImperialToInches(state.firstGapRaw) || 0) : null;
+      const lastGapForced = state.forceLast ? Math.max(0, parseImperialToInches(state.lastGapRaw) || 0) : null;
+
+      // 5. Solve Baluster Count (N) and Equal Gap (G) in horizontal coordinates
+      // Total Run = firstGap + lastGap + N * balusterWidthHoriz + interiorGapsCount * G
+      let N = 1;
+      let interiorGapHoriz = 0;
+      let firstGapHoriz = 0;
+      let lastGapHoriz = 0;
+      let errorMsg = '';
+
+      const fixedEdgeGaps = (firstGapForced !== null ? firstGapForced : 0) + (lastGapForced !== null ? lastGapForced : 0);
+      const remainingRunForBalustersAndAutoGaps = totalRun - fixedEdgeGaps;
+
+      if (remainingRunForBalustersAndAutoGaps <= balusterWidthHoriz) {
+        errorMsg = 'La distancia disponible es menor o igual al ancho de un balaustre y los offsets.';
+        N = 1;
+        firstGapHoriz = firstGapForced !== null ? firstGapForced : Math.max(0, (totalRun - balusterWidthHoriz) / 2);
+        lastGapHoriz = lastGapForced !== null ? lastGapForced : Math.max(0, totalRun - balusterWidthHoriz - firstGapHoriz);
+        interiorGapHoriz = firstGapHoriz;
+      } else {
+        // Number of auto-calculated gaps depends on which end gaps are forced:
+        // If neither forced: (N + 1) equal gaps
+        // If one forced: N equal gaps
+        // If both forced: (N - 1) equal interior gaps
+        const autoGapCountOffset =
+          (firstGapForced === null && lastGapForced === null) ? 1 :
+          (firstGapForced !== null && lastGapForced !== null) ? -1 : 0;
+
+        if (state.calcMode === 'maxGap') {
+          // Find minimum N such that autoGap <= maxGapHoriz
+          // autoGap = (remainingRun - N * W) / (N + autoGapCountOffset) <= maxGapHoriz
+          // remainingRun - N * W <= maxGapHoriz * N + maxGapHoriz * autoGapCountOffset
+          // N * (W + maxGapHoriz) >= remainingRun - maxGapHoriz * autoGapCountOffset
+          const numerator = remainingRunForBalustersAndAutoGaps - (maxGapHoriz * autoGapCountOffset);
+          const denominator = balusterWidthHoriz + maxGapHoriz;
+          N = Math.max(1, Math.ceil(numerator / denominator - 1e-9));
+
+          // If both ends are forced and N=1, there are 0 interior gaps, check if gap is exceeded
+          if (N === 1 && autoGapCountOffset === -1) {
+            const singleGapCheck = remainingRunForBalustersAndAutoGaps - balusterWidthHoriz;
+            if (singleGapCheck > maxGapHoriz) {
+              N = 2;
+            }
+          }
+          state.forceCount = N;
+          document.getElementById('forceCountInput').value = N;
+        } else {
+          N = Math.max(1, Math.min(200, parseInt(state.forceCount, 10) || 1));
+        }
+
+        const totalAutoGapSlots = N + autoGapCountOffset;
+        const spaceLeftForAutoGaps = remainingRunForBalustersAndAutoGaps - (N * balusterWidthHoriz);
+
+        if (spaceLeftForAutoGaps < -0.001) {
+          errorMsg = `No caben ${N} balaustres de ${formatImperial(balusterWidthHoriz, denom, false).inOnly} en esa distancia.`;
+        }
+
+        if (totalAutoGapSlots > 0) {
+          interiorGapHoriz = Math.max(0, spaceLeftForAutoGaps / totalAutoGapSlots);
+        } else {
+          // Edge case: N=1 and both first and last gaps are forced
+          interiorGapHoriz = Math.max(0, spaceLeftForAutoGaps);
+        }
+
+        firstGapHoriz = firstGapForced !== null ? firstGapForced : interiorGapHoriz;
+        lastGapHoriz = lastGapForced !== null ? lastGapForced :
+          (N === 1 && firstGapForced !== null ? Math.max(0, totalRun - firstGapHoriz - balusterWidthHoriz) : interiorGapHoriz);
+      }
+
+      // 6. Generate exact coordinates for every baluster (1..N)
+      const balusters = [];
+      let cursorHoriz = firstGapHoriz;
+
+      for (let i = 0; i < N; i++) {
+        const leftHoriz = cursorHoriz;
+        const centerHoriz = leftHoriz + (balusterWidthHoriz / 2);
+        const rightHoriz = leftHoriz + balusterWidthHoriz;
+
+        const leftSlope = leftHoriz / cosTheta;
+        const centerSlope = centerHoriz / cosTheta;
+        const rightSlope = rightHoriz / cosTheta;
+
+        const gapBeforeHoriz = (i === 0) ? firstGapHoriz : interiorGapHoriz;
+        const gapBeforeSlope = gapBeforeHoriz / cosTheta;
+
+        balusters.push({
+          index: i,
+          number: i + 1,
+          leftHoriz,
+          centerHoriz,
+          rightHoriz,
+          leftSlope,
+          centerSlope,
+          rightSlope,
+          gapBeforeHoriz,
+          gapBeforeSlope
+        });
+
+        cursorHoriz = rightHoriz + interiorGapHoriz;
+      }
+
+      // Clamp selectedIndex
+      if (state.selectedIndex >= N) {
+        state.selectedIndex = Math.max(0, N - 1);
+      }
+
+      const ccHoriz = balusterWidthHoriz + interiorGapHoriz;
+      const ccSlope = ccHoriz / cosTheta;
+      const interiorGapSlope = interiorGapHoriz / cosTheta;
+      const firstGapSlope = firstGapHoriz / cosTheta;
+      const lastGapSlope = lastGapHoriz / cosTheta;
+
+      state.computed = {
+        denom,
+        thetaDeg,
+        thetaRad,
+        cosTheta,
+        pitchVal,
+        totalRun,
+        totalSlope,
+        totalRise,
+        balusterWidthHoriz,
+        balusterWidthSlope,
+        maxGapHoriz,
+        N,
+        interiorGapHoriz,
+        interiorGapSlope,
+        firstGapHoriz,
+        firstGapSlope,
+        lastGapHoriz,
+        lastGapSlope,
+        ccHoriz,
+        ccSlope,
+        balusters,
+        errorMsg
+      };
+
+      updateUI();
+    }
+
+    // =========================================================================
+    // UI RENDERING (RESULTS, MARKS LIST & INTERACTIVE CANVAS)
+    // =========================================================================
+
+    function updateUI() {
+      const c = state.computed;
+      if (!c) return;
+
+      // 1. Validation alert & Code compliance badge
+      const alertEl = document.getElementById('validationAlert');
+      if (c.errorMsg) {
+        alertEl.textContent = `⚠️ ${c.errorMsg}`;
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      const maxActualGap = Math.max(c.interiorGapHoriz, c.firstGapHoriz, c.lastGapHoriz);
+      const badgeEl = document.getElementById('codeComplianceBadge');
+      if (maxActualGap <= c.maxGapHoriz + 0.005) {
+        badgeEl.textContent = `✓ Cumple ≤ ${formatImperial(c.maxGapHoriz, c.denom, false).inOnly}`;
+        badgeEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-green-950/70 text-green-300 border border-green-500/40';
+      } else {
+        badgeEl.textContent = `⚠ Excede ${formatImperial(c.maxGapHoriz, c.denom, false).inOnly}`;
+        badgeEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-500/50';
+      }
+
+      // 2. Results Card Values
+      document.getElementById('resTotalBalusters').textContent = c.N;
+      document.getElementById('resGap').textContent = formatImperial(c.interiorGapHoriz, c.denom, false).ftIn;
+      document.getElementById('resCenterToCenter').textContent = formatImperial(c.ccHoriz, c.denom, false).ftIn;
+      document.getElementById('resFirstGap').textContent = formatImperial(c.firstGapHoriz, c.denom, false).ftIn;
+      document.getElementById('resLastGap').textContent = formatImperial(c.lastGapHoriz, c.denom, false).ftIn;
+
+      const firstCenterVal = c.balusters.length > 0 ? c.balusters[0].centerHoriz : 0;
+      document.getElementById('resFirstCenter').textContent = formatImperial(firstCenterVal, c.denom, false).ftIn;
+
+      // Show slope equivalents if angled
+      const gapSlopeSub = document.getElementById('resGapSlopeSub');
+      const ccSlopeSub = document.getElementById('resCCSlopeSub');
+      if (c.thetaDeg > 0.01) {
+        gapSlopeSub.classList.remove('hidden');
+        ccSlopeSub.classList.remove('hidden');
+        gapSlopeSub.textContent = `Sobre riel: ${formatImperial(c.interiorGapSlope, c.denom, false).ftIn}`;
+        ccSlopeSub.textContent = `Sobre riel: ${formatImperial(c.ccSlope, c.denom, false).ftIn}`;
+      } else {
+        gapSlopeSub.classList.add('hidden');
+        ccSlopeSub.classList.add('hidden');
+      }
+
+      // 3. Selected Baluster Quick Bar
+      const sel = c.balusters[state.selectedIndex] || c.balusters[0];
+      if (sel) {
+        const useSlope = state.refAxis === 'slope' && c.thetaDeg > 0.01;
+        document.getElementById('selBalusterBadge').textContent = `Balaustre #${sel.number}`;
+        document.getElementById('selRefLabel').textContent = useSlope ? '(Medida sobre Riel / Slope)' : '(Medida Horizontal / Run)';
+        document.getElementById('selLeftVal').textContent = formatImperial(useSlope ? sel.leftSlope : sel.leftHoriz, c.denom, false).ftIn;
+        document.getElementById('selCenterVal').textContent = formatImperial(useSlope ? sel.centerSlope : sel.centerHoriz, c.denom, false).ftIn;
+        document.getElementById('selRightVal').textContent = formatImperial(useSlope ? sel.rightSlope : sel.rightHoriz, c.denom, false).ftIn;
+      }
+
+      // 4. Marks List
+      renderMarksList();
+
+      // 5. Canvas Diagram
+      drawDiagram();
+    }
+
+    function renderMarksList() {
+      const c = state.computed;
+      const container = document.getElementById('marksListContainer');
+      const useSlope = state.refAxis === 'slope' && c.thetaDeg > 0.01;
+
+      document.getElementById('marksCountPill').textContent = `${c.N} marcas`;
+
+      let html = '';
+
+      // Start Wall / Post Row
+      html += `
+        <div class="bg-[#201a14] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-bold">0' 0"•</span>
+          <span class="text-gray-400 font-sans font-semibold uppercase tracking-wider">Poste / Pared Inicial</span>
+          <span class="text-gray-300">0"•</span>
+        </div>
+      `;
+
+      c.balusters.forEach((b) => {
+        const isSelected = b.index === state.selectedIndex;
+        const gapVal = useSlope ? b.gapBeforeSlope : b.gapBeforeHoriz;
+        const gapFormatted = formatImperial(gapVal, c.denom, false);
+
+        // Gap separator bar
+        html += `
+          <div class="bg-[#17120e] px-4 py-1 flex items-center justify-between text-[11px] font-mono text-gray-400">
+            <span>Gap: ${gapFormatted.ftIn}</span>
+            <span>(${gapFormatted.inOnly})</span>
+          </div>
+        `;
+
+        const leftVal = useSlope ? b.leftSlope : b.leftHoriz;
+        const centerVal = useSlope ? b.centerSlope : b.centerHoriz;
+        const rightVal = useSlope ? b.rightSlope : b.rightHoriz;
+
+        const leftFmt = formatImperial(leftVal, c.denom, true);
+        const centerFmt = formatImperial(centerVal, c.denom, true);
+        const rightFmt = formatImperial(rightVal, c.denom, true);
+
+        const showL = state.markFilter === 'all' || state.markFilter === 'left';
+        const showC = state.markFilter === 'all' || state.markFilter === 'center';
+        const showR = state.markFilter === 'all' || state.markFilter === 'right';
+
+        const rowBg = isSelected
+          ? 'bg-green-950/45 border-l-4 border-l-accentGreen'
+          : 'hover:bg-panelBg/60 border-l-4 border-l-transparent';
+
+        html += `
+          <div onclick="selectBaluster(${b.index})" class="${rowBg} px-4 py-2.5 cursor-pointer transition grid grid-cols-12 items-center gap-2">
+            <!-- Left column: Feet + Inches + Fraction -->
+            <div class="col-span-5 font-mono text-xs sm:text-sm space-y-0.5">
+              ${showL ? `<div class="text-accentYellow font-semibold"><span class="text-[10px] opacity-80">L:</span> ${leftFmt.ftIn}</div>` : ''}
+              ${showC ? `<div class="text-white font-bold"><span class="text-[10px] text-gray-400">C:</span> ${centerFmt.ftIn}</div>` : ''}
+              ${showR ? `<div class="text-accentOrange font-semibold"><span class="text-[10px] opacity-80">R:</span> ${rightFmt.ftIn}</div>` : ''}
+            </div>
+
+            <!-- Center column: Baluster Number -->
+            <div class="col-span-2 flex flex-col items-center justify-center">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center font-mono font-extrabold text-sm ${isSelected ? 'bg-accentGreen text-black shadow-lg shadow-green-900/50' : 'bg-panelBg text-gray-300 border border-gray-700'}">
+                ${b.number}
+              </span>
+            </div>
+
+            <!-- Right column: Total Inches + Fraction -->
+            <div class="col-span-5 text-right font-mono text-xs sm:text-sm space-y-0.5">
+              ${showL ? `<div class="text-accentYellow/90">${leftFmt.inOnly}</div>` : ''}
+              ${showC ? `<div class="text-white font-bold">${centerFmt.inOnly}</div>` : ''}
+              ${showR ? `<div class="text-accentOrange/90">${rightFmt.inOnly}</div>` : ''}
+            </div>
+          </div>
+        `;
+      });
+
+      // End Gap & Final Wall / Post Row
+      const endGapVal = useSlope ? c.lastGapSlope : c.lastGapHoriz;
+      const endGapFmt = formatImperial(endGapVal, c.denom, false);
+      const totalEndVal = useSlope ? c.totalSlope : c.totalRun;
+      const totalEndFmt = formatImperial(totalEndVal, c.denom, true);
+
+      html += `
+        <div class="bg-[#17120e] px-4 py-1 flex items-center justify-between text-[11px] font-mono text-gray-400">
+          <span>Gap Final: ${endGapFmt.ftIn}</span>
+          <span>(${endGapFmt.inOnly})</span>
+        </div>
+        <div class="bg-[#201a14] px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-bold">${totalEndFmt.ftIn}</span>
+          <span class="text-gray-400 font-sans font-semibold uppercase tracking-wider">Poste / Pared Final</span>
+          <span class="text-gray-300">${totalEndFmt.inOnly}</span>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // INTERACTIVE HTML5 CANVAS DIAGRAM (INSPIRED BY REFERENCE SCREENSHOTS)
+    // =========================================================================
+
+    let balusterHitboxes = [];
+
+    function drawDiagram() {
+      const canvas = document.getElementById('balusterCanvas');
+      if (!canvas || !state.computed) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const c = state.computed;
+      const useSlope = state.refAxis === 'slope' && c.thetaDeg > 0.01;
+
+      // Clear background
+      ctx.fillStyle = '#090706';
+      ctx.fillRect(0, 0, W, H);
+
+      // Split Canvas into Top Zoomed Detail (0..132px) and Bottom Full Elevation (136..H)
+      const splitY = 132;
+
+      // -----------------------------------------------------------------------
+      // TOP PANEL: CLOSE-UP DETAIL (Wall -> Baluster 1 -> Gap -> Baluster 2)
+      // -----------------------------------------------------------------------
+      drawTopDetailPanel(ctx, W, splitY, c, useSlope);
+
+      // Divider line
+      ctx.strokeStyle = '#3d3024';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, splitY);
+      ctx.lineTo(W, splitY);
+      ctx.stroke();
+
+      // -----------------------------------------------------------------------
+      // BOTTOM PANEL: FULL RAILING ELEVATION (Sloped or Level + Dimension Arrows)
+      // -----------------------------------------------------------------------
+      drawBottomElevationPanel(ctx, W, splitY, H - splitY, c, useSlope);
+    }
+
+    function drawTopDetailPanel(ctx, W, H, c, useSlope) {
+      const postW = 18;
+      const startX = Math.max(24, W * 0.08);
+      const bWidthPx = Math.min(46, Math.max(28, W * 0.065));
+      const gap1Px = Math.min(130, Math.max(68, W * 0.19));
+      const gap2Px = Math.min(130, Math.max(68, W * 0.19));
+
+      const b1X = startX + postW + gap1Px;
+      const b2X = b1X + bWidthPx + gap2Px;
+
+      const topY = 34;
+      const botY = H - 12;
+      const barH = botY - topY;
+
+      // Draw Start Wall/Post (Magenta)
+      ctx.fillStyle = '#8c7d6e';
+      ctx.fillRect(startX, topY, postW, barH);
+      ctx.fillStyle = '#f4ece1';
+      ctx.font = '600 11px -apple-system, Helvetica, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Poste', startX + postW / 2, topY - 8);
+
+      // Draw Baluster 1 (Blue)
+      ctx.fillStyle = '#b87324';
+      ctx.fillRect(b1X, topY, bWidthPx, barH);
+      // Centerline inside Baluster 1
+      ctx.strokeStyle = '#86EFAC';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(b1X + bWidthPx / 2, topY);
+      ctx.lineTo(b1X + bWidthPx / 2, botY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 12px Menlo, ui-monospace, monospace';
+      ctx.fillText('1', b1X + bWidthPx / 2, topY - 8);
+
+      // Dimension: Wall to 1st Center (White line)
+      const wallEdgeX = startX + postW;
+      const b1CenterX = b1X + bWidthPx / 2;
+      const dim1Y = topY + barH * 0.34;
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(wallEdgeX, dim1Y);
+      ctx.lineTo(b1CenterX, dim1Y);
+      ctx.stroke();
+
+      const firstCenterVal = c.balusters.length > 0
+        ? (useSlope ? c.balusters[0].centerSlope : c.balusters[0].centerHoriz)
+        : 0;
+      const firstCenterStr = formatImperial(firstCenterVal, c.denom, false).ftIn;
+
+      ctx.fillStyle = '#f4ece1';
+      ctx.font = '600 10px -apple-system, Helvetica, sans-serif';
+      ctx.fillText('Poste a 1er Centro:', (wallEdgeX + b1CenterX) / 2, dim1Y + 15);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 11px Menlo, ui-monospace, monospace';
+      ctx.fillText(firstCenterStr, (wallEdgeX + b1CenterX) / 2, dim1Y + 29);
+
+      // If N >= 2, draw Baluster 2, Gap and Center-to-Center
+      if (c.N >= 2 && b2X + bWidthPx < W - 12) {
+        ctx.fillStyle = '#b87324';
+        ctx.fillRect(b2X, topY, bWidthPx, barH);
+
+        ctx.strokeStyle = '#86EFAC';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(b2X + bWidthPx / 2, topY);
+        ctx.lineTo(b2X + bWidthPx / 2, botY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 12px Menlo, ui-monospace, monospace';
+        ctx.fillText('2', b2X + bWidthPx / 2, topY - 8);
+
+        // Gap Dimension (Magenta line at top)
+        const b1RightX = b1X + bWidthPx;
+        const gapStr = formatImperial(useSlope ? c.interiorGapSlope : c.interiorGapHoriz, c.denom, false).ftIn;
+        ctx.strokeStyle = '#8c7d6e';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(b1RightX, topY + 4);
+        ctx.lineTo(b2X, topY + 4);
+        ctx.stroke();
+
+        ctx.fillStyle = '#d49a42';
+        ctx.font = '600 10px -apple-system, Helvetica, sans-serif';
+        ctx.fillText('Gap', (b1RightX + b2X) / 2, topY - 17);
+        ctx.font = '700 11px Menlo, ui-monospace, monospace';
+        ctx.fillText(gapStr, (b1RightX + b2X) / 2, topY - 5);
+
+        // Center-to-Center Dimension (Green line)
+        const b2CenterX = b2X + bWidthPx / 2;
+        const ccY = topY + barH * 0.56;
+        const ccStr = formatImperial(useSlope ? c.ccSlope : c.ccHoriz, c.denom, false).ftIn;
+
+        ctx.strokeStyle = '#4ADE80';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(b1CenterX, ccY);
+        ctx.lineTo(b2CenterX, ccY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#86EFAC';
+        ctx.font = '600 10px -apple-system, Helvetica, sans-serif';
+        ctx.fillText('Centro a Centro:', (b1CenterX + b2CenterX) / 2, ccY + 15);
+        ctx.font = '700 11px Menlo, ui-monospace, monospace';
+        ctx.fillText(ccStr, (b1CenterX + b2CenterX) / 2, ccY + 29);
+      }
+    }
+
+    function drawBottomElevationPanel(ctx, W, offsetY, H, c, useSlope) {
+      balusterHitboxes = [];
+
+      const padX = 24;
+      const postW = 8;
+      const innerW = W - (padX * 2) - (postW * 2);
+      const scaleX = innerW / Math.max(0.1, c.totalRun);
+
+      // Visual slope tilt (clamped nicely so it always fits inside the panel)
+      const visualAngleRad = Math.min(c.thetaRad, 26 * Math.PI / 180);
+      const maxRisePx = Math.min(48, innerW * Math.tan(visualAngleRad));
+
+      const baseTopY = offsetY + 14 + maxRisePx;
+      const railHeight = H - 36 - maxRisePx;
+
+      // Helper for Y offset along the slope
+      const getSlopeShiftY = (xRel) => {
+        if (c.thetaDeg <= 0.01) return 0;
+        return -(xRel / Math.max(1, innerW)) * maxRisePx;
+      };
+
+      const startInnerX = padX + postW;
+      const endInnerX = startInnerX + innerW;
+
+      // Draw Top & Bottom Rails (Red/Gray architectural lines)
+      ctx.strokeStyle = '#d49a42';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(startInnerX, baseTopY);
+      ctx.lineTo(endInnerX, baseTopY + getSlopeShiftY(innerW));
+      ctx.stroke();
+
+      ctx.strokeStyle = '#5a4a3a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(startInnerX, baseTopY + railHeight);
+      ctx.lineTo(endInnerX, baseTopY + railHeight + getSlopeShiftY(innerW));
+      ctx.stroke();
+
+      // Draw Start Post (Magenta)
+      ctx.fillStyle = '#8c7d6e';
+      ctx.fillRect(padX, baseTopY - 6, postW, railHeight + 12);
+
+      // Draw End Post (Magenta)
+      const endShiftY = getSlopeShiftY(innerW);
+      ctx.fillStyle = '#8c7d6e';
+      ctx.fillRect(endInnerX, baseTopY + endShiftY - 6, postW, railHeight + 12);
+
+      // Draw Balusters
+      const bWidthPx = Math.max(4, c.balusterWidthHoriz * scaleX);
+
+      c.balusters.forEach((b) => {
+        const xLeft = startInnerX + (b.leftHoriz * scaleX);
+        const shiftY = getSlopeShiftY(b.centerHoriz * scaleX);
+        const yTop = baseTopY + shiftY;
+        const isSelected = b.index === state.selectedIndex;
+
+        ctx.fillStyle = isSelected ? '#22C55E' : '#b87324';
+        ctx.fillRect(xLeft, yTop, bWidthPx, railHeight);
+
+        // Save hitbox for tap/click
+        balusterHitboxes.push({
+          index: b.index,
+          x: xLeft - 6,
+          y: offsetY,
+          w: bWidthPx + 12,
+          h: H
+        });
+
+        // Number pill below each baluster (skip every other if crowded)
+        const showNumber = c.N <= 22 || b.number % Math.ceil(c.N / 18) === 1 || isSelected;
+        if (showNumber) {
+          const cx = xLeft + bWidthPx / 2;
+          const cy = yTop + railHeight + 12;
+
+          ctx.fillStyle = isSelected ? '#22C55E' : '#3d3024';
+          ctx.beginPath();
+          ctx.roundRect(cx - 9, cy - 7, 18, 14, 4);
+          ctx.fill();
+
+          ctx.fillStyle = isSelected ? '#000000' : '#D1D5DB';
+          ctx.font = '700 9px Menlo, ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(b.number), cx, cy + 3);
+        }
+      });
+
+      // Draw Dimension Arrows from Start Post to Selected Baluster (Left, Center, Right)
+      const sel = c.balusters[state.selectedIndex];
+      if (sel) {
+        const leftX = startInnerX + (sel.leftHoriz * scaleX);
+        const centerX = startInnerX + (sel.centerHoriz * scaleX);
+        const rightX = startInnerX + (sel.rightHoriz * scaleX);
+
+        const leftVal = useSlope ? sel.leftSlope : sel.leftHoriz;
+        const centerVal = useSlope ? sel.centerSlope : sel.centerHoriz;
+        const rightVal = useSlope ? sel.rightSlope : sel.rightHoriz;
+
+        const rows = [
+          { targetX: leftX, color: '#EAB308', label: formatImperial(leftVal, c.denom, false).ftIn, y: offsetY + 26 },
+          { targetX: centerX, color: '#FFFFFF', label: formatImperial(centerVal, c.denom, false).ftIn, y: offsetY + 56 },
+          { targetX: rightX, color: '#F39200', label: formatImperial(rightVal, c.denom, false).ftIn, y: offsetY + 86 }
+        ];
+
+        rows.forEach((r) => {
+          // Horizontal arrow line
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(startInnerX, r.y);
+          ctx.lineTo(r.targetX, r.y);
+          ctx.stroke();
+
+          // Arrowheads
+          drawArrowHead(ctx, startInnerX, r.y, 'left', r.color);
+          drawArrowHead(ctx, r.targetX, r.y, 'right', r.color);
+
+          // Label badge with dark pill background for readability
+          const textW = ctx.measureText(r.label).width + 12;
+          let labelX = Math.min(W - textW / 2 - 12, Math.max(startInnerX + textW / 2 + 8, (startInnerX + r.targetX) / 2));
+
+          ctx.fillStyle = 'rgba(11, 13, 16, 0.85)';
+          ctx.beginPath();
+          ctx.roundRect(labelX - textW / 2, r.y - 10, textW, 18, 5);
+          ctx.fill();
+
+          ctx.fillStyle = r.color;
+          ctx.font = '700 11px Menlo, ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(r.label, labelX, r.y + 3);
+        });
+      }
+    }
+
+    function drawArrowHead(ctx, x, y, dir, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      if (dir === 'left') {
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 5, y - 3.5);
+        ctx.lineTo(x + 5, y + 3.5);
+      } else {
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - 5, y - 3.5);
+        ctx.lineTo(x - 5, y + 3.5);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS & INTERACTIVITY
+    // =========================================================================
+
+    function selectBaluster(index) {
+      state.selectedIndex = index;
+      updateUI();
+    }
+
+    function setDistanceType(type) {
+      state.distanceType = type;
+      // Inclinada sin ángulo no tiene sentido: pasa a Pitch automáticamente
+      if (type === 'slope' && state.slopeMode === 'level') {
+        setSlopeMode('pitch');
+        state.autoSloped = true;   // el ángulo lo puso el botón, no el usuario
+      } else if (type === 'run' && state.autoSloped) {
+        setSlopeMode('level');     // regresa a plano
+      }
+      const runBtn = document.getElementById('distTypeRun');
+      const slopeBtn = document.getElementById('distTypeSlope');
+      if (type === 'run') {
+        runBtn.className = 'px-2 py-0.5 rounded-md font-semibold bg-accentBlue text-[#14100d] transition';
+        slopeBtn.className = 'px-2 py-0.5 rounded-md font-semibold text-gray-400 hover:text-white transition';
+      } else {
+        slopeBtn.className = 'px-2 py-0.5 rounded-md font-semibold bg-accentBlue text-[#14100d] transition';
+        runBtn.className = 'px-2 py-0.5 rounded-md font-semibold text-gray-400 hover:text-white transition';
+      }
+      calculateBalusters();
+    }
+
+    function setSlopeMode(mode) {
+      state.autoSloped = false;
+      state.slopeMode = mode;
+      const modes = ['level', 'deg', 'pitch'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`slopeMode${m.charAt(0).toUpperCase() + m.slice(1)}`);
+        if (m === mode) {
+          btn.className = 'py-1.5 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition';
+        } else {
+          btn.className = 'py-1.5 rounded-lg font-semibold text-gray-400 hover:text-white transition';
+        }
+      });
+
+      document.getElementById('degInputContainer').classList.toggle('hidden', mode !== 'deg');
+      document.getElementById('pitchInputContainer').classList.toggle('hidden', mode !== 'pitch');
+
+      // If switching to angled mode, default refAxis to slope for convenience
+      if (mode !== 'level' && state.refAxis === 'run') {
+        state.refAxis = 'slope';
+        updateRefAxisButtons();
+      }
+      calculateBalusters();
+    }
+
+    function setCalcMode(mode) {
+      state.calcMode = mode;
+      const maxBtn = document.getElementById('calcModeMaxGap');
+      const forceBtn = document.getElementById('calcModeForceCount');
+      if (mode === 'maxGap') {
+        maxBtn.className = 'py-2 px-2 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition';
+        forceBtn.className = 'py-2 px-2 rounded-lg font-semibold text-gray-400 hover:text-white transition';
+        document.getElementById('maxGapRow').classList.remove('hidden');
+        document.getElementById('forceCountRow').classList.add('hidden');
+      } else {
+        forceBtn.className = 'py-2 px-2 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition';
+        maxBtn.className = 'py-2 px-2 rounded-lg font-semibold text-gray-400 hover:text-white transition';
+        document.getElementById('forceCountRow').classList.remove('hidden');
+        document.getElementById('maxGapRow').classList.add('hidden');
+      }
+      calculateBalusters();
+    }
+
+    function adjustBalusterCount(delta) {
+      const input = document.getElementById('forceCountInput');
+      const next = Math.max(1, Math.min(200, (parseInt(input.value, 10) || 1) + delta));
+      input.value = next;
+      state.forceCount = next;
+      calculateBalusters();
+    }
+
+    function setMarkFilter(filter) {
+      state.markFilter = filter;
+      ['all', 'center', 'left', 'right'].forEach(f => {
+        const btn = document.getElementById(`filter${f.charAt(0).toUpperCase() + f.slice(1)}`);
+        if (f === filter) {
+          btn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg font-semibold text-gray-400 hover:text-white transition';
+        }
+      });
+      renderMarksList();
+    }
+
+    function setRefAxis(axis) {
+      state.refAxis = axis;
+      updateRefAxisButtons();
+      updateUI();
+    }
+
+    function updateRefAxisButtons() {
+      const runBtn = document.getElementById('refRunBtn');
+      const slopeBtn = document.getElementById('refSlopeBtn');
+      if (state.refAxis === 'run') {
+        runBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-gray-700 text-white transition';
+        slopeBtn.className = 'px-2.5 py-1 rounded-lg font-semibold text-gray-400 hover:text-white transition';
+      } else {
+        slopeBtn.className = 'px-2.5 py-1 rounded-lg font-semibold bg-accentBlue text-[#14100d] transition';
+        runBtn.className = 'px-2.5 py-1 rounded-lg font-semibold text-gray-400 hover:text-white transition';
+      }
+    }
+
+    function copyMarksToClipboard() {
+      const c = state.computed;
+      if (!c) return;
+
+      const useSlope = state.refAxis === 'slope' && c.thetaDeg > 0.01;
+      const modeTitle = useSlope ? 'SOBRE RIEL INCLINADO (SLOPE)' : 'MEDIDA HORIZONTAL (RUN)';
+
+      let lines = [
+        `=== LISTA DE BALAUSTRES (${c.N} unidades) ===`,
+        `Apertura Total: ${formatImperial(useSlope ? c.totalSlope : c.totalRun, c.denom, false).ftIn} (${modeTitle})`,
+        `Inclinación: ${c.thetaDeg.toFixed(1)}° (${c.pitchVal.toFixed(1)}/12)`,
+        `Ancho Balaustre: ${formatImperial(c.balusterWidthHoriz, c.denom, false).inOnly} | Gap: ${formatImperial(useSlope ? c.interiorGapSlope : c.interiorGapHoriz, c.denom, false).inOnly} | C-C: ${formatImperial(useSlope ? c.ccSlope : c.ccHoriz, c.denom, false).inOnly}`,
+        `----------------------------------------`,
+        `Inicio (Poste): 0' 0"`
+      ];
+
+      c.balusters.forEach(b => {
+        const cVal = useSlope ? b.centerSlope : b.centerHoriz;
+        const lVal = useSlope ? b.leftSlope : b.leftHoriz;
+        const rVal = useSlope ? b.rightSlope : b.rightHoriz;
+        const cFmt = formatImperial(cVal, c.denom, true);
+        const lFmt = formatImperial(lVal, c.denom, false);
+        const rFmt = formatImperial(rVal, c.denom, false);
+        lines.push(`#${b.number} -> Centro: ${cFmt.ftIn} (${cFmt.inOnly})  [Izq: ${lFmt.inOnly} | Der: ${rFmt.inOnly}]`);
+      });
+
+      const endFmt = formatImperial(useSlope ? c.totalSlope : c.totalRun, c.denom, false);
+      lines.push(`Final (Poste): ${endFmt.ftIn} (${endFmt.inOnly})`);
+
+      const textToCopy = lines.join('\n');
+
+      // Use fallback textarea + execCommand for reliable iframe compatibility
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Lista de centros copiada al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function toggleHelpModal(show) {
+      const modal = document.getElementById('helpModal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function resetDefaults() {
+      state.totalOpeningRaw = '40 7/8"';
+      state.distanceType = 'run';
+      state.slopeMode = 'level';
+      state.degrees = 35;
+      state.pitch = 7;
+      state.calcMode = 'maxGap';
+      state.maxGapRaw = '4"';
+      state.forceCount = 7;
+      state.balusterWidthRaw = '1 1/2"';
+      state.forceFirst = false;
+      state.firstGapRaw = '3"';
+      state.forceLast = false;
+      state.lastGapRaw = '3"';
+      state.selectedIndex = 0;
+      state.refAxis = 'run';
+
+      document.getElementById('totalOpeningInput').value = state.totalOpeningRaw;
+      document.getElementById('degreesInput').value = state.degrees;
+      document.getElementById('pitchInput').value = state.pitch;
+      document.getElementById('maxGapInput').value = state.maxGapRaw;
+      document.getElementById('forceCountInput').value = state.forceCount;
+      document.getElementById('balusterWidthInput').value = state.balusterWidthRaw;
+      document.getElementById('forceFirstToggle').checked = false;
+      document.getElementById('forceLastToggle').checked = false;
+      document.getElementById('forceFirstInputWrapper').classList.add('hidden');
+      document.getElementById('forceLastInputWrapper').classList.add('hidden');
+
+      setDistanceType('run');
+      setSlopeMode('level');
+      setCalcMode('maxGap');
+      updateRefAxisButtons();
+      calculateBalusters();
+      showToast('Valores de ejemplo restaurados');
+    }
+
+    // Attach Input Listeners
+    function bindInputs() {
+      document.getElementById('totalOpeningInput').addEventListener('input', (e) => {
+        state.totalOpeningRaw = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('degreesInput').addEventListener('input', (e) => {
+        state.degrees = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('pitchInput').addEventListener('input', (e) => {
+        state.pitch = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('maxGapInput').addEventListener('input', (e) => {
+        state.maxGapRaw = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('forceCountInput').addEventListener('input', (e) => {
+        state.forceCount = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('balusterWidthInput').addEventListener('input', (e) => {
+        state.balusterWidthRaw = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('forceFirstToggle').addEventListener('change', (e) => {
+        state.forceFirst = e.target.checked;
+        document.getElementById('forceFirstInputWrapper').classList.toggle('hidden', !e.target.checked);
+        calculateBalusters();
+      });
+
+      document.getElementById('firstGapInput').addEventListener('input', (e) => {
+        state.firstGapRaw = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('forceLastToggle').addEventListener('change', (e) => {
+        state.forceLast = e.target.checked;
+        document.getElementById('forceLastInputWrapper').classList.toggle('hidden', !e.target.checked);
+        calculateBalusters();
+      });
+
+      document.getElementById('lastGapInput').addEventListener('input', (e) => {
+        state.lastGapRaw = e.target.value;
+        calculateBalusters();
+      });
+
+      document.getElementById('precisionSelect').addEventListener('change', (e) => {
+        state.precision = parseInt(e.target.value, 10);
+        calculateBalusters();
+      });
+
+      // Canvas click / touch detection to select balusters interactively
+      const canvas = document.getElementById('balusterCanvas');
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+
+        // Find closest hitbox
+        let closestIdx = -1;
+        let minDist = Infinity;
+
+        balusterHitboxes.forEach(hb => {
+          if (clickY >= hb.y && clickY <= hb.y + hb.h) {
+            const center = hb.x + hb.w / 2;
+            const dist = Math.abs(clickX - center);
+            if (dist < minDist && dist <= Math.max(hb.w, 28)) {
+              minDist = dist;
+              closestIdx = hb.index;
+            }
+          }
+        });
+
+        if (closestIdx !== -1) {
+          selectBaluster(closestIdx);
+        }
+      });
+
+      // Redraw canvas on resize
+      window.addEventListener('resize', () => {
+        drawDiagram();
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      bindInputs();
+      calculateBalusters();
+    });
+  </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
