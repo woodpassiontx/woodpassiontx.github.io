@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Escuadrar">
+<meta name="apple-mobile-web-app-title" content="Woodie Escuadrar">
 <meta name="theme-color" content="#14100d">
-<title>ADA CORE/OS | WoodPassionTX — Módulo//:>Escuadrar</title>
+<title>ADA CORE/OS | WoodPassionTX — WOODIE//:>Escuadrar</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Calculadora para escuadrar un área de obra. Da la diagonal que deben medir dos esquinas opuestas, revisa si un rectángulo está a escuadra, calcula la escuadra 3-4-5 y resuelve un triángulo de 90 grados. Estilo oscuro en tonos madera y dorado.">
@@ -60,7 +60,7 @@
 
 <header class="brand-header">
   <div class="ada-top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO ESCUADRAR</span></div>
-  <div class="brand-title">WoodPassionTX | <span class="brand-module">Módulo//:&gt;Escuadrar</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">WOODIE//:&gt;Escuadrar</span></div>
   <div class="brand-author">por: Carlos A. Carranco</div>
 </header>
 
@@ -223,7 +223,7 @@ function calcRect() {
   }
   v.className = "verdict " + cls; v.innerHTML = msg + (sub ? "<small>" + sub + "</small>" : "");
   drawRect(L, A);
-  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\n" +
+  lastCopy = "ADA CORE/OS | WoodPassionTX - WOODIE//:>Escuadrar\nAutor: Carlos A. Carranco\n" +
     "Área: " + fmtFt(L) + " × " + fmtFt(A) + "\nDiagonal exacta: " + fmtFt(D) + " (" + fmtIn(D) + ")\nTolerancia: " + fmtIn(tol) +
     (h1 ? "\nDiagonal 1 medida: " + fmtFt(d1) : "") + (h2 ? "\nDiagonal 2 medida: " + fmtFt(d2) : "") +
     "\nResultado: " + (msg.replace(/<[^>]+>/g, ""));
@@ -254,7 +254,7 @@ function calc345() {
   var b = a * 4 / 3, c = a * 5 / 3;
   setT("tAo", fmtFt(a)); setT("tBo", fmtFt(b)); setT("tCo", fmtFt(c)); setT("tCs", fmtIn(c));
   draw345(1);
-  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\nEscuadra 3-4-5\nLado A: " + fmtFt(a) + "\nLado B: " + fmtFt(b) + "\nDiagonal: " + fmtFt(c) + " (" + fmtIn(c) + ")";
+  lastCopy = "ADA CORE/OS | WoodPassionTX - WOODIE//:>Escuadrar\nAutor: Carlos A. Carranco\nEscuadra 3-4-5\nLado A: " + fmtFt(a) + "\nLado B: " + fmtFt(b) + "\nDiagonal: " + fmtFt(c) + " (" + fmtIn(c) + ")";
 }
 function draw345(on) {
   var s = $("t345Svg");
@@ -290,7 +290,7 @@ function calcTri() {
   setT("oT", T.toFixed(2) + "°"); setT("oP", "Pitch " + (Math.tan(T * rad) * 12).toFixed(2) + "/12");
   var area = X * Y / 2 / 144; setT("oAr", area.toFixed(2) + " ft²");
   drawTri(1);
-  lastCopy = "ADA CORE/OS | WoodPassionTX - Módulo//:>Escuadrar\nAutor: Carlos A. Carranco\nTriángulo 90°\nLargo: " + fmtFt(X) + "\nAncho: " + fmtFt(Y) + "\nDiagonal: " + fmtFt(R) + " (" + fmtIn(R) + ")\nθ: " + T.toFixed(2) + "°\nÁrea: " + area.toFixed(2) + " ft²";
+  lastCopy = "ADA CORE/OS | WoodPassionTX - WOODIE//:>Escuadrar\nAutor: Carlos A. Carranco\nTriángulo 90°\nLargo: " + fmtFt(X) + "\nAncho: " + fmtFt(Y) + "\nDiagonal: " + fmtFt(R) + " (" + fmtIn(R) + ")\nθ: " + T.toFixed(2) + "°\nÁrea: " + area.toFixed(2) + " ft²";
 }
 function drawTri(on) {
   var s = $("t90Svg");
