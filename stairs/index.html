@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Woodie Escuadrar">
+<meta name="theme-color" content="#14100d">
+<title>ADA CORE/OS | WoodPassionTX — WOODIE//:>Stairs</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Woodie Stairs escalera zanca">
+<style>
+  :root{--bg:#14100d;--panel:#1e1813;--card:#282019;--input:#17120e;--gold:#d49a42;--amber:#b87324;--cream:#f4ece1;--muted:#a69583;--green:#22c55e;--red:#ef6a4a;--border:#3d3024}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--cream);line-height:1.4;padding-bottom:40px}
+  .brand-header{background:linear-gradient(135deg,#1b140f 0%,#2a1f16 60%,#19130e 100%);border-bottom:2px solid var(--gold);padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+  .ada-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .ada-tag{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--green);background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 6px var(--green)}
+  .brand-title{font-size:18px;font-weight:800;color:var(--gold);margin:4px 0 2px}
+  .brand-module{font-family:ui-monospace,Menlo,monospace;color:var(--cream);font-weight:600;font-size:14px}
+  .brand-author{font-size:12px;color:var(--muted)}
+  .container{max-width:720px;margin:0 auto;padding:14px}
+  .tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .tab{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);border:0;background:transparent;cursor:pointer}
+  .tab.on{background:var(--gold);color:#14100d}
+  .panel{display:none}.panel.on{display:block}
+  .bar{background:linear-gradient(90deg,var(--amber),#7c4912);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .card{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:12px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(61,48,36,.6);gap:10px}
+  .row:last-child{border-bottom:none}
+  .lab{font-size:14px;font-weight:600}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  input[type=text],select{background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:9px 10px;border-radius:8px;font-size:16px;font-weight:700;width:150px;text-align:right;outline:none}
+  select{text-align:left;width:100%;margin-top:6px}
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .res{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 10px}
+  .res.hl{border-left-color:var(--green);background:rgba(34,197,94,.08)}
+  .res.full{grid-column:1/-1}
+  .rt{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .rv{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .res.hl .rv{color:var(--green)}
+  .rs{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+  .verdict{border-radius:10px;padding:12px;font-weight:800;font-size:15px;margin-bottom:10px;text-align:center;border:1px solid var(--border);background:var(--card);color:var(--muted)}
+  .verdict.ok{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+  .verdict.bad{background:rgba(239,106,74,.14);border-color:var(--red);color:var(--red)}
+  .verdict small{display:block;font-weight:600;font-size:12px;margin-top:4px;color:var(--cream)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{flex:1;min-width:70px;background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 4px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+  .btn{width:100%;background:var(--gold);color:#14100d;border:0;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer}
+  svg{width:100%;height:170px;display:block;background:#090706;border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
+  .note{font-size:12px;color:var(--muted);padding:2px 2px 0}
+  .err{color:var(--red);font-size:13px;font-weight:700}
+  .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .tbl th{font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .tbl th:last-child,.tbl td:last-child{text-align:right}
+  .tbl td{padding:8px;border-bottom:1px solid rgba(61,48,36,.6);font-size:15px;font-weight:700}
+  .tbl tr.mid td{color:var(--green)}
+  .warn{background:rgba(212,154,66,.12);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
+  svg{height:200px}
+  .g3{grid-template-columns:repeat(3,1fr)}.g3 .rv{font-size:17px}.g3 .rt{font-size:10px}
+</style>
+</head>
+<body>
+
+<div class="wp-logo" style="background:#f3ece2;border-bottom:3px solid #b87324;text-align:center;padding:10px 12px 8px">
+  <img src="logo.jpg" alt="WoodPassionTX — Carlos A. Carranco, Construction &amp; Carpentry" style="max-width:100%;width:420px;height:auto;display:block;margin:0 auto">
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:800;font-size:13px;letter-spacing:.5px;color:#14100d;margin-top:2px">www.woodpassiontx.com</div>
+</div>
+<header class="brand-header">
+  <div class="ada-top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO STAIRS</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">WOODIE//:&gt;Stairs</span></div>
+  <div class="brand-author">por: Carlos A. Carranco</div>
+</header>
+
+<div class="container">
+  <svg id="svgMap" viewBox="0 0 340 226" preserveAspectRatio="xMidYMid meet" style="height:226px">
+    <defs><marker id="sW" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#ffffff"/></marker><marker id="sG" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#22c55e"/></marker></defs>
+    <g fill="none" stroke="#d49a42" stroke-width="2.5"><path d="M50 180 L50 150 L90 150 L90 120 L130 120 L130 90 L170 90 L170 60 L210 60 L210 30 L250 30"/></g>
+    <g stroke="#8c7d6e" stroke-width="2" fill="none"><line x1="30" y1="180" x2="270" y2="180"/><line x1="210" y1="30" x2="270" y2="30"/></g>
+    <g stroke="#6b5a49" stroke-dasharray="3 3"><line x1="50" y1="180" x2="250" y2="30"/></g>
+    <g stroke-width="1.6">
+      <line x1="288" y1="32" x2="288" y2="178" stroke="#fff" marker-start="url(#sW)" marker-end="url(#sW)"/>
+      <line x1="90" y1="136" x2="130" y2="136" stroke="#fff" marker-start="url(#sW)" marker-end="url(#sW)"/>
+      <line x1="146" y1="92" x2="146" y2="118" stroke="#22c55e" marker-start="url(#sG)" marker-end="url(#sG)"/>
+      <line x1="50" y1="196" x2="250" y2="196" stroke="#22c55e" marker-start="url(#sG)" marker-end="url(#sG)"/>
+      <line x1="60" y1="167" x2="240" y2="35" stroke="#22c55e" marker-start="url(#sG)" marker-end="url(#sG)" transform="translate(-12,-8)"/>
+    </g>
+    <g font-size="14" font-weight="800" font-family="-apple-system,sans-serif">
+      <text x="294" y="110" fill="#fff">A</text><text x="104" y="131" fill="#fff">B</text><text x="152" y="110" fill="#22c55e">E</text>
+      <text x="140" y="212" fill="#22c55e">G</text><text x="110" y="96" fill="#22c55e">F</text>
+      <text x="168" y="85" fill="#fff" font-size="11">C máx</text>
+    </g>
+    <text x="20" y="224" fill="#a69583" font-size="10">Blanco = tus datos · Verde = resultados · C = tope permitido</text>
+  </svg>
+  <div class="card" style="border-top:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px">
+    <div class="rt" style="margin-bottom:6px">¿Cómo se llama cada letra?</div>
+    <div style="font-size:13px;line-height:1.55">
+      <b style="color:var(--gold)">A</b> Altura total (piso a piso) · <i>Total rise</i><br>
+      <b style="color:var(--gold)">B</b> Huella (donde se pisa) · <i>Tread run</i><br>
+      <b style="color:var(--gold)">C</b> Contrahuella máxima (lo que sube cada escalón) · <i>Max riser</i><br>
+      <b style="color:var(--gold)">D</b> Ancho de la escalera · <i>Stair width</i><br>
+      <b style="color:var(--green)">E</b> Contrahuella real · <i>Actual riser</i><br>
+      <b style="color:var(--green)">F</b> Largo de la zanca · <i>Stringer length</i> (la tabla inclinada)<br>
+      <b style="color:var(--green)">G</b> Recorrido horizontal · <i>Total run</i>
+    </div>
+  </div>
+  <div style="height:10px"></div>
+  <svg id="svg" viewBox="0 0 380 190" preserveAspectRatio="xMidYMid meet"></svg>
+
+  <div class="bar"><span>1. Medidas de la escalera</span><span style="font-size:11px">Ej: 3' = 36&quot;</span></div>
+  <div class="card">
+    <div class="row"><div class="lab">A · Altura total<span class="sub">Total rise · del piso de abajo al piso de arriba</span></div><input type="text" id="iA" value="9'-1" inputmode="text"></div>
+    <div class="row"><div class="lab">B · Huella<span class="sub">Tread run · lo que mide cada escalón en horizontal</span></div><input type="text" id="iB" value="10 1/2" inputmode="text"></div>
+    <div class="row"><div class="lab">C · Contrahuella máxima<span class="sub">Max riser · el código permite 7 3/4"</span></div><input type="text" id="iC" value="7 3/4" inputmode="text"></div>
+    <div class="row"><div class="lab">D · Ancho<span class="sub">Width · mínimo 36" en casa</span></div><input type="text" id="iD" value="36" inputmode="text"></div>
+    <div class="row"><div class="lab">Grosor del escalón<span class="sub">Tread thickness · para cortar la zanca de abajo</span></div><input type="text" id="iT" value="1" inputmode="text"></div>
+    <div class="row"><div class="lab">Zancas cada<span class="sub">Stringer spacing · O.C.</span></div>
+      <select id="iO" style="width:150px;margin-top:0"><option value="12">12"</option><option value="16" selected>16"</option></select></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="bar"><span>2. Para cortar</span></div>
+  <div class="card">
+    <div class="warn" id="warn" style="display:none"></div>
+    <div class="grid g3" id="g3"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="bar"><span>3. Tabla de escalones</span><span style="font-size:11px" id="tblNote"></span></div>
+  <div class="card">
+    <table class="tbl"><thead><tr><th>Escalón</th><th>Altura desde el piso</th><th>Recorrido</th></tr></thead><tbody id="tbody"></tbody></table>
+    <div class="note" style="margin-top:8px">Marca la zanca con la escuadra: contrahuella E en un brazo y huella B en el otro. Al corte de abajo réstale el grosor del escalón.</div>
+  </div>
+
+  <button class="btn" id="copyBtn" type="button">📋 Copiar Resumen</button>
+</div>
+<script>
+var lastCopy = "";
+/* ---------- medidas ---------- */
+function parseImperial(str) {
+  if (typeof str === "number") return str;
+  if (!str) return NaN;
+  var s = String(str).toLowerCase()
+    .replace(/[’′‘`]/g, "'").replace(/[”″“]/g, '"').replace(/,/g, ".")
+    .replace(/\b(feet|foot|ft|pies|pie)\b\.?/g, "'")
+    .replace(/\b(inches|inch|in|pulgadas|pulgada|pulg)\b\.?/g, '"')
+    .replace(/"/g, " ").trim();
+  if (!s) return NaN;
+  var feet = 0, rest = s, p = s.indexOf("'");
+  if (p !== -1) { feet = parseFloat(s.slice(0, p)) || 0; rest = s.slice(p + 1); }
+  rest = rest.replace(/^[\s\-]+/, "").replace(/(\d)\s*-\s*(\d+\s*\/)/g, "$1 $2").trim();
+  var inches = 0, t = rest ? rest.split(/\s+/) : [];
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].indexOf("/") !== -1) {
+      var f = t[i].split("/"), n = parseFloat(f[0]), d = parseFloat(f[1]);
+      if (d && !isNaN(n)) inches += n / d;
+    } else { var v = parseFloat(t[i]); if (!isNaN(v)) inches += v; }
+  }
+  return feet * 12 + inches;
+}
+function gcd(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+function parts(inch, d) {
+  d = d || 16;
+  var neg = inch < 0, u = Math.round(Math.abs(inch) * d), whole = Math.floor(u / d), r = u % d, f = "";
+  if (r) { var g = gcd(r, d); f = (r / g) + "/" + (d / g); }
+  return { neg: neg, whole: whole, f: f };
+}
+function fmtFt(inch) {
+  var p = parts(inch), ft = Math.floor(p.whole / 12), i = p.whole % 12;
+  return (p.neg ? "-" : "") + ft + "' " + i + (p.f ? " " + p.f : "") + '"';
+}
+function fmtIn(inch) {
+  var p = parts(inch);
+  return (p.neg ? "-" : "") + p.whole + (p.f ? " " + p.f : "") + '"';
+}
+function $(id) { return document.getElementById(id); }
+function setT(id, t) { $(id).textContent = t; }
+
+
+function res(t, v, s, cls) { return '<div class="res' + (cls ? " " + cls : "") + '"><div class="rt">' + t + '</div><div class="rv">' + v + '</div>' + (s ? '<div class="rs">' + s + '</div>' : '') + '</div>'; }
+function deg(r) { return (r * 180 / Math.PI).toFixed(1) + "°"; }
+
+function model() {
+  var A = parseImperial($("iA").value), B = parseImperial($("iB").value), C = parseImperial($("iC").value);
+  var D = parseImperial($("iD").value), T = parseImperial($("iT").value), O = parseFloat($("iO").value), err = "";
+  if (!(A > 0)) err = "Escribe la altura total";
+  else if (!(B > 0)) err = "Escribe la huella";
+  else if (!(C > 0)) err = "Escribe la contrahuella máxima";
+  if (isNaN(D)) D = 36; if (isNaN(T)) T = 0;
+  if (err) return { err: err };
+  var n = Math.ceil(A / C - 1e-9), E = A / n, tr = n - 1, G = tr * B;
+  var m = { A: A, B: B, C: C, D: D, T: T, n: n, E: E, tr: tr, G: G };
+  m.F = Math.sqrt(A * A + G * G);
+  m.ang = Math.atan(E / B) * 180 / Math.PI;
+  m.st = Math.ceil(D / O - 1e-9) + 1;
+  m.bot = E - T;
+  m.rule = 2 * E + B;
+  return m;
+}
+function draw(m) {
+  var s = $("svg");
+  if (!m) { s.innerHTML = ""; return; }
+  var x0 = 30, yb = 165, k = Math.min(300 / Math.max(m.G, 1), 130 / m.A);
+  var d = "M" + x0 + " " + yb;
+  for (var i = 1; i <= m.n; i++) {
+    var y = yb - i * m.E * k, xa = x0 + (i - 1) * m.B * k;
+    d += " L" + xa + " " + y;
+    if (i < m.n) d += " L" + (xa + m.B * k) + " " + y;
+  }
+  var g = '<defs><marker id="dW" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker></defs>';
+  g += '<line x1="' + (x0 - 10) + '" y1="' + yb + '" x2="' + (x0 + m.G * k + 40) + '" y2="' + yb + '" stroke="#8c7d6e" stroke-width="2"/>';
+  g += '<path d="' + d + '" fill="none" stroke="#d49a42" stroke-width="2.5"/>';
+  g += '<line x1="' + x0 + '" y1="' + yb + '" x2="' + (x0 + m.G * k) + '" y2="' + (yb - m.A * k) + '" stroke="#6b5a49" stroke-dasharray="3 3"/>';
+  var xr = x0 + m.G * k + 24;
+  g += '<line x1="' + xr + '" y1="' + yb + '" x2="' + xr + '" y2="' + (yb - m.A * k) + '" stroke="#fff" stroke-width="1.4" marker-start="url(#dW)" marker-end="url(#dW)"/>';
+  g += '<text x="' + (xr - 6) + '" y="' + (yb - m.A * k - 6) + '" fill="#fff" font-size="12" font-weight="700">' + fmtFt(m.A) + '</text>';
+  g += '<text x="' + (x0 + 6) + '" y="' + (yb + 18) + '" fill="#22c55e" font-size="12" font-weight="800">' + m.n + " contrahuellas de " + fmtIn(m.E) + " · huellas " + fmtIn(m.B) + '</text>';
+  g += '<text x="' + (x0 + 6) + '" y="' + (yb + 34) + '" fill="#22c55e" font-size="12" font-weight="800">Zanca ' + fmtFt(m.F) + " · " + m.ang.toFixed(1) + '°</text>';
+  s.innerHTML = g;
+}
+function calc() {
+  var m = model();
+  if (m.err) { $("err").textContent = m.err; $("g3").innerHTML = ""; $("grid").innerHTML = ""; $("tbody").innerHTML = ""; $("warn").style.display = "none"; setT("tblNote", ""); lastCopy = ""; draw(null); return; }
+  $("err").textContent = "";
+  $("g3").innerHTML = res("E · Contrahuella", fmtIn(m.E), "Riser · " + m.E.toFixed(3) + '"', "hl") + res("F · Zanca", fmtFt(m.F), "Stringer · largo de la tabla") + res("G · Recorrido", fmtFt(m.G), "Total run · horizontal");
+  $("grid").innerHTML = res("Contrahuellas", String(m.n), "Risers") + res("Huellas (escalones)", String(m.tr), "Treads") + res("Ángulo", m.ang.toFixed(1) + "°", "Slope") + res("Zancas", String(m.st), "Stringers a " + $("iO").value + '"') + res("Corte de abajo", fmtIn(m.bot), "Primera contrahuella menos el escalón") + res("2 × E + B", fmtIn(m.rule), "Ideal 24 a 25\"");
+  var warns = [];
+  if (m.E > 7.75 + 1e-6) warns.push("la contrahuella pasa de 7 3/4\"");
+  if (m.B < 10 - 1e-6) warns.push("la huella es menor a 10\"");
+  if (m.D < 36 - 1e-6) warns.push("el ancho es menor a 36\"");
+  if (m.rule < 24 - 1e-6 || m.rule > 25.5 + 1e-6) warns.push("2×E+B se sale de lo cómodo (24 a 25\")");
+  var w = $("warn");
+  if (warns.length) { w.style.display = ""; w.textContent = "⚠ Revisa: " + warns.join("; ") + ". Verifica el código de tu ciudad."; } else w.style.display = "none";
+  var h = "", cp = "WOODIE · Stairs\nAltura total A: " + fmtFt(m.A) + "\nHuella B: " + fmtIn(m.B) + "\nContrahuella máx C: " + fmtIn(m.C) + "\nAncho D: " + fmtIn(m.D) + "\nContrahuella real E: " + fmtIn(m.E) + " (" + m.n + " contrahuellas, " + m.tr + " huellas)\nZanca F: " + fmtFt(m.F) + "\nRecorrido G: " + fmtFt(m.G) + "\nÁngulo: " + m.ang.toFixed(1) + "°\nZancas: " + m.st + "\nCorte de abajo: " + fmtIn(m.bot);
+  for (var i = 1; i <= m.n; i++) h += "<tr><td>" + i + "</td><td>" + fmtIn(i * m.E) + "</td><td>" + (i === 1 ? "—" : fmtFt((i - 1) * m.B)) + "</td></tr>";
+  $("tbody").innerHTML = h; setT("tblNote", m.n + " escalones");
+  lastCopy = cp + "\n— www.woodpassiontx.com";
+  draw(m);
+}
+function initModule() {
+  ["iA", "iB", "iC", "iD", "iT"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  $("iO").addEventListener("change", calc);
+  calc();
+}
+function copiar() {
+  if (!lastCopy) return;
+  var done = function () { var b = $("copyBtn"), o = "📋 Copiar Resumen"; b.textContent = "✅ ¡Copiado!"; setTimeout(function () { b.textContent = o; }, 1600); };
+  var fb = function () {
+    try {
+      var ta = document.createElement("textarea"); ta.value = lastCopy; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e) {}
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastCopy).then(done, fb); else fb();
+}
+
+(function init() { initModule(); $("copyBtn").addEventListener("click", copiar); })();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
