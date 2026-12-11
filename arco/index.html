@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Woodie Escuadrar">
+<meta name="theme-color" content="#14100d">
+<title>ADA CORE/OS | WoodPassionTX — WOODIE//:>Arco</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Calculadora para trazar un arco en el marco (framing) de una puerta o entrada. Da el radio, el centro, el largo de la curva y una tabla de alturas para cortar la plantilla. Arco rebajado, medio punto y elíptico. Estilo oscuro en tonos madera y dorado.">
+<style>
+  :root{--bg:#14100d;--panel:#1e1813;--card:#282019;--input:#17120e;--gold:#d49a42;--amber:#b87324;--cream:#f4ece1;--muted:#a69583;--green:#22c55e;--red:#ef6a4a;--border:#3d3024}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--cream);line-height:1.4;padding-bottom:40px}
+  .brand-header{background:linear-gradient(135deg,#1b140f 0%,#2a1f16 60%,#19130e 100%);border-bottom:2px solid var(--gold);padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+  .ada-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .ada-tag{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--green);background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 6px var(--green)}
+  .brand-title{font-size:18px;font-weight:800;color:var(--gold);margin:4px 0 2px}
+  .brand-module{font-family:ui-monospace,Menlo,monospace;color:var(--cream);font-weight:600;font-size:14px}
+  .brand-author{font-size:12px;color:var(--muted)}
+  .container{max-width:720px;margin:0 auto;padding:14px}
+  .tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .tab{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);border:0;background:transparent;cursor:pointer}
+  .tab.on{background:var(--gold);color:#14100d}
+  .panel{display:none}.panel.on{display:block}
+  .bar{background:linear-gradient(90deg,var(--amber),#7c4912);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .card{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:12px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(61,48,36,.6);gap:10px}
+  .row:last-child{border-bottom:none}
+  .lab{font-size:14px;font-weight:600}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  input[type=text],select{background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:9px 10px;border-radius:8px;font-size:16px;font-weight:700;width:150px;text-align:right;outline:none}
+  select{text-align:left;width:100%;margin-top:6px}
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .res{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 10px}
+  .res.hl{border-left-color:var(--green);background:rgba(34,197,94,.08)}
+  .res.full{grid-column:1/-1}
+  .rt{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .rv{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .res.hl .rv{color:var(--green)}
+  .rs{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+  .verdict{border-radius:10px;padding:12px;font-weight:800;font-size:15px;margin-bottom:10px;text-align:center;border:1px solid var(--border);background:var(--card);color:var(--muted)}
+  .verdict.ok{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+  .verdict.bad{background:rgba(239,106,74,.14);border-color:var(--red);color:var(--red)}
+  .verdict small{display:block;font-weight:600;font-size:12px;margin-top:4px;color:var(--cream)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{flex:1;min-width:70px;background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 4px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+  .btn{width:100%;background:var(--gold);color:#14100d;border:0;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer}
+  svg{width:100%;height:170px;display:block;background:#090706;border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
+  .note{font-size:12px;color:var(--muted);padding:2px 2px 0}
+  .err{color:var(--red);font-size:13px;font-weight:700}
+  .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .tbl th{font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .tbl th:last-child,.tbl td:last-child{text-align:right}
+  .tbl td{padding:8px;border-bottom:1px solid rgba(61,48,36,.6);font-size:15px;font-weight:700}
+  .tbl tr.mid td{color:var(--green)}
+  .warn{background:rgba(212,154,66,.12);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
+  svg{height:200px}
+  .g3{grid-template-columns:repeat(3,1fr)}.g3 .rv{font-size:17px}.g3 .rt{font-size:10px}
+</style>
+</head>
+<body>
+
+<div class="wp-logo" style="background:#f3ece2;border-bottom:3px solid #b87324;text-align:center;padding:10px 12px 8px">
+  <img src="logo.jpg" alt="WoodPassionTX — Carlos A. Carranco, Construction &amp; Carpentry" style="max-width:100%;width:420px;height:auto;display:block;margin:0 auto">
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:800;font-size:13px;letter-spacing:.5px;color:#14100d;margin-top:2px">www.woodpassiontx.com</div>
+</div>
+<header class="brand-header">
+  <div class="ada-top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO ARCO</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">WOODIE//:&gt;Arco</span></div>
+  <div class="brand-author">por: Carlos A. Carranco</div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab on" data-m="seg" type="button">Rebajado</button>
+    <button class="tab" data-m="semi" type="button">Medio punto</button>
+    <button class="tab" data-m="ell" type="button">Elíptico</button>
+  </div>
+
+  <svg id="svg" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid meet"></svg>
+
+  <div class="bar"><span>1. Medidas del vano</span><span style="font-size:11px">Ej: 3' o 36</span></div>
+  <div class="card">
+    <div class="row"><div class="lab">Ancho del vano (RUN)<span class="sub">De jamba a jamba (adentro)</span></div><input type="text" id="iC" value="64 1/8" inputmode="text"></div>
+    <div class="row"><div class="lab">Alto del arco: ¿cómo lo das?<span class="sub">Con el techo, o la flecha directa</span></div>
+      <select id="iMode" style="width:150px;margin-top:0"><option value="techo" selected>Con el techo</option><option value="directa">Flecha directa</option></select></div>
+    <div class="row" id="rowT"><div class="lab">Alto del cielo (techo)<span class="sub">Del piso al techo</span></div><input type="text" id="iT" value="10'-1 1/4" inputmode="text"></div>
+    <div class="row"><div class="lab">Altura al inicio del arco<span class="sub">Del piso a donde empieza la curva</span></div><input type="text" id="iJ" value="7'-6" inputmode="text"></div>
+    <div class="row" id="rowG"><div class="lab">Espacio arco ↔ techo<span class="sub">Del tope del arco al techo</span></div><input type="text" id="iG" value="12" inputmode="text"></div>
+    <div class="row" id="rowH"><div class="lab">Flecha (RISE)<span class="sub">De la línea de arranque a lo más alto</span></div><input type="text" id="iH" value="19 1/4" inputmode="text"></div>
+    <div class="row" id="rowW"><div class="lab">Ancho de la costilla<span class="sub">Madera o triplay del arco</span></div><input type="text" id="iW" value="3 1/2" inputmode="text"></div>
+    <div class="row"><div class="lab">Puntos cada<span class="sub">Para la tabla de alturas</span></div>
+      <select id="iS" style="width:150px;margin-top:0"><option value="2">2"</option><option value="3">3"</option><option value="4">4"</option><option value="6" selected>6"</option><option value="12">12"</option></select></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="bar"><span>2. Para trazar</span></div>
+  <div class="card">
+    <div class="warn" id="warn" style="display:none"></div>
+    <div class="grid g3" id="g3"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="bar"><span>3. Tabla de alturas</span><span style="font-size:11px" id="tblNote"></span></div>
+  <div class="card">
+    <table class="tbl"><thead><tr><th>Desde la orilla izquierda</th><th>Altura sobre el arranque</th></tr></thead><tbody id="tbody"></tbody></table>
+    <div class="note" style="margin-top:8px">Del centro hacia la derecha es igual, en espejo. Marca cada punto, dobla una regla flexible por las marcas y traza la curva.</div>
+  </div>
+
+  <button class="btn" id="copyBtn" type="button">📋 Copiar Resumen</button>
+</div>
+
+<script>
+var lastCopy = "", mode = "seg";
+/* ---------- medidas ---------- */
+function parseImperial(str) {
+  if (typeof str === "number") return str;
+  if (!str) return NaN;
+  var s = String(str).toLowerCase()
+    .replace(/[’′‘`]/g, "'").replace(/[”″“]/g, '"').replace(/,/g, ".")
+    .replace(/\b(feet|foot|ft|pies|pie)\b\.?/g, "'")
+    .replace(/\b(inches|inch|in|pulgadas|pulgada|pulg)\b\.?/g, '"')
+    .replace(/"/g, " ").trim();
+  if (!s) return NaN;
+  var feet = 0, rest = s, p = s.indexOf("'");
+  if (p !== -1) { feet = parseFloat(s.slice(0, p)) || 0; rest = s.slice(p + 1); }
+  rest = rest.replace(/^[\s\-]+/, "").replace(/(\d)\s*-\s*(\d+\s*\/)/g, "$1 $2").trim();
+  var inches = 0, t = rest ? rest.split(/\s+/) : [];
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].indexOf("/") !== -1) {
+      var f = t[i].split("/"), n = parseFloat(f[0]), d = parseFloat(f[1]);
+      if (d && !isNaN(n)) inches += n / d;
+    } else { var v = parseFloat(t[i]); if (!isNaN(v)) inches += v; }
+  }
+  return feet * 12 + inches;
+}
+function gcd(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+function parts(inch, d) {
+  d = d || 16;
+  var neg = inch < 0, u = Math.round(Math.abs(inch) * d), whole = Math.floor(u / d), r = u % d, f = "";
+  if (r) { var g = gcd(r, d); f = (r / g) + "/" + (d / g); }
+  return { neg: neg, whole: whole, f: f };
+}
+function fmtFt(inch) {
+  var p = parts(inch), ft = Math.floor(p.whole / 12), i = p.whole % 12;
+  return (p.neg ? "-" : "") + ft + "' " + i + (p.f ? " " + p.f : "") + '"';
+}
+function fmtIn(inch) {
+  var p = parts(inch);
+  return (p.neg ? "-" : "") + p.whole + (p.f ? " " + p.f : "") + '"';
+}
+function $(id) { return document.getElementById(id); }
+function setT(id, t) { $(id).textContent = t; }
+
+
+function arcModel(c, h, m) {
+  var o = { c: c, h: h, m: m };
+  if (m === "ell") {
+    var a = c / 2, b = h;
+    o.a = a; o.b = b;
+    o.f = Math.sqrt(Math.max(0, a * a - b * b));
+    o.len = 0.5 * Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b)));
+    o.thread = 2 * a + 2 * o.f;
+    o.y = function (x) { var t = (x - a) / a; return b * Math.sqrt(Math.max(0, 1 - t * t)); };
+  } else {
+    var R = (c * c / 4 + h * h) / (2 * h), d = R - h;
+    o.R = R; o.d = d;
+    o.theta = Math.asin(Math.min(1, c / (2 * R)));
+    o.len = 2 * R * o.theta;
+    o.y = function (x) { var t = x - c / 2; return Math.sqrt(Math.max(0, R * R - t * t)) - d; };
+  }
+  return o;
+}
+function pointsList(c, step) {
+  var xs = [], x = 0;
+  while (x < c / 2 - 1e-6) { xs.push(x); x += step; }
+  xs.push(c / 2);
+  return xs;
+}
+function box(o, w) {
+  var Ro = o.R + w, xo = Math.sqrt(Math.max(0, Ro * Ro - o.d * o.d));
+  var W = 2 * xo, H = o.h + w;
+  var fits = (W <= 96 && H <= 48) || (W <= 48 && H <= 96);
+  return { Ro: Ro, W: W, H: H, fits: fits };
+}
+function deg(r) { return (r * 180 / Math.PI).toFixed(1) + "°"; }
+
+function res(t, v, s, cls) { return '<div class="res' + (cls ? " " + cls : "") + '"><div class="rt">' + t + '</div><div class="rv">' + v + '</div>' + (s ? '<div class="rs">' + s + '</div>' : '') + '</div>'; }
+
+function calc() {
+  var c = parseImperial($("iC").value), useT = $("iMode").value === "techo";
+  var j = parseImperial($("iJ").value), T = parseImperial($("iT").value), G = parseImperial($("iG").value);
+  var w = parseImperial($("iW").value), step = parseFloat($("iS").value), h, err = "";
+  $("rowT").style.display = useT ? "" : "none";
+  $("rowG").style.display = useT && mode !== "semi" ? "" : "none";
+  $("rowH").style.display = !useT && mode !== "semi" ? "" : "none";
+  $("rowW").style.display = mode === "ell" ? "none" : "";
+  if (!(c > 0)) err = "Escribe el ancho del vano";
+  else if (mode === "semi") h = c / 2;
+  else if (useT) {
+    if (!(T > 0)) err = "Escribe el alto del cielo (techo)";
+    else if (isNaN(j) || j < 0) err = "Escribe la altura al inicio del arco";
+    else if (isNaN(G) || G < 0) err = "Escribe el espacio entre el arco y el techo (0 si toca)";
+    else { h = T - (j + G); if (!(h > 0)) err = "No queda espacio para el arco: techo − (inicio + espacio) da " + fmtIn(h) + ". Baja el espacio o el inicio."; }
+  } else { h = parseImperial($("iH").value); if (!(h > 0)) err = "Escribe la flecha (alto del arco)"; }
+  if (!err && mode !== "semi" && h > c / 2 + 1e-9) err = "La flecha (" + fmtIn(h) + ") no puede ser mayor que la mitad del ancho (" + fmtIn(c / 2) + '). Si es igual, es medio punto.';
+  setT("err", err);
+  if (err) { $("g3").innerHTML = ""; $("grid").innerHTML = ""; $("tbody").innerHTML = ""; $("warn").style.display = "none"; setT("tblNote", ""); lastCopy = ""; draw(null); return; }
+  var o = arcModel(c, h, mode), g = "", cp = "", warn = "";
+  var nm = mode === "seg" ? "Arco rebajado" : mode === "semi" ? "Medio punto" : "Arco elíptico";
+  var g3 = res("Ancho (RUN)", fmtIn(c)) + res("Flecha (RISE)", fmtIn(h));
+  cp += "WOODIE//:>Arco · " + nm + "\nRUN (ancho): " + fmtIn(c) + "\nRISE (flecha): " + fmtIn(h) + "\n";
+  if (mode === "ell") { g3 += res("Curva (largo)", fmtIn(o.len * 2), "", "hl"); cp += "Largo de la curva: " + fmtIn(o.len * 2) + "\n"; }
+  else { g3 += res("Radio (ARC)", fmtIn(o.R), fmtFt(o.R), "hl"); cp += "ARC (radio): " + fmtIn(o.R) + "\n"; }
+  if (j >= 0 && !isNaN(j)) {
+    g += res("Alto del vano (piso al tope)", fmtFt(j + h), fmtIn(j + h), useT || mode === "semi" ? "" : "full");
+    cp += "Alto del vano (piso al tope del arco): " + fmtFt(j + h) + "\n";
+    if (T > 0 && (useT || mode === "semi")) {
+      var gap = T - (j + h);
+      g += res("Queda al techo", fmtIn(gap), gap < 0 ? "no cabe: el arco pasa el techo" : "del tope del arco al techo");
+      cp += "Queda al techo: " + fmtIn(gap) + "\n";
+      if (gap < 0) warn = "El arco no cabe: se pasa del techo por " + fmtIn(-gap) + ".";
+    }
+  }
+  if (mode === "ell") {
+    g += res("Clavos (focos)", "± " + fmtIn(o.f), "del centro, sobre el arranque");
+    g += res("Hilo en lazo", fmtIn(o.thread), "largo total del lazo cerrado");
+    cp += "Clavos a ± " + fmtIn(o.f) + " del centro\nHilo en lazo: " + fmtIn(o.thread) + "\n";
+    if (o.f < 0.01 && !warn) warn = "Es un medio punto: usa la pestaña Medio punto.";
+  } else {
+    g += res("Centro del compás", fmtIn(o.d), o.d < 0.01 ? "justo en el arranque" : "abajo de la línea de arranque, al centro");
+    g += res("Largo de la curva", fmtIn(o.len), "ángulo total " + deg(2 * o.theta));
+    cp += "Centro: " + fmtIn(o.d) + " abajo del arranque, al centro\nLargo de la curva: " + fmtIn(o.len) + "\n";
+    if (o.R > 96 && !warn) warn = "El radio pasa de 8'. Mejor usa la tabla de alturas con una regla flexible; el hilo se estira.";
+    if (w > 0) {
+      var b = box(o, w);
+      g += res("Radio exterior", fmtIn(b.Ro), "radio + ancho de la costilla");
+      g += res("Pieza para cortar", fmtIn(b.W) + " × " + fmtIn(b.H), b.fits ? "cabe en una hoja de 4×8" : "no cabe en 4×8: hazla en 2 piezas", "full");
+      cp += "Radio exterior: " + fmtIn(b.Ro) + "\nPieza: " + fmtIn(b.W) + " × " + fmtIn(b.H) + (b.fits ? " (cabe en 4x8)" : " (no cabe en 4x8)") + "\n";
+    }
+  }
+  $("g3").innerHTML = g3; $("grid").innerHTML = g;
+  if (warn) { setT("warn", warn); $("warn").style.display = ""; } else $("warn").style.display = "none";
+  var xs = pointsList(c, step), rows = "";
+  cp += "\nTabla de alturas (desde la orilla izquierda):\n";
+  for (var i = 0; i < xs.length; i++) {
+    var y = o.y(xs[i]), last = i === xs.length - 1;
+    rows += '<tr' + (last ? ' class="mid"' : '') + '><td>' + fmtIn(xs[i]) + (last ? " (centro)" : "") + '</td><td>' + fmtIn(y) + '</td></tr>';
+    cp += fmtIn(xs[i]) + (last ? " (centro)" : "") + "  →  " + fmtIn(y) + "\n";
+  }
+  $("tbody").innerHTML = rows; setT("tblNote", xs.length + " puntos");
+  lastCopy = cp;
+  draw(o, xs);
+}
+
+function draw(o, xs) {
+  var svg = $("svg");
+  if (!o) { svg.innerHTML = ""; return; }
+  var c = o.c, h = o.h, s = Math.min(250 / c, 112 / h), W = c * s, H = h * s;
+  var x0 = (340 - W) / 2, yb = 34 + H, i, p = "", t, x, y;
+  var out = '<line x1="' + x0 + '" y1="' + yb + '" x2="' + (x0 + W) + '" y2="' + yb + '" stroke="#6b5a49" stroke-dasharray="4 3"/>';
+  out += '<line x1="' + x0 + '" y1="' + yb + '" x2="' + x0 + '" y2="' + (yb + 22) + '" stroke="#8c7d6e" stroke-width="3"/><line x1="' + (x0 + W) + '" y1="' + yb + '" x2="' + (x0 + W) + '" y2="' + (yb + 22) + '" stroke="#8c7d6e" stroke-width="3"/>';
+  var all = xs.slice(); for (i = xs.length - 2; i >= 0; i--) all.push(c - xs[i]);
+  for (i = 0; i < all.length; i++) { x = all[i]; y = o.y(x); out += '<line x1="' + (x0 + x * s) + '" y1="' + yb + '" x2="' + (x0 + x * s) + '" y2="' + (yb - y * s) + '" stroke="#b87324" stroke-opacity=".55"/>'; }
+  for (i = 0; i <= 60; i++) { x = c * i / 60; y = o.y(x); p += (i ? "L" : "M") + (x0 + x * s).toFixed(1) + " " + (yb - y * s).toFixed(1); }
+  out += '<path d="' + p + '" fill="none" stroke="#d49a42" stroke-width="3"/>';
+  var cx = x0 + W / 2;
+  if (o.m === "ell") {
+    var fx = o.f * s;
+    out += '<circle cx="' + (cx - fx) + '" cy="' + yb + '" r="3.5" fill="#22c55e"/><circle cx="' + (cx + fx) + '" cy="' + yb + '" r="3.5" fill="#22c55e"/>';
+  } else {
+    out += '<line x1="' + cx + '" y1="' + (yb - H) + '" x2="' + cx + '" y2="' + (yb + 24) + '" stroke="#22c55e" stroke-dasharray="3 3"/>';
+    if (o.d > 0.01) out += '<text x="' + (cx + 5) + '" y="' + (yb + 20) + '" fill="#22c55e" font-size="10" font-weight="bold">centro ↓ ' + fmtIn(o.d) + '</text>';
+  }
+  var yd = yb + 38;
+  out += '<line x1="' + x0 + '" y1="' + yd + '" x2="' + (x0 + W) + '" y2="' + yd + '" stroke="#a69583"/><text x="' + cx + '" y="' + (yd + 12) + '" fill="#f4ece1" font-size="11" font-weight="bold" text-anchor="middle">Ancho ' + fmtIn(c) + '</text>';
+  var rx = x0 + W + 14;
+  out += '<line x1="' + rx + '" y1="' + yb + '" x2="' + rx + '" y2="' + (yb - H) + '" stroke="#a69583"/><text x="' + (rx + 4) + '" y="' + (yb - H / 2 + 4) + '" fill="#f4ece1" font-size="11" font-weight="bold">' + fmtIn(h) + '</text>';
+  svg.setAttribute("viewBox", "0 0 340 " + (yb + 56 < 200 ? 200 : Math.ceil(yb + 56)));
+  svg.innerHTML = out;
+}
+
+function showMode(m) {
+  mode = m;
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("on", tabs[i].getAttribute("data-m") === m);
+  calc();
+}
+function copiar() {
+  if (!lastCopy) return;
+  var done = function () { var b = $("copyBtn"), o = "📋 Copiar Resumen"; b.textContent = "✅ ¡Copiado!"; setTimeout(function () { b.textContent = o; }, 1600); };
+  var fb = function () {
+    try {
+      var ta = document.createElement("textarea"); ta.value = lastCopy; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e) {}
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastCopy).then(done, fb); else fb();
+}
+
+(function init() {
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener("click", function () { showMode(this.getAttribute("data-m")); });
+  ["iC", "iH", "iJ", "iW", "iT", "iG"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  $("iS").addEventListener("change", calc); $("iMode").addEventListener("change", calc);
+  $("copyBtn").addEventListener("click", copiar);
+  calc();
+})();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
