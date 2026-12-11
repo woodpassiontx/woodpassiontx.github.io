@@ -83,17 +83,43 @@
     <button class="tab" data-m="ell" type="button">Elíptico</button>
   </div>
 
-  <svg id="svg" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid meet"></svg>
+  <svg id="svgMap" viewBox="0 0 340 236" preserveAspectRatio="xMidYMid meet" style="height:236px">
+    <g fill="none" stroke="#8c7d6e" stroke-width="2"><line x1="20" y1="30" x2="215" y2="30"/><line x1="50" y1="30" x2="50" y2="216"/><line x1="190" y1="30" x2="190" y2="216"/><line x1="36" y1="216" x2="64" y2="216"/><line x1="176" y1="216" x2="204" y2="216"/></g>
+    <path d="M50 130 Q120 50 190 130" fill="none" stroke="#d49a42" stroke-width="3"/>
+    <g stroke="#6b5a49" stroke-dasharray="3 3"><line x1="120" y1="90" x2="262" y2="90"/><line x1="190" y1="130" x2="262" y2="130"/><line x1="190" y1="30" x2="262" y2="30"/></g>
+    <g stroke="#a69583" stroke-width="1.5"><line x1="50" y1="16" x2="190" y2="16"/><line x1="244" y1="30" x2="244" y2="90"/><line x1="244" y1="90" x2="244" y2="130" stroke="#22c55e"/><line x1="244" y1="130" x2="244" y2="216"/><line x1="290" y1="30" x2="290" y2="216"/></g>
+    <g font-size="14" font-weight="800" font-family="-apple-system,sans-serif">
+      <text x="113" y="12" fill="#f4ece1">A</text><text x="296" y="128" fill="#f4ece1">B</text><text x="250" y="178" fill="#f4ece1">C</text><text x="250" y="64" fill="#f4ece1">D</text>
+      <text x="250" y="115" fill="#22c55e">E</text><text x="126" y="84" fill="#22c55e">F ℄</text><text x="132" y="170" fill="#22c55e">G</text>
+    </g>
+    <line x1="120" y1="82" x2="120" y2="98" stroke="#22c55e" stroke-width="3"/><circle cx="120" cy="166" r="4" fill="#22c55e"/>
+    <text x="20" y="232" fill="#a69583" font-size="10">Blanco = tus datos (A, B, C, D) · Verde = resultados (E, F, G)</text>
+  </svg>
+  <div class="card" style="border-top:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px">
+    <div class="rt" style="margin-bottom:6px">¿Cómo se llama cada letra?</div>
+    <div style="font-size:13px;line-height:1.55">
+      <b style="color:var(--gold)">A</b> Ancho del arco · <i>Span</i> (también: claro, luz)<br>
+      <b style="color:var(--gold)">B</b> Alto del cielo · <i>Ceiling height</i><br>
+      <b style="color:var(--gold)">C</b> Altura al inicio del arco · <i>Spring height</i> (el inicio se llama <i>arranque</i> / <i>springline</i>)<br>
+      <b style="color:var(--gold)">D</b> Espacio del arco al techo · <i>Clearance</i><br>
+      <b style="color:var(--green)">E</b> Flecha (alto del arco) · <i>Rise</i> (también: sagita)<br>
+      <b style="color:var(--green)">F</b> Línea de centro ℄ · <i>Centerline</i> (CL)<br>
+      <b style="color:var(--green)">G</b> Punto del compás · <i>Center point</i> del arco<br>
+      <b style="color:var(--green)">ARC</b> Radio · <i>Radius</i>
+    </div>
+  </div>
+  <div style="height:10px"></div>
+  <svg id="svg" viewBox="0 0 380 200" preserveAspectRatio="xMidYMid meet"></svg>
 
   <div class="bar"><span>1. Medidas del vano</span><span style="font-size:11px">Ej: 3' = 36&quot;</span></div>
   <div class="card">
-    <div class="row"><div class="lab">Ancho del vano (RUN)<span class="sub">De jamba a jamba (adentro)</span></div><input type="text" id="iC" value="64 1/8" inputmode="text"></div>
+    <div class="row"><div class="lab">A · Ancho del arco<span class="sub">Span · de jamba a jamba (adentro)</span></div><input type="text" id="iC" value="64 1/8" inputmode="text"></div>
     <div class="row"><div class="lab">Alto del arco: ¿cómo lo das?<span class="sub">Con el techo, o la flecha directa</span></div>
       <select id="iMode" style="width:150px;margin-top:0"><option value="techo" selected>Con el techo</option><option value="directa">Flecha directa</option></select></div>
-    <div class="row" id="rowT"><div class="lab">Alto del cielo (techo)<span class="sub">Del piso al techo</span></div><input type="text" id="iT" value="10'-1 1/4" inputmode="text"></div>
-    <div class="row"><div class="lab">Altura al inicio del arco<span class="sub">Del piso a donde empieza la curva</span></div><input type="text" id="iJ" value="7'-6" inputmode="text"></div>
-    <div class="row" id="rowG"><div class="lab">Espacio arco ↔ techo<span class="sub">Del tope del arco al techo</span></div><input type="text" id="iG" value="12" inputmode="text"></div>
-    <div class="row" id="rowH"><div class="lab">Flecha (RISE)<span class="sub">De la línea de arranque a lo más alto</span></div><input type="text" id="iH" value="19 1/4" inputmode="text"></div>
+    <div class="row" id="rowT"><div class="lab">B · Alto del cielo<span class="sub">Ceiling height · del piso al techo</span></div><input type="text" id="iT" value="10'-1 1/4" inputmode="text"></div>
+    <div class="row"><div class="lab">C · Altura al inicio del arco<span class="sub">Spring height · del piso a donde empieza la curva</span></div><input type="text" id="iJ" value="7'-6" inputmode="text"></div>
+    <div class="row" id="rowG"><div class="lab">D · Espacio arco ↔ techo<span class="sub">Clearance · del tope del arco al techo</span></div><input type="text" id="iG" value="12" inputmode="text"></div>
+    <div class="row" id="rowH"><div class="lab">E · Flecha<span class="sub">Rise · del inicio del arco a lo más alto</span></div><input type="text" id="iH" value="19 1/4" inputmode="text"></div>
     <div class="row" id="rowW"><div class="lab">Ancho de la costilla<span class="sub">Madera o triplay del arco</span></div><input type="text" id="iW" value="3 1/2" inputmode="text"></div>
     <div class="row"><div class="lab">Puntos cada<span class="sub">Para la tabla de alturas</span></div>
       <select id="iS" style="width:150px;margin-top:0"><option value="2">2"</option><option value="3">3"</option><option value="4">4"</option><option value="6" selected>6"</option><option value="12">12"</option></select></div>
@@ -214,10 +240,17 @@ function calc() {
   if (err) { $("g3").innerHTML = ""; $("grid").innerHTML = ""; $("tbody").innerHTML = ""; $("warn").style.display = "none"; setT("tblNote", ""); lastCopy = ""; draw(null); return; }
   var o = arcModel(c, h, mode), g = "", cp = "", warn = "";
   var nm = mode === "seg" ? "Arco rebajado" : mode === "semi" ? "Medio punto" : "Arco elíptico";
-  var g3 = res("Ancho (RUN)", fmtIn(c)) + res("Flecha (RISE)", fmtIn(h));
-  cp += "WOODIE//:>Arco · " + nm + "\nRUN (ancho): " + fmtIn(c) + "\nRISE (flecha): " + fmtIn(h) + "\n";
-  if (mode === "ell") { g3 += res("Curva (largo)", fmtIn(o.len * 2), "", "hl"); cp += "Largo de la curva: " + fmtIn(o.len * 2) + "\n"; }
-  else { g3 += res("Radio (ARC)", fmtIn(o.R), fmtFt(o.R), "hl"); cp += "ARC (radio): " + fmtIn(o.R) + "\n"; }
+  var gpos;
+  if (mode === "ell") gpos = res("G · Clavos", "± " + fmtIn(o.f), "a cada lado de ℄, sobre el inicio");
+  else {
+    var gs = o.d < 0.01 ? "justo en el inicio" : "abajo del inicio, sobre ℄";
+    if (!isNaN(j)) { var gf = j - o.d; gs += gf >= 0 ? " · a " + fmtIn(gf) + " del piso" : " · queda abajo del piso: usa la tabla"; }
+    gpos = res("G · Compás (center)", fmtIn(o.d), gs);
+  }
+  var g3 = res("E · Flecha (rise)", fmtIn(h), "alto del arco") + res("F · Centro ℄ (CL)", fmtIn(c / 2), "desde cada jamba") + gpos;
+  cp += "WOODIE//:>Arco · " + nm + "\nA (ancho / span): " + fmtIn(c) + "\nE (flecha / rise): " + fmtIn(h) + "\nF (centro ℄ / centerline): " + fmtIn(c / 2) + " desde cada jamba\n";
+  if (mode === "ell") { g += res("Largo de la curva", fmtIn(o.len * 2), "mitad: " + fmtIn(o.len), "hl full"); cp += "G (clavos): ± " + fmtIn(o.f) + " de ℄\nLargo de la curva: " + fmtIn(o.len * 2) + "\n"; }
+  else { g += res("Radio (ARC / radius)", fmtIn(o.R), fmtFt(o.R), "hl full"); cp += "G (compás / center point): " + fmtIn(o.d) + " abajo del inicio" + (!isNaN(j) ? " (a " + fmtIn(j - o.d) + " del piso)" : "") + "\nRadio (ARC): " + fmtIn(o.R) + "\n"; }
   if (j >= 0 && !isNaN(j)) {
     g += res("Alto del vano (piso al tope)", fmtFt(j + h), fmtIn(j + h), useT || mode === "semi" ? "" : "full");
     cp += "Alto del vano (piso al tope del arco): " + fmtFt(j + h) + "\n";
@@ -229,14 +262,12 @@ function calc() {
     }
   }
   if (mode === "ell") {
-    g += res("Clavos (focos)", "± " + fmtIn(o.f), "del centro, sobre el arranque");
     g += res("Hilo en lazo", fmtIn(o.thread), "largo total del lazo cerrado");
-    cp += "Clavos a ± " + fmtIn(o.f) + " del centro\nHilo en lazo: " + fmtIn(o.thread) + "\n";
+    cp += "Hilo en lazo: " + fmtIn(o.thread) + "\n";
     if (o.f < 0.01 && !warn) warn = "Es un medio punto: usa la pestaña Medio punto.";
   } else {
-    g += res("Centro del compás", fmtIn(o.d), o.d < 0.01 ? "justo en el arranque" : "abajo de la línea de arranque, al centro");
     g += res("Largo de la curva", fmtIn(o.len), "ángulo total " + deg(2 * o.theta));
-    cp += "Centro: " + fmtIn(o.d) + " abajo del arranque, al centro\nLargo de la curva: " + fmtIn(o.len) + "\n";
+    cp += "Largo de la curva: " + fmtIn(o.len) + "\n";
     if (o.R > 96 && !warn) warn = "El radio pasa de 8'. Mejor usa la tabla de alturas con una regla flexible; el hilo se estira.";
     if (w > 0) {
       var b = box(o, w);
@@ -262,8 +293,8 @@ function calc() {
 function draw(o, xs) {
   var svg = $("svg");
   if (!o) { svg.innerHTML = ""; return; }
-  var c = o.c, h = o.h, s = Math.min(250 / c, 112 / h), W = c * s, H = h * s;
-  var x0 = (340 - W) / 2, yb = 34 + H, i, p = "", t, x, y;
+  var c = o.c, h = o.h, s = Math.min(230 / c, 112 / h), W = c * s, H = h * s;
+  var x0 = (380 - W) / 2, yb = 34 + H, i, p = "", t, x, y;
   var out = '<line x1="' + x0 + '" y1="' + yb + '" x2="' + (x0 + W) + '" y2="' + yb + '" stroke="#6b5a49" stroke-dasharray="4 3"/>';
   out += '<line x1="' + x0 + '" y1="' + yb + '" x2="' + x0 + '" y2="' + (yb + 22) + '" stroke="#8c7d6e" stroke-width="3"/><line x1="' + (x0 + W) + '" y1="' + yb + '" x2="' + (x0 + W) + '" y2="' + (yb + 22) + '" stroke="#8c7d6e" stroke-width="3"/>';
   var all = xs.slice(); for (i = xs.length - 2; i >= 0; i--) all.push(c - xs[i]);
@@ -271,18 +302,19 @@ function draw(o, xs) {
   for (i = 0; i <= 60; i++) { x = c * i / 60; y = o.y(x); p += (i ? "L" : "M") + (x0 + x * s).toFixed(1) + " " + (yb - y * s).toFixed(1); }
   out += '<path d="' + p + '" fill="none" stroke="#d49a42" stroke-width="3"/>';
   var cx = x0 + W / 2;
+  out += '<text x="' + cx + '" y="' + (yb - H - 8) + '" fill="#22c55e" font-size="11" font-weight="bold" text-anchor="middle">F ℄</text>';
   if (o.m === "ell") {
     var fx = o.f * s;
     out += '<circle cx="' + (cx - fx) + '" cy="' + yb + '" r="3.5" fill="#22c55e"/><circle cx="' + (cx + fx) + '" cy="' + yb + '" r="3.5" fill="#22c55e"/>';
   } else {
     out += '<line x1="' + cx + '" y1="' + (yb - H) + '" x2="' + cx + '" y2="' + (yb + 24) + '" stroke="#22c55e" stroke-dasharray="3 3"/>';
-    if (o.d > 0.01) out += '<text x="' + (cx + 5) + '" y="' + (yb + 20) + '" fill="#22c55e" font-size="10" font-weight="bold">centro ↓ ' + fmtIn(o.d) + '</text>';
+    if (o.d > 0.01) out += '<text x="' + (cx + 5) + '" y="' + (yb + 20) + '" fill="#22c55e" font-size="10" font-weight="bold">G · ↓ ' + fmtIn(o.d) + '</text>';
   }
   var yd = yb + 38;
-  out += '<line x1="' + x0 + '" y1="' + yd + '" x2="' + (x0 + W) + '" y2="' + yd + '" stroke="#a69583"/><text x="' + cx + '" y="' + (yd + 12) + '" fill="#f4ece1" font-size="11" font-weight="bold" text-anchor="middle">Ancho ' + fmtIn(c) + '</text>';
+  out += '<line x1="' + x0 + '" y1="' + yd + '" x2="' + (x0 + W) + '" y2="' + yd + '" stroke="#a69583"/><text x="' + cx + '" y="' + (yd + 12) + '" fill="#f4ece1" font-size="11" font-weight="bold" text-anchor="middle">A · Ancho ' + fmtIn(c) + '</text>';
   var rx = x0 + W + 14;
-  out += '<line x1="' + rx + '" y1="' + yb + '" x2="' + rx + '" y2="' + (yb - H) + '" stroke="#a69583"/><text x="' + (rx + 4) + '" y="' + (yb - H / 2 + 4) + '" fill="#f4ece1" font-size="11" font-weight="bold">' + fmtIn(h) + '</text>';
-  svg.setAttribute("viewBox", "0 0 340 " + (yb + 56 < 200 ? 200 : Math.ceil(yb + 56)));
+  out += '<line x1="' + rx + '" y1="' + yb + '" x2="' + rx + '" y2="' + (yb - H) + '" stroke="#a69583"/><text x="' + (rx + 4) + '" y="' + (yb - H / 2 + 4) + '" fill="#f4ece1" font-size="11" font-weight="bold"><tspan fill="#22c55e">E </tspan>' + fmtIn(h) + '</text>';
+  svg.setAttribute("viewBox", "0 0 380 " + (yb + 56 < 200 ? 200 : Math.ceil(yb + 56)));
   svg.innerHTML = out;
 }
 
