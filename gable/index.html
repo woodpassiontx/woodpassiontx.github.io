@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- MODULO_LATIN: FASTIGIUM (el frontón, el gable) · WOODIE//:>gable · C_CHAT 11 dic 2026 -->
+<meta name="woodie:modulo" content="FASTIGIUM">
+<!-- MODULO_LATIN: ARCUS (el arco) · WOODIE//:>arco · C_CHAT 11 dic 2026 -->
+<meta name="woodie:modulo" content="ARCUS">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Woodie Escuadrar">
+<meta name="theme-color" content="#14100d">
+<title>ADA CORE/OS | WoodPassionTX — WOODIE//:>Gable</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Woodie Gable jack studs frontón">
+<style>
+  :root{--bg:#14100d;--panel:#1e1813;--card:#282019;--input:#17120e;--gold:#d49a42;--amber:#b87324;--cream:#f4ece1;--muted:#a69583;--green:#22c55e;--red:#ef6a4a;--border:#3d3024}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--cream);line-height:1.4;padding-bottom:40px}
+  .brand-header{background:linear-gradient(135deg,#1b140f 0%,#2a1f16 60%,#19130e 100%);border-bottom:2px solid var(--gold);padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+  .ada-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .ada-tag{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--green);background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 6px var(--green)}
+  .brand-title{font-size:18px;font-weight:800;color:var(--gold);margin:4px 0 2px}
+  .brand-module{font-family:ui-monospace,Menlo,monospace;color:var(--cream);font-weight:600;font-size:14px}
+  .brand-author{font-size:12px;color:var(--muted)}
+  .container{max-width:720px;margin:0 auto;padding:14px}
+  .tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .tab{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);border:0;background:transparent;cursor:pointer}
+  .tab.on{background:var(--gold);color:#14100d}
+  .panel{display:none}.panel.on{display:block}
+  .bar{background:linear-gradient(90deg,var(--amber),#7c4912);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .card{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:12px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(61,48,36,.6);gap:10px}
+  .row:last-child{border-bottom:none}
+  .lab{font-size:14px;font-weight:600}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  input[type=text],select{background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:9px 10px;border-radius:8px;font-size:16px;font-weight:700;width:150px;text-align:right;outline:none}
+  select{text-align:left;width:100%;margin-top:6px}
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .res{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 10px}
+  .res.hl{border-left-color:var(--green);background:rgba(34,197,94,.08)}
+  .res.full{grid-column:1/-1}
+  .rt{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .rv{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .res.hl .rv{color:var(--green)}
+  .rs{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+  .verdict{border-radius:10px;padding:12px;font-weight:800;font-size:15px;margin-bottom:10px;text-align:center;border:1px solid var(--border);background:var(--card);color:var(--muted)}
+  .verdict.ok{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+  .verdict.bad{background:rgba(239,106,74,.14);border-color:var(--red);color:var(--red)}
+  .verdict small{display:block;font-weight:600;font-size:12px;margin-top:4px;color:var(--cream)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{flex:1;min-width:70px;background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 4px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+  .btn{width:100%;background:var(--gold);color:#14100d;border:0;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer}
+  svg{width:100%;height:170px;display:block;background:#090706;border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
+  .note{font-size:12px;color:var(--muted);padding:2px 2px 0}
+  .err{color:var(--red);font-size:13px;font-weight:700}
+  .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .tbl th{font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .tbl th:last-child,.tbl td:last-child{text-align:right}
+  .tbl td{padding:8px;border-bottom:1px solid rgba(61,48,36,.6);font-size:15px;font-weight:700}
+  .tbl tr.mid td{color:var(--green)}
+  .warn{background:rgba(212,154,66,.12);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
+  svg{height:200px}
+  .g3{grid-template-columns:repeat(3,1fr)}.g3 .rv{font-size:17px}.g3 .rt{font-size:10px}
+</style>
+</head>
+<body>
+
+<div class="wp-logo" style="background:#f3ece2;border-bottom:3px solid #b87324;text-align:center;padding:10px 12px 8px">
+  <img src="logo.jpg" alt="WoodPassionTX — Carlos A. Carranco, Construction &amp; Carpentry" style="max-width:100%;width:420px;height:auto;display:block;margin:0 auto">
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:800;font-size:13px;letter-spacing:.5px;color:#14100d;margin-top:2px">www.woodpassiontx.com</div>
+</div>
+<header class="brand-header">
+  <a href="../woodie/" style="display:inline-block;margin:0 0 8px;padding:6px 12px;border:1px solid #d49a42;border-radius:999px;color:#d49a42;font:800 13px -apple-system,sans-serif;text-decoration:none;background:rgba(212,154,66,.10)">‹ WOODIE</a>
+  <div class="ada-top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO GABLE</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">WOODIE//:&gt;Gable</span></div>
+  <div class="brand-author">por: Carlos A. Carranco • <a href="tel:+19794008475" style="color:inherit;text-decoration:none">979.400.8475</a> <a href="mailto:carlos.carranco@woodpassiontx.com" style="color:inherit;text-decoration:none">carlos.carranco@woodpassiontx.com</a></div>
+</header>
+
+<div class="container">
+  <svg id="svgMap" viewBox="0 0 360 216" preserveAspectRatio="xMidYMid meet" style="height:216px">
+    <defs><marker id="mkW" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#ffffff"/></marker><marker id="mkG" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#22c55e"/></marker></defs>
+    <g fill="none" stroke="#d49a42" stroke-width="3"><path d="M30 150 L170 50 L310 150"/></g>
+    <g stroke="#8c7d6e" stroke-width="2"><line x1="30" y1="150" x2="310" y2="150"/><line x1="70" y1="150" x2="70" y2="122"/><line x1="110" y1="150" x2="110" y2="94"/><line x1="150" y1="150" x2="150" y2="65"/><line x1="170" y1="150" x2="170" y2="52"/><line x1="190" y1="150" x2="190" y2="65"/><line x1="230" y1="150" x2="230" y2="94"/><line x1="270" y1="150" x2="270" y2="122"/></g>
+    <g stroke="#6b5a49" stroke-dasharray="3 3"><line x1="170" y1="40" x2="170" y2="150"/><line x1="30" y1="150" x2="30" y2="170"/><line x1="310" y1="150" x2="310" y2="170"/></g>
+    <g stroke-width="1.6">
+      <line x1="30" y1="176" x2="310" y2="176" stroke="#fff" marker-start="url(#mkW)" marker-end="url(#mkW)"/>
+      <line x1="70" y1="160" x2="110" y2="160" stroke="#fff" marker-start="url(#mkW)" marker-end="url(#mkW)"/>
+      <line x1="330" y1="52" x2="330" y2="148" stroke="#22c55e" marker-start="url(#mkG)" marker-end="url(#mkG)"/>
+      <line x1="76" y1="118" x2="76" y2="148" stroke="#22c55e" marker-start="url(#mkG)" marker-end="url(#mkG)"/>
+    </g>
+    <g font-size="14" font-weight="800" font-family="-apple-system,sans-serif">
+      <text x="162" y="196" fill="#fff">A</text><text x="84" y="173" fill="#fff" font-size="12">OC</text><text x="226" y="46" fill="#fff" font-size="12">B pitch</text>
+      <text x="318" y="104" fill="#22c55e" font-size="12" transform="rotate(0)">Alto</text><text x="40" y="110" fill="#22c55e" font-size="12">corta</text>
+    </g>
+    <text x="14" y="212" fill="#a69583" font-size="10">Blanco = tus datos · Verde = resultados · mitad del gable</text>
+  </svg>
+  <div class="card" style="border-top:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px">
+    <div class="rt" style="margin-bottom:6px">¿Cómo se llama cada letra?</div>
+    <div style="font-size:13px;line-height:1.55">
+      <b style="color:var(--gold)">A</b> Ancho del gable, de cara a cara de la pared · <i>Span</i><br>
+      <b style="color:var(--gold)">B</b> Pendiente · <i>Pitch</i> (x en 12)<br>
+      <b style="color:var(--gold)">OC</b> Separación entre studs · <i>On center</i><br>
+      <b style="color:var(--green)">Punta larga</b> El lado alto del corte del stud · <i>Long point</i><br>
+      <b style="color:var(--green)">Punta corta</b> El lado bajo del corte · <i>Short point</i><br>
+      <b style="color:var(--green)">Incremento</b> Lo que cada stud es más largo que el anterior · <i>Common difference</i>
+    </div>
+  </div>
+  <div style="height:10px"></div>
+
+  <div class="bar"><span>1. Medidas del gable</span><span style="font-size:11px">Ej: 3' = 36&quot;</span></div>
+  <div class="card">
+    <div class="row"><div class="lab">B · Pitch<span class="sub">X en 12 (6, 6.5, 7 1/2)</span></div><input type="text" id="gPi" value="6" inputmode="decimal"></div>
+    <div class="row"><div class="lab">OC · Separación<span class="sub">Entre studs</span></div>
+      <select id="gO" style="width:150px;margin-top:0"><option value="16" selected>16"</option><option value="24">24"</option><option value="otra">Otra…</option></select></div>
+    <div class="row" id="rowOx"><div class="lab">Otra separación<span class="sub">Solo si escogiste Otra (ej. 19.2)</span></div><input type="text" id="gOx" value="" placeholder="19.2" inputmode="text"></div>
+    <div class="row"><div class="lab">A · Ancho del gable<span class="sub">Span · de cara a cara de la pared</span></div><input type="text" id="gS" value="24'" inputmode="text"></div>
+    <div class="row"><div class="lab">Arrancar desde<span class="sub">Dónde empieza el layout</span></div>
+      <select id="gD" style="width:150px;margin-top:0"><option value="orilla" selected>La orilla</option><option value="centro">El centro</option></select></div>
+    <div class="row"><div class="lab">Espesor del stud<span class="sub">2x = 1 1/2"</span></div><input type="text" id="gG" value="1 1/2" inputmode="text"></div>
+    <div class="row"><div class="lab">Altura en la esquina<span class="sub">0 = arranca del top plate</span></div><input type="text" id="gA" value="0" inputmode="text"></div>
+    <div class="row"><div class="lab">Descuento arriba<span class="sub">Top plate o rafter del gable; 0 = nada</span></div><input type="text" id="gR" value="0" inputmode="text"></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="bar"><span>2. Para cortar</span></div>
+  <div class="card">
+    <div class="grid" id="g3"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="bar"><span>3. Jack studs</span><span style="font-size:11px" id="tblNote"></span></div>
+  <div class="card">
+    <button class="btn" id="verBtn" type="button" style="margin:0 0 8px">Ver tabla de studs</button>
+    <div id="tCaja" style="display:none">
+    <table class="tbl"><thead><tr><th>#</th><th>Desde la orilla</th><th>Punta larga</th><th>Punta corta</th></tr></thead><tbody id="tbody"></tbody></table>
+    <div class="note" style="margin-top:8px">Un lado, de la orilla al centro. El otro lado es espejo.</div></div>
+    <div class="note" style="margin-top:8px">Fórmula: punta corta = altura en la esquina + posición × pitch/12 − descuento (posición = borde del stud más cercano a la orilla); punta larga = punta corta + espesor × pitch/12. No sustituye el código local.</div>
+  </div>
+
+  <button class="btn" id="copyBtn" type="button">📋 Copiar Resumen</button>
+</div>
+<script>
+var MODULO_LATIN = "FASTIGIUM"; /* el frontón, el gable */
+var lastCopy = "";
+/* ---------- medidas ---------- */
+function parseImperial(str) {
+  if (typeof str === "number") return str;
+  if (!str) return NaN;
+  var s = String(str).toLowerCase()
+    .replace(/[’′‘`]/g, "'").replace(/[”″“]/g, '"').replace(/,/g, ".")
+    .replace(/\b(feet|foot|ft|pies|pie)\b\.?/g, "'")
+    .replace(/\b(inches|inch|in|pulgadas|pulgada|pulg)\b\.?/g, '"')
+    .replace(/"/g, " ").trim();
+  if (!s) return NaN;
+  var feet = 0, rest = s, p = s.indexOf("'");
+  if (p !== -1) { feet = parseFloat(s.slice(0, p)) || 0; rest = s.slice(p + 1); }
+  rest = rest.replace(/^[\s\-]+/, "").replace(/(\d)\s*-\s*(\d+\s*\/)/g, "$1 $2").trim();
+  var inches = 0, t = rest ? rest.split(/\s+/) : [];
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].indexOf("/") !== -1) {
+      var f = t[i].split("/"), n = parseFloat(f[0]), d = parseFloat(f[1]);
+      if (d && !isNaN(n)) inches += n / d;
+    } else { var v = parseFloat(t[i]); if (!isNaN(v)) inches += v; }
+  }
+  return feet * 12 + inches;
+}
+function gcd(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+function parts(inch, d) {
+  d = d || 16;
+  var neg = inch < 0, u = Math.round(Math.abs(inch) * d), whole = Math.floor(u / d), r = u % d, f = "";
+  if (r) { var g = gcd(r, d); f = (r / g) + "/" + (d / g); }
+  return { neg: neg, whole: whole, f: f };
+}
+function fmtFt(inch) {
+  var p = parts(inch), ft = Math.floor(p.whole / 12), i = p.whole % 12;
+  return (p.neg ? "-" : "") + ft + "' " + i + (p.f ? " " + p.f : "") + '"';
+}
+function fmtIn(inch) {
+  var p = parts(inch);
+  return (p.neg ? "-" : "") + p.whole + (p.f ? " " + p.f : "") + '"';
+}
+function $(id) { return document.getElementById(id); }
+function setT(id, t) { $(id).textContent = t; }
+
+
+function res(t, v, s, cls) { return '<div class="res' + (cls ? " " + cls : "") + '"><div class="rt">' + t + '</div><div class="rv">' + v + '</div>' + (s ? '<div class="rs">' + s + '</div>' : '') + '</div>'; }
+function deg(r) { return (r * 180 / Math.PI).toFixed(1) + "°"; }
+
+function leerMedida(t){var v=parseImperial(t);return isFinite(v)?v:NaN;}
+function piesPulg(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);
+  if(d===16){ent+=1;d=0;}const p=Math.floor(ent/12),i=ent-p*12;return (neg?"−":"")+p+" - "+i+(d?" "+d+"/16":"");}
+function pulgadas(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);if(d===16){ent+=1;d=0;}return (neg&&(ent||d)?"−":"")+ent+(d?" "+d+"/16":"")+'"';}
+const num=x=>isFinite(x)?(Math.round(x*10000)/10000).toString():"–";
+const GAB_MAX_SPAN=2400,GAB_MIN_OC=4,GAB_MAX_PITCH=48;
+function obraGable(e){
+  const n=x=>typeof x==="number"&&Number.isFinite(x);
+  if(!n(e.pitch))return {error:"Escribe el pitch (X en 12; acepta 6, 6.5 o 7 1/2)"};
+  if(e.pitch<=0)return {error:"El pitch debe ser mayor que 0"};
+  if(e.pitch>GAB_MAX_PITCH)return {error:"Pitch demasiado grande (máximo 48 en 12)"};
+  if(!n(e.oc))return {error:"Escribe la separación de los studs (16, 24 u otra)"};
+  if(e.oc<GAB_MIN_OC)return {error:e.oc<=0?"La separación debe ser mayor que 0":"La separación mínima es 4\""};
+  if(!n(e.span)||e.span<=0)return {error:"Escribe el ancho del gable (span, de cara a cara de la pared)"};
+  if(e.span>GAB_MAX_SPAN)return {error:"Ancho demasiado grande (máximo 200 pies)"};
+  if(!n(e.grueso)||e.grueso<=0)return {error:"El espesor del stud debe ser mayor que 0"};
+  if(e.grueso>=e.oc)return {error:"El espesor del stud debe ser menor que la separación"};
+  if(!n(e.altura)||e.altura<0)return {error:"La altura en la esquina no puede ser negativa ni vacía (0 = arranca del top plate)"};
+  if(!n(e.descuento)||e.descuento<0)return {error:"El descuento de arriba no puede ser negativo ni vacío (0 = sin descuento)"};
+  const s=e.pitch/12,g=e.grueso,mitad=e.span/2,desde=e.desde==="centro"?"centro":"orilla";
+  const o={pitch:e.pitch,oc:e.oc,span:e.span,mitad,grueso:g,desde,dif:e.oc*s,difGrueso:g*s,angulo:Math.atan(s)*180/Math.PI,
+    altoCentro:e.altura+mitad*s-e.descuento,studs:[],omitidos:0,marcaCentro:null,marcaExacta:false};
+  if(o.altoCentro<=1e-9)return {error:"El descuento de arriba es mayor que el alto al centro: no cabe ningún stud (revisa el descuento)"};
+  const alto=x=>e.altura+x*s-e.descuento,pon=(c,v)=>{const x=c-g/2,corta=alto(x),larga=v?o.altoCentro:corta+g*s;
+    if(corta<=1e-9){o.omitidos++;return;}o.studs.push({x,centro:c,corta,larga,v});};
+  if(desde==="orilla"){for(let k=1;;k++){const c=k*e.oc;if(c+g/2>mitad+1e-9){if(c-g/2<mitad-1e-9){o.marcaCentro=c;o.marcaExacta=Math.abs(c-mitad)<1e-9;}break;}pon(c,false);}}
+  else{const cs=[];for(let k=0;mitad-k*e.oc-g/2>=-1e-9;k++)cs.push(mitad-k*e.oc);cs.reverse();for(const c of cs)pon(c,Math.abs(c-mitad)<1e-9);}
+  o.studs.forEach((t,i)=>t.n=i+1);
+  const hayV=o.studs.some(t=>t.v);o.total=o.studs.length*2-(hayV?1:0);
+  return o;}
+
+function calc() {
+  $("rowOx").style.display = $("gO").value === "otra" ? "" : "none";
+  var oc = $("gO").value === "otra" ? leerMedida($("gOx").value) : parseFloat($("gO").value);
+  var cero = function (x) { return String(x).trim() === "" ? 0 : leerMedida(x); };
+  var r = obraGable({ pitch: parseFloat(String($("gPi").value).replace(",", ".")), oc: oc, span: leerMedida($("gS").value), desde: $("gD").value, grueso: leerMedida($("gG").value), altura: cero($("gA").value), descuento: cero($("gR").value) });
+  $("tbody").innerHTML = ""; setT("tblNote", "");
+  if (r.error) { $("err").textContent = r.error; $("g3").innerHTML = ""; $("grid").innerHTML = ""; lastCopy = ""; return; }
+  $("err").textContent = "";
+  $("g3").innerHTML = '<div class="res hl full"><div class="rt">Incremento por stud</div><div class="rv">+' + pulgadas(r.dif) + '</div><div class="rs">separación ' + num(r.oc) + '" OC · pitch ' + num(r.pitch) + '/12</div></div>';
+  var g = res("Punta larga − corta", pulgadas(r.difGrueso), num(r.difGrueso) + '"') + res("Ángulo de corte", num(Math.round(r.angulo * 100) / 100) + "°", "pitch " + r.pitch + "/12") + res("Alto al centro", pulgadas(r.altoCentro), piesPulg(r.altoCentro)) + res("Studs de un lado", String(r.studs.length), "total del gable: " + r.total);
+  if (r.marcaCentro != null) g += res("Marca de " + pulgadas(r.marcaCentro), r.marcaExacta ? "cae en el centro" : "cruza el centro", "stud del centro en V · alto " + pulgadas(r.altoCentro), "full");
+  if (r.omitidos) g += res("Sin lugar", String(r.omitidos), "punta corta ≤ 0: revisa el descuento", "full");
+  $("grid").innerHTML = g;
+  var cp = "WOODIE · Gable\nPitch " + r.pitch + "/12 · OC " + num(r.oc) + '" · span ' + piesPulg(r.span) + "\nIncremento por stud: +" + pulgadas(r.dif) + "\nÁngulo de corte: " + num(r.angulo) + "°\nAlto al centro: " + pulgadas(r.altoCentro) + "\nStuds (larga / corta) desde la orilla:\n", h = "";
+  r.studs.forEach(function (t) {
+    h += "<tr><td>" + t.n + (t.v ? " ▲" : "") + "</td><td>" + pulgadas(t.x) + "<br><span style='color:#a69583;font-size:11px'>" + piesPulg(t.x) + "</span></td><td><b>" + pulgadas(t.larga) + "</b></td><td>" + pulgadas(t.corta) + "</td></tr>";
+    cp += t.n + (t.v ? "▲" : "") + ": " + pulgadas(t.x) + " → " + pulgadas(t.larga) + " / " + pulgadas(t.corta) + "\n";
+  });
+  $("tbody").innerHTML = h || "<tr><td colspan=4>No cabe ningún stud con estos datos</td></tr>"; setT("tblNote", r.studs.length + " studs");
+  lastCopy = cp.trim() + "\n— www.woodpassiontx.com";
+}
+function verTabla(si) { $("tCaja").style.display = si ? "" : "none"; $("verBtn").textContent = si ? "Ocultar tabla de studs" : "Ver tabla de studs"; }
+function initModule() {
+  ["gPi", "gOx", "gS", "gG", "gA", "gR"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  ["gO", "gD"].forEach(function (id) { $(id).addEventListener("change", calc); });
+  $("verBtn").addEventListener("click", function () { verTabla($("tCaja").style.display === "none"); });
+  verTabla(false); calc();
+}
+function copiar() {
+  if (!lastCopy) return;
+  var done = function () { var b = $("copyBtn"), o = "📋 Copiar Resumen"; b.textContent = "✅ ¡Copiado!"; setTimeout(function () { b.textContent = o; }, 1600); };
+  var fb = function () {
+    try {
+      var ta = document.createElement("textarea"); ta.value = lastCopy; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e) {}
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastCopy).then(done, fb); else fb();
+}
+
+(function init() { initModule(); $("copyBtn").addEventListener("click", copiar); })();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>

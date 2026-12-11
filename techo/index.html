@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- MODULO_LATIN: TECTUM (el techo) · WOODIE//:>techo · C_CHAT 11 dic 2026 -->
+<meta name="woodie:modulo" content="TECTUM">
+<!-- MODULO_LATIN: ARCUS (el arco) · WOODIE//:>arco · C_CHAT 11 dic 2026 -->
+<meta name="woodie:modulo" content="ARCUS">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Woodie Escuadrar">
+<meta name="theme-color" content="#14100d">
+<title>ADA CORE/OS | WoodPassionTX — WOODIE//:>Techo</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Woodie Techo rafters hips jacks ridge">
+<style>
+  :root{--bg:#14100d;--panel:#1e1813;--card:#282019;--input:#17120e;--gold:#d49a42;--amber:#b87324;--cream:#f4ece1;--muted:#a69583;--green:#22c55e;--red:#ef6a4a;--border:#3d3024}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--cream);line-height:1.4;padding-bottom:40px}
+  .brand-header{background:linear-gradient(135deg,#1b140f 0%,#2a1f16 60%,#19130e 100%);border-bottom:2px solid var(--gold);padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+  .ada-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .ada-tag{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--green);background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 6px var(--green)}
+  .brand-title{font-size:18px;font-weight:800;color:var(--gold);margin:4px 0 2px}
+  .brand-module{font-family:ui-monospace,Menlo,monospace;color:var(--cream);font-weight:600;font-size:14px}
+  .brand-author{font-size:12px;color:var(--muted)}
+  .container{max-width:720px;margin:0 auto;padding:14px}
+  .tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .tab{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);border:0;background:transparent;cursor:pointer}
+  .tab.on{background:var(--gold);color:#14100d}
+  .panel{display:none}.panel.on{display:block}
+  .bar{background:linear-gradient(90deg,var(--amber),#7c4912);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .card{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:12px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(61,48,36,.6);gap:10px}
+  .row:last-child{border-bottom:none}
+  .lab{font-size:14px;font-weight:600}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  input[type=text],select{background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:9px 10px;border-radius:8px;font-size:16px;font-weight:700;width:150px;text-align:right;outline:none}
+  select{text-align:left;width:100%;margin-top:6px}
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .res{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 10px}
+  .res.hl{border-left-color:var(--green);background:rgba(34,197,94,.08)}
+  .res.full{grid-column:1/-1}
+  .rt{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .rv{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .res.hl .rv{color:var(--green)}
+  .rs{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+  .verdict{border-radius:10px;padding:12px;font-weight:800;font-size:15px;margin-bottom:10px;text-align:center;border:1px solid var(--border);background:var(--card);color:var(--muted)}
+  .verdict.ok{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+  .verdict.bad{background:rgba(239,106,74,.14);border-color:var(--red);color:var(--red)}
+  .verdict small{display:block;font-weight:600;font-size:12px;margin-top:4px;color:var(--cream)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{flex:1;min-width:70px;background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 4px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+  .btn{width:100%;background:var(--gold);color:#14100d;border:0;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer}
+  svg{width:100%;height:170px;display:block;background:#090706;border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
+  .note{font-size:12px;color:var(--muted);padding:2px 2px 0}
+  .err{color:var(--red);font-size:13px;font-weight:700}
+  .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .tbl th{font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .tbl th:last-child,.tbl td:last-child{text-align:right}
+  .tbl td{padding:8px;border-bottom:1px solid rgba(61,48,36,.6);font-size:15px;font-weight:700}
+  .tbl tr.mid td{color:var(--green)}
+  .warn{background:rgba(212,154,66,.12);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
+  svg{height:200px}
+  .g3{grid-template-columns:repeat(3,1fr)}.g3 .rv{font-size:17px}.g3 .rt{font-size:10px}
+</style>
+</head>
+<body>
+
+<div class="wp-logo" style="background:#f3ece2;border-bottom:3px solid #b87324;text-align:center;padding:10px 12px 8px">
+  <img src="logo.jpg" alt="WoodPassionTX — Carlos A. Carranco, Construction &amp; Carpentry" style="max-width:100%;width:420px;height:auto;display:block;margin:0 auto">
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:800;font-size:13px;letter-spacing:.5px;color:#14100d;margin-top:2px">www.woodpassiontx.com</div>
+</div>
+<header class="brand-header">
+  <a href="../woodie/" style="display:inline-block;margin:0 0 8px;padding:6px 12px;border:1px solid #d49a42;border-radius:999px;color:#d49a42;font:800 13px -apple-system,sans-serif;text-decoration:none;background:rgba(212,154,66,.10)">‹ WOODIE</a>
+  <div class="ada-top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO TECHO</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">WOODIE//:&gt;Techo</span></div>
+  <div class="brand-author">por: Carlos A. Carranco • <a href="tel:+19794008475" style="color:inherit;text-decoration:none">979.400.8475</a> <a href="mailto:carlos.carranco@woodpassiontx.com" style="color:inherit;text-decoration:none">carlos.carranco@woodpassiontx.com</a></div>
+</header>
+
+<div class="container">
+  <svg id="svgMap" viewBox="0 0 360 226" preserveAspectRatio="xMidYMid meet" style="height:226px">
+    <defs><marker id="tW" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#ffffff"/></marker><marker id="tG" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#22c55e"/></marker></defs>
+    <g fill="none" stroke="#8c7d6e" stroke-width="2"><line x1="40" y1="176" x2="300" y2="176"/><line x1="52" y1="176" x2="52" y2="146"/><line x1="288" y1="176" x2="288" y2="146"/><line x1="40" y1="146" x2="64" y2="146"/><line x1="276" y1="146" x2="300" y2="146"/></g>
+    <g fill="none" stroke="#d49a42" stroke-width="3"><line x1="52" y1="146" x2="168" y2="62"/><line x1="288" y1="146" x2="172" y2="62"/><line x1="20" y1="162" x2="52" y2="146"/></g>
+    <rect x="165" y="56" width="10" height="14" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <g stroke="#6b5a49" stroke-dasharray="3 3"><line x1="170" y1="56" x2="170" y2="146"/><line x1="170" y1="146" x2="310" y2="146"/></g>
+    <g stroke-width="1.6">
+      <line x1="52" y1="196" x2="288" y2="196" stroke="#fff" marker-start="url(#tW)" marker-end="url(#tW)"/>
+      <line x1="170" y1="152" x2="284" y2="152" stroke="#22c55e" marker-start="url(#tG)" marker-end="url(#tG)" transform="translate(0,0)"/>
+      <line x1="320" y1="58" x2="320" y2="144" stroke="#22c55e" marker-start="url(#tG)" marker-end="url(#tG)"/>
+      <line x1="64" y1="130" x2="160" y2="62" stroke="#22c55e" marker-start="url(#tG)" marker-end="url(#tG)" transform="translate(-6,-12)"/>
+      <line x1="312" y1="148" x2="312" y2="176" stroke="#fff" marker-start="url(#tW)" marker-end="url(#tW)"/>
+    </g>
+    <path d="M82 146 A30 30 0 0 0 76 129" fill="none" stroke="#fff" stroke-width="2"/>
+    <g font-size="14" font-weight="800" font-family="-apple-system,sans-serif">
+      <text x="162" y="214" fill="#fff">A</text><text x="86" y="138" fill="#fff" font-size="12">B</text>
+      <text x="215" y="168" fill="#22c55e">Run</text><text x="326" y="108" fill="#22c55e">Rise</text><text x="76" y="80" fill="#22c55e">F</text>
+      <text x="186" y="52" fill="#fff" font-size="11">RT</text><text x="294" y="168" fill="#fff" font-size="11">HAP</text>
+    </g>
+    <text x="14" y="222" fill="#a69583" font-size="10">Blanco = tus datos · Verde = resultados · corte transversal</text>
+  </svg>
+  <div class="card" style="border-top:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:10px">
+    <div class="rt" style="margin-bottom:6px">¿Cómo se llama cada letra?</div>
+    <div style="font-size:13px;line-height:1.55">
+      <b style="color:var(--gold)">A</b> Ancho del techo, de pared a pared · <i>Span</i><br>
+      <b style="color:var(--gold)">B</b> Pendiente · <i>Pitch</i> (pulgadas que sube por cada 12" de largo)<br>
+      <b style="color:var(--gold)">RT</b> Grueso del ridge (la viga de arriba) · <i>Ridge thickness</i><br>
+      <b style="color:var(--gold)">HAP</b> Altura arriba de la solera · <i>Height above plate</i> (de la solera a donde asienta el rafter)<br>
+      <b style="color:var(--green)">Run</b> Recorrido horizontal del rafter · <i>Run</i><br>
+      <b style="color:var(--green)">Rise</b> Altura que sube · <i>Rise</i><br>
+      <b style="color:var(--green)">F</b> Largo del rafter · <i>Common rafter</i> (el hip es el rafter de la esquina)<br>
+      <b style="color:var(--green)">Jack</b> Rafter corto que va del hip a la pared · <i>Jack rafter</i>
+    </div>
+  </div>
+  <div style="height:10px"></div>
+
+  <div class="bar"><span>1. Medidas del techo</span><span style="font-size:11px">Ej: 3' = 36&quot;</span></div>
+  <div class="card">
+    <div class="row"><div class="lab">Tipo de techo<span class="sub">Con hips (4 aguas) o gable (2 aguas)</span></div>
+      <select id="tipo" style="width:150px;margin-top:0"><option value="hip" selected>Con hips</option><option value="gable">Gable</option></select></div>
+    <div class="row"><div class="lab">A · Span<span class="sub">Ancho, de pared a pared</span></div><input type="text" id="iA" value="24'" inputmode="text"></div>
+    <div class="row"><div class="lab">B · Main pitch<span class="sub">Pendiente principal (x en 12)</span></div><input type="text" id="p1" value="7" inputmode="decimal"></div>
+    <div class="row" id="rowP2"><div class="lab">End pitch<span class="sub">Pendiente del extremo (x en 12)</span></div><input type="text" id="p2" value="7" inputmode="decimal"></div>
+    <div class="row"><div class="lab">Alero · Overhang<span class="sub">Horizontal; 0 si no hay</span></div><input type="text" id="ov" value="" placeholder="0" inputmode="text"></div>
+    <div class="row"><div class="lab">RT · Ridge<span class="sub">Grueso del ridge (1 1/2")</span></div><input type="text" id="rt" value="1 1/2" inputmode="text"></div>
+    <div class="row"><div class="lab">OC<span class="sub">Separación entre rafters</span></div><input type="text" id="oc" value="16" inputmode="text"></div>
+    <div class="row" id="rowAj"><div class="lab">Ajuste de jacks<span class="sub">¼ del grueso del hip (3/8) + corte (1/16)</span></div><input type="text" id="aj" value="7/16" inputmode="text"></div>
+    <div class="row"><div class="lab">¿Ceiling joists o rafter ties?<span class="sub">Con = ridge board · sin = catedral (viga)</span></div>
+      <select id="amarres" style="width:150px;margin-top:0"><option value="si" selected>Sí</option><option value="no">No (catedral)</option></select></div>
+    <div class="row"><div class="lab">Tamaño del rafter<span class="sub">Auto = regla de Carlos</span></div>
+      <select id="tam" style="width:150px;margin-top:0"><option value="auto" selected>Auto</option><option>2x4</option><option>2x6</option><option>2x8</option><option>2x10</option><option>2x12</option></select></div>
+    <div class="row" id="rowTH"><div class="lab">Tamaño del hip<span class="sub">Auto = regla de Carlos</span></div>
+      <select id="tamhip" style="width:150px;margin-top:0"><option value="auto" selected>Auto</option><option>2x4</option><option>2x6</option><option>2x8</option><option>2x10</option><option>2x12</option></select></div>
+    <div class="row"><div class="lab">Top plate = seat cut<span class="sub">Pared de 2x4 o 2x6</span></div>
+      <select id="plate" style="width:150px;margin-top:0"><option value="3.5" selected>2x4 · 3 1/2"</option><option value="5.5">2x6 · 5 1/2"</option></select></div>
+    <div class="row"><div class="lab">HAP<span class="sub">Vacío = se calcula solo</span></div><input type="text" id="hap" value="" placeholder="auto" inputmode="text"></div>
+    <div class="row" id="rowHH"><div class="lab">Hip HAP<span class="sub">Vacío = se calcula solo</span></div><input type="text" id="hiphap" value="" placeholder="auto" inputmode="text"></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="bar"><span>2. Resultados</span></div>
+  <div class="card">
+    <div class="warn" id="warn" style="display:none"></div>
+    <div class="grid g3" id="g3"></div>
+    <table class="tbl"><tbody id="tbody"></tbody></table>
+  </div>
+  <div class="bar"><span>3. Ridge</span></div>
+  <div class="card"><table class="tbl"><tbody id="tridge"></tbody></table></div>
+  <div class="bar"><span>4. Madera</span></div>
+  <div class="card"><table class="tbl"><tbody id="tmat"></tbody></table></div>
+  <div id="boxJ">
+  <div class="bar"><span>5. Jacks</span><span style="font-size:11px">largo con ajuste</span></div>
+  <div class="card"><div class="grid" id="jacks"></div></div></div>
+  <div class="note" style="margin:10px 2px">Fórmulas de la hoja Gabriel_Framing2 de Carlos. Redondeo al 1/16. Tamaño sugerido = regla de Carlos (2x6 hasta 12', 2x8 hasta 16', 2x10 hasta 20'): no sustituye las tablas del código ni a un ingeniero; el inspector manda.</div>
+
+  <button class="btn" id="copyBtn" type="button">📋 Copiar Resumen</button>
+</div>
+<script>
+var MODULO_LATIN = "TECTUM"; /* el techo */
+var lastCopy = "";
+/* ---------- medidas ---------- */
+function parseImperial(str) {
+  if (typeof str === "number") return str;
+  if (!str) return NaN;
+  var s = String(str).toLowerCase()
+    .replace(/[’′‘`]/g, "'").replace(/[”″“]/g, '"').replace(/,/g, ".")
+    .replace(/\b(feet|foot|ft|pies|pie)\b\.?/g, "'")
+    .replace(/\b(inches|inch|in|pulgadas|pulgada|pulg)\b\.?/g, '"')
+    .replace(/"/g, " ").trim();
+  if (!s) return NaN;
+  var feet = 0, rest = s, p = s.indexOf("'");
+  if (p !== -1) { feet = parseFloat(s.slice(0, p)) || 0; rest = s.slice(p + 1); }
+  rest = rest.replace(/^[\s\-]+/, "").replace(/(\d)\s*-\s*(\d+\s*\/)/g, "$1 $2").trim();
+  var inches = 0, t = rest ? rest.split(/\s+/) : [];
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].indexOf("/") !== -1) {
+      var f = t[i].split("/"), n = parseFloat(f[0]), d = parseFloat(f[1]);
+      if (d && !isNaN(n)) inches += n / d;
+    } else { var v = parseFloat(t[i]); if (!isNaN(v)) inches += v; }
+  }
+  return feet * 12 + inches;
+}
+function gcd(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+function parts(inch, d) {
+  d = d || 16;
+  var neg = inch < 0, u = Math.round(Math.abs(inch) * d), whole = Math.floor(u / d), r = u % d, f = "";
+  if (r) { var g = gcd(r, d); f = (r / g) + "/" + (d / g); }
+  return { neg: neg, whole: whole, f: f };
+}
+function fmtFt(inch) {
+  var p = parts(inch), ft = Math.floor(p.whole / 12), i = p.whole % 12;
+  return (p.neg ? "-" : "") + ft + "' " + i + (p.f ? " " + p.f : "") + '"';
+}
+function fmtIn(inch) {
+  var p = parts(inch);
+  return (p.neg ? "-" : "") + p.whole + (p.f ? " " + p.f : "") + '"';
+}
+function $(id) { return document.getElementById(id); }
+function setT(id, t) { $(id).textContent = t; }
+
+
+function res(t, v, s, cls) { return '<div class="res' + (cls ? " " + cls : "") + '"><div class="rt">' + t + '</div><div class="rv">' + v + '</div>' + (s ? '<div class="rs">' + s + '</div>' : '') + '</div>'; }
+function deg(r) { return (r * 180 / Math.PI).toFixed(1) + "°"; }
+
+function leerMedida(t){var v=parseImperial(t);return isFinite(v)?v:NaN;}
+function piesPulg(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);
+  if(d===16){ent+=1;d=0;}const p=Math.floor(ent/12),i=ent-p*12;return (neg?"−":"")+p+" - "+i+(d?" "+d+"/16":"");}
+function pulgadas(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);if(d===16){ent+=1;d=0;}return (neg&&(ent||d)?"−":"")+ent+(d?" "+d+"/16":"")+'"';}
+const num=x=>isFinite(x)?(Math.round(x*10000)/10000).toString():"–";
+function obraTecho(e){const r={};const sec=p=>1/Math.cos(Math.atan(p/12));
+  r.span=e.span;r.mitad=e.span/2;r.run=r.mitad-e.rt/2;r.rise=r.run*e.p1/12;r.endRun=r.rise/(e.p2/12);r.topRidge=r.rise+e.hap;
+  r.common=Math.sqrt(r.run*r.run+r.rise*r.rise);r.endCommon=Math.sqrt(r.rise*r.rise+Math.pow(r.rise/(e.p2/12),2));
+  r.hip=Math.sqrt(r.run*r.run+r.endRun*r.endRun+r.rise*r.rise);r.hipHap=e.hipHap;
+  r.bevelMain=Math.asin(Math.sin(Math.atan(e.p1/12))*Math.cos(Math.atan((e.p2/12)/(e.p1/12))))*180/Math.PI;
+  r.bevelEnd=Math.asin(Math.sin(Math.atan(e.p2/12))*Math.cos(Math.atan((e.p1/12)/(e.p2/12))))*180/Math.PI;
+  r.grados1=Math.atan(e.p1/12)*180/Math.PI;r.grados2=Math.atan(e.p2/12)*180/Math.PI;
+  r.incMain=e.oc/(((r.run*(e.p1/12))/(e.p2/12))/(sec(e.p1)*r.run));r.incEnd=e.oc/((r.run/((r.run*(e.p1/12))/(e.p2/12)))/sec(e.p2));
+  const riseC=r.mitad*e.p1/12,cMain=Math.sqrt(r.mitad*r.mitad+riseC*riseC),endC=riseC/(e.p2/12),cEnd=Math.sqrt(endC*endC+riseC*riseC);
+  r.jacksMain=[];r.jacksEnd=[];
+  for(let n=1;n<200;n++){const L=cMain-n*r.incMain;if(L<=0)break;r.jacksMain.push(L+e.aj);}
+  for(let n=1;n<200;n++){const L=cEnd-n*r.incEnd;if(L<=0)break;r.jacksEnd.push(L+e.aj);}
+  return r;}
+const PERALTE={"2x4":3.5,"2x6":5.5,"2x8":7.25,"2x10":9.25,"2x12":11.25};
+function hapCalc(D,w,pend){return D*Math.sqrt(1+pend*pend)-w*pend;}
+function obraAsiento(r,e){const out={};const s1=e.p1/12,L=Math.sqrt(r.run*r.run+r.endRun*r.endRun),sh=r.rise/L;
+  out.seat=e.w;out.hap=hapCalc(e.D,e.w,s1);out.seatHip=e.w*L/Math.min(r.run,r.endRun);out.hipHap=hapCalc(e.Dhip,out.seatHip,sh);
+  out.pendHip=sh*12;return out;}
+const LVL_PERALTES=[7.25,9.25,9.5,11.25,11.875,14,16,18],TABLA_PERALTES=[["2x6",5.5],["2x8",7.25],["2x10",9.25],["2x12",11.25]];
+function obraRidge(e,amarres){
+  const s1=e.p1/12,plomo=e.D*Math.sqrt(1+s1*s1),viga=!amarres||e.p1<3,o={plomo,viga,motivo:!amarres?"sin ceiling joists / rafter ties":e.p1<3?"pitch menor de 3/12":""};
+  if(!viga){const t=TABLA_PERALTES.find(x=>x[1]>=plomo);o.ancho=1.5;o.tabla=t?t[0]:null;o.peralte=t?t[1]:LVL_PERALTES.find(x=>x>=plomo);}
+  else{o.ancho=3.5;o.piezas=2;o.peralte=LVL_PERALTES.find(x=>x>=plomo);}
+  return o;}
+const LARGOS=[8,10,12,14,16,18,20,22,24];
+function tablaPies(pulg){for(const f of LARGOS)if(f*12>=pulg)return f;return NaN;}
+function obraMaterial(r,e){
+  const s1=e.p1/12,s2=e.p2/12,ov=e.ov||0,Lh=Math.sqrt(r.run*r.run+r.endRun*r.endRun),sh=r.rise/Lh;
+  const m={};m.lineaC=r.common+ov*Math.sqrt(1+s1*s1);m.cortarC=m.lineaC+e.D*s1+1;m.piesC=tablaPies(m.cortarC);
+  m.lineaE=r.endCommon+ov*Math.sqrt(1+s2*s2);m.cortarE=m.lineaE+e.D*s2+1;m.piesE=tablaPies(m.cortarE);
+  m.lineaH=r.hip+ov*Lh/Math.min(r.run,r.endRun)*Math.sqrt(1+sh*sh);m.cortarH=m.lineaH+e.Dhip*sh+1;m.piesH=tablaPies(m.cortarH);return m;}
+function tamanoSugerido(pies){return pies<=12?"2x6":pies<=16?"2x8":pies<=20?"2x10":"2x12";}
+
+function addRow(tb, et, v, d) { var tr = document.createElement("tr"); [[et, ""], [v, "font-weight:800;color:#fff;text-align:right;white-space:nowrap"], [d || "", "color:#a69583;font-size:12px;text-align:right;white-space:nowrap"]].forEach(function (c) { var td = document.createElement("td"); td.textContent = c[0]; if (c[1]) td.setAttribute("style", c[1]); tr.appendChild(td); }); tb.appendChild(tr); }
+function calc() {
+  var gable = $("tipo").value === "gable";
+  $("rowP2").style.display = gable ? "none" : ""; $("rowAj").style.display = gable ? "none" : ""; $("rowTH").style.display = gable ? "none" : ""; $("rowHH").style.display = gable ? "none" : ""; $("boxJ").style.display = gable ? "none" : "";
+  var span = leerMedida($("iA").value), p1 = parseFloat(String($("p1").value).replace(",", ".")), p2 = gable ? p1 : parseFloat(String($("p2").value).replace(",", "."));
+  var e = { span: span, p1: p1, p2: p2, hap: leerMedida($("hap").value), rt: leerMedida($("rt").value), oc: leerMedida($("oc").value), aj: leerMedida($("aj").value) || 0, hipHap: leerMedida($("hiphap").value), w: parseFloat($("plate").value), ov: leerMedida($("ov").value) || 0 };
+  ["tbody", "tridge", "tmat", "jacks", "g3"].forEach(function (i) { $(i).innerHTML = ""; });
+  $("warn").style.display = "none"; $("err").textContent = "";
+  var run0 = span / 2 - (e.rt || 0) / 2, tamR = $("tam").value === "auto" ? tamanoSugerido(run0 / 12) : $("tam").value;
+  e.D = PERALTE[tamR];
+  var hapTuyo = isFinite(e.hap), hipTuyo = isFinite(e.hipHap);
+  if (!hapTuyo) e.hap = hapCalc(e.D, e.w, e.p1 / 12);
+  if (!(span > 0 && e.p1 > 0 && e.p2 > 0 && e.rt >= 0 && e.hap >= 0 && e.oc > 0)) { $("err").textContent = "Faltan datos o hay uno inválido"; lastCopy = ""; return; }
+  var r0 = obraTecho(e), tamH = $("tamhip").value === "auto" ? tamanoSugerido(Math.sqrt(r0.run * r0.run + r0.endRun * r0.endRun) / 12) : $("tamhip").value; e.Dhip = PERALTE[tamH];
+  var r = obraTecho(e), a = obraAsiento(r, e); if (!hipTuyo) r.hipHap = a.hipHap;
+  var cp = "WOODIE · Techo (" + (gable ? "gable" : "con hips") + ")\nSpan " + piesPulg(span) + " · pitch " + e.p1 + "/12" + (gable ? "" : " · end " + e.p2 + "/12") + " · OC " + pulgadas(e.oc) + "\n";
+  var T = $("tbody"), add = function (n, v, d) { addRow(T, n, v, d); cp += n + ": " + v + "\n"; };
+  $("g3").innerHTML = res("Rise", pulgadas(r.rise), piesPulg(r.rise), "hl") + res("Common rafter", piesPulg(r.common), num(r.common) + '"') + (gable ? res("Run", piesPulg(r.run), num(r.run) + '"') : res("Hip rafter", piesPulg(r.hip), num(r.hip) + '"'));
+  add("½ span", piesPulg(r.mitad), num(r.mitad) + '"'); add("Run", piesPulg(r.run), num(r.run) + '"'); add("Rise", piesPulg(r.rise), num(r.rise) + '"');
+  if (!gable) { add("End run", piesPulg(r.endRun), num(r.endRun) + '"'); }
+  add("Top of ridge", piesPulg(r.topRidge), num(r.topRidge) + '"'); add("Common rafter", piesPulg(r.common), num(r.common) + '"');
+  if (!gable) { add("End common rafter", piesPulg(r.endCommon), num(r.endCommon) + '"'); add("Hip rafter", piesPulg(r.hip), num(r.hip) + '"'); add("Hip HAP (" + tamH + (hipTuyo ? ", tuyo" : ", auto") + ")", pulgadas(r.hipHap), num(r.hipHap) + '"'); add("Main hip back bevel", num(r.bevelMain) + "°", ""); add("End hip back bevel", num(r.bevelEnd) + "°", ""); add("Main jack increment", pulgadas(r.incMain), num(r.incMain) + '"'); add("End jack increment", pulgadas(r.incEnd), num(r.incEnd) + '"'); }
+  add("Pitch plumb / seat", num(r.grados1) + "° / " + num(90 - r.grados1) + "°", "");
+  add("HAP common (" + tamR + (hapTuyo ? ", tuyo" : ", auto") + ")", pulgadas(e.hap), num(e.hap) + '"');
+  add("Seat cut (= top plate)", pulgadas(a.seat), num(a.seat) + '"');
+  if (!gable) { add("Seat cut del hip", pulgadas(a.seatHip), num(a.seatHip) + '"'); add("Pendiente del hip", num(a.pendHip) + "/12", ""); }
+  var sugR = tamanoSugerido(r.run / 12), warns = [];
+  if (PERALTE[tamR] < PERALTE[sugR]) warns.push("el rafter " + tamR + " es más chico que el sugerido " + sugR);
+  if (!gable) { var sugH = tamanoSugerido(Math.sqrt(r.run * r.run + r.endRun * r.endRun) / 12); if (PERALTE[tamH] < PERALTE[sugH]) warns.push("el hip " + tamH + " es más chico que el sugerido " + sugH); }
+  if (warns.length) { $("warn").style.display = ""; $("warn").textContent = "⚠ " + warns.join("; ") + ". Verifica con el código y el inspector."; }
+  var g = obraRidge(e, $("amarres").value === "si"), pz = function (x) { return x == null ? "más de 18\" (ingeniero)" : pulgadas(x); }, R = $("tridge");
+  addRow(R, "Altura del ridge (sobre el top plate)", piesPulg(r.topRidge), num(r.topRidge) + '"');
+  addRow(R, "Plumb cut del rafter", pulgadas(g.plomo), num(g.plomo) + '"');
+  if (!g.viga) { addRow(R, "Ridge board (IRC R802.3)", g.tabla ? g.tabla + " · 1½ × " + pz(g.peralte) : "LVL 1¾ × " + pz(g.peralte), ""); addRow(R, "¿Alcanza un 2x8?", g.plomo <= 7.25 + 1e-9 ? "✓ sí" : "✗ no: el corte mide " + pulgadas(g.plomo), ""); }
+  else { addRow(R, "⚠ Ridge BEAM (" + g.motivo + ")", "LVL 2 × 1¾ = 3½ × " + pz(g.peralte), "3 piezas = 5¼ si es pesado"); addRow(R, "Ancho y peralte finales", "según fabricante / ingeniero", ""); }
+  if ((e.rt || 0) + 1e-9 < g.ancho) addRow(R, "⚠ RT es " + pulgadas(e.rt) + ": pon " + pulgadas(g.ancho), "cambia el run y los largos", "");
+  var m = obraMaterial(r, e), tabla = function (tm, pies) { return tm + " × " + (isFinite(pies) ? pies + "'" : "más de 24' (empalme)"); }, M = $("tmat");
+  addRow(M, "Common rafter (línea " + piesPulg(m.lineaC) + ")", tabla(tamR, m.piesC), "cortar " + piesPulg(m.cortarC));
+  if (!gable && Math.abs(e.p1 - e.p2) > 1e-9) addRow(M, "End common (línea " + piesPulg(m.lineaE) + ")", tabla(tamR, m.piesE), "cortar " + piesPulg(m.cortarE));
+  if (!gable) addRow(M, "Hip (línea " + piesPulg(m.lineaH) + ")", tabla(tamH, m.piesH), "cortar " + piesPulg(m.cortarH));
+  cp += "Madera: common " + tabla(tamR, m.piesC) + (gable ? "" : " · hip " + tabla(tamH, m.piesH)) + "\n";
+  if (!gable) {
+    var J = $("jacks"), h = "";
+    h += '<div class="res full"><div class="rt">LADO PRINCIPAL (' + r.jacksMain.length + ')</div><div class="rs" style="font-size:14px;color:#f4ece1">' + (r.jacksMain.map(function (v, i) { return "J" + (i + 1) + " " + piesPulg(v); }).join("<br>") || "—") + '</div></div>';
+    h += '<div class="res full"><div class="rt">LADO DEL EXTREMO (' + r.jacksEnd.length + ')</div><div class="rs" style="font-size:14px;color:#f4ece1">' + (r.jacksEnd.map(function (v, i) { return "J" + (i + 1) + " " + piesPulg(v); }).join("<br>") || "—") + '</div></div>';
+    J.innerHTML = h;
+    cp += "Jacks principal: " + r.jacksMain.map(function (v) { return piesPulg(v); }).join(" · ") + "\nJacks extremo: " + r.jacksEnd.map(function (v) { return piesPulg(v); }).join(" · ") + "\n";
+  }
+  lastCopy = cp.trim() + "\n— www.woodpassiontx.com";
+}
+function initModule() {
+  ["iA", "p1", "p2", "ov", "rt", "oc", "aj", "hap", "hiphap"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  ["tipo", "amarres", "tam", "tamhip", "plate"].forEach(function (id) { $(id).addEventListener("change", calc); });
+  calc();
+}
+function copiar() {
+  if (!lastCopy) return;
+  var done = function () { var b = $("copyBtn"), o = "📋 Copiar Resumen"; b.textContent = "✅ ¡Copiado!"; setTimeout(function () { b.textContent = o; }, 1600); };
+  var fb = function () {
+    try {
+      var ta = document.createElement("textarea"); ta.value = lastCopy; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); document.execCommand("copy"); document.body.removeChild(ta);
+    } catch (e) {}
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastCopy).then(done, fb); else fb();
+}
+
+(function init() { initModule(); $("copyBtn").addEventListener("click", copiar); })();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
