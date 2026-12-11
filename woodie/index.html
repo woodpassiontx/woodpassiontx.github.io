@@ -28,19 +28,26 @@
   a.btn{display:block;background:#1e1813;border:1px solid #3d3024;border-left:4px solid #d49a42;border-radius:12px;padding:16px;margin-bottom:12px;text-decoration:none;color:#f4ece1}
   a.btn b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:16px;color:#d49a42}
   a.btn span{font-size:13px;color:#a69583}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  a.tile{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:118px;background:linear-gradient(180deg,#261d15,#1a140f);border:1px solid #3d3024;border-radius:14px;padding:12px 6px 10px;text-decoration:none;color:#d49a42}
+  a.tile:active{background:#2e2318;border-color:#d49a42}
+  a.tile svg{width:64px;height:64px}
+  a.tile b{font-size:13px;font-weight:700;color:#f4ece1;text-align:center}
 </style>
 </head>
 <body>
 <div class="logo"><img src="logo.jpg" alt="WoodPassionTX — Carlos A. Carranco"><div>www.woodpassiontx.com</div></div>
 <header><img class="ada" src="woodie_logo.png" alt="WoodPassionTX WOODIE"><h1>WoodPassionTX | WOODIE</h1><div class="by">por: Carlos A. Carranco • <a href="tel:+19794008475" style="color:inherit;text-decoration:none">979.400.8475</a><br><a href="mailto:carlos.carranco@woodpassiontx.com" style="color:inherit;text-decoration:none">carlos.carranco@woodpassiontx.com</a></div></header>
 <main>
-  <a class="btn" href="../balaustres/"><b>WOODIE//:&gt;Balusters</b><span>Balaustres: cuántos caben y marcas de centro</span></a>
-  <a class="btn" href="../concreto/"><b>WOODIE//:&gt;Concreto</b><span>Sacos de concreto para losas y zapatas</span></a>
-  <a class="btn" href="../escuadrar/"><b>WOODIE//:&gt;Escuadrar</b><span>Diagonal, escuadra 3-4-5 y triángulo de 90°</span></a>
-  <a class="btn" href="../arco/"><b>WOODIE//:&gt;Arco</b><span>Arcos para puertas y entradas: radio, centro y tabla de alturas</span></a>
-    <a class="btn" href="../rake/"><b>WOODIE//:&gt;Rake Wall</b><span>Pared inclinada: alturas, ángulo y pies derechos</span></a>
-    <a class="btn" href="../stairs/"><b>WOODIE//:&gt;Stairs</b><span>Escalera: contrahuella, huella, zanca</span></a>
-    <a class="btn" href="../conversion/"><b>WOODIE//:&gt;Conversión</b><span>Medidas, peso, temperatura y moneda</span></a>
+  <div class="grid">
+    <a class="tile" href="../balaustres/"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h48M8 54h48" stroke="#d49a42"/><g stroke="#d49a42"><path d="M16 12v42M32 12v42M48 12v42" opacity=".25"/></g><g fill="none" stroke="#f4ece1"><path d="M13 14c3 6 0 8 0 12s3 6 3 10-3 6-3 10M19 14c-3 6 0 8 0 12s-3 6-3 10 3 6 3 10"/><path d="M29 14c3 6 0 8 0 12s3 6 3 10-3 6-3 10M35 14c-3 6 0 8 0 12s-3 6-3 10 3 6 3 10"/><path d="M45 14c3 6 0 8 0 12s3 6 3 10-3 6-3 10M51 14c-3 6 0 8 0 12s-3 6-3 10 3 6 3 10"/></g></svg><b>Balusters</b></a>
+    <a class="tile" href="../concreto/"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="#f4ece1"><path d="M32 14L56 26 32 38 8 26z"/><path d="M8 26v10l24 12 24-12V26"/><path d="M32 38v10"/></g><path d="M14 22l8-4M42 18l8 4" stroke="#d49a42"/></svg><b>Concreto</b></a>
+    <a class="tile" href="../escuadrar/"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="#f4ece1" stroke-linejoin="round"><path d="M12 8h12v32h28v14H12z"/></g><g stroke="#d49a42"><path d="M24 16h-5M24 24h-5M24 32h-5M32 40v6M40 40v6M48 40v6"/></g></svg><b>Escuadrar</b></a>
+    <a class="tile" href="../arco/"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="#f4ece1"><path d="M10 56V34C10 12 54 12 54 34v22"/><path d="M4 56h60"/></g><g stroke="#d49a42" stroke-dasharray="3 3"><path d="M32 56V18"/></g><circle cx="32" cy="38" r="2.5" fill="#22c55e"/></svg><b>Arco</b></a>
+    <a class="tile" href="../rake/"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="#f4ece1" stroke-linejoin="round"><path d="M8 52V38L56 16v36z"/></g><g stroke="#d49a42"><path d="M20 52V33M32 52V27M44 52V21"/></g></svg><b>Rake Wall</b></a>
+    <a class="tile" href="../stairs/"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="#f4ece1" stroke-linejoin="round"><path d="M8 54V44h12V34h12V24h12V14h12v40z"/></g><path d="M8 54L56 14" stroke="#d49a42" stroke-dasharray="3 3"/></svg><b>Stairs</b></a>
+    <a class="tile" href="../conversion/"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="none" stroke="#f4ece1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h42M44 14l10 10-10 10"/></g><g fill="none" stroke="#d49a42" stroke-linecap="round" stroke-linejoin="round"><path d="M54 42H12M20 32L10 42l10 10"/></g></svg><b>Conversión</b></a>
+  </div>
 </main>
 <script>
 var MODULO_LATIN = "FABER"; /* el artesano, menú madre */if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
