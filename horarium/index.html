@@ -105,10 +105,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
         <div class="rc ot"><div class="rt">Extra</div><div class="rv" id="tOt">0</div></div>
       </div>
       <div class="row"><span class="lab">Millas</span><b id="tMi">0</b></div>
-      <div class="row"><span class="lab">Tarifa por hora<span class="sub">$</span></span><input type="text" id="rate" inputmode="decimal"></div>
-      <div class="row"><span class="lab">Extra se paga ×<span class="sub">1.5 = tiempo y medio</span></span><input type="text" id="mult" inputmode="decimal"></div>
+      <div class="row"><span class="lab">Se cobra<span class="sub">en esta hoja</span></span><select id="rtype" style="width:150px"><option value="hora">por hora</option><option value="dia">por día</option></select></div>
+      <div class="row"><span class="lab" id="rateLab">Tarifa por hora<span class="sub">$</span></span><input type="text" id="rate" inputmode="decimal"></div>
+      <div class="row" id="multRow"><span class="lab">Extra se paga ×<span class="sub">1.5 = tiempo y medio</span></span><input type="text" id="mult" inputmode="decimal"></div>
       <div class="row"><span class="lab">Pago normal</span><b id="pReg">$0.00</b></div>
-      <div class="row"><span class="lab">Pago extra</span><b id="pOt">$0.00</b></div>
+      <div class="row" id="otRow"><span class="lab">Pago extra</span><b id="pOt">$0.00</b></div>
       <div class="row"><span class="lab" style="font-size:16px">PAGO TOTAL</span><b id="pTot" style="font-size:22px;color:var(--green)">$0.00</b></div>
       <textarea id="notas" rows="2" placeholder="Notas de la semana (opcional)" style="margin-top:8px"></textarea>
       <div id="avisoSem" class="err"></div>
@@ -128,7 +129,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
       <div class="row"><span class="lab">Tu nombre</span><input type="text" id="eEmpl"></div>
       <div class="row"><span class="lab">Gerente</span><input type="text" id="eGer"></div>
       <div class="row"><span class="lab">Camión #</span><input type="text" id="eCam"></div>
-      <div class="row"><span class="lab">Tarifa por hora<span class="sub">$ (para semanas nuevas)</span></span><input type="text" id="eRate" inputmode="decimal"></div>
+      <div class="row"><span class="lab">Se cobra</span><select id="eType" style="width:150px"><option value="hora">por hora</option><option value="dia">por día</option></select></div>
+      <div class="row"><span class="lab" id="eRateLab">Tarifa por hora<span class="sub">$ (para semanas nuevas)</span></span><input type="text" id="eRate" inputmode="decimal"></div>
       <div class="row"><label class="chk"><input type="checkbox" id="eD"> Extra después de 8 h al día</label></div>
       <div class="row"><label class="chk"><input type="checkbox" id="eW"> Extra después de 40 h a la semana</label></div>
       <button class="btn ghost" id="empNueva" type="button">+ Agregar otra empresa</button>
@@ -156,7 +158,7 @@ function pairHrs(a,b){ var x=mins(a),y=mins(b); if(x===null||y===null) return 0;
 function r2(n){ return Math.round((n+1e-9)*100)/100; }
 /* Igual que la hoja de Numbers: Total = turno1 + turno2; Extra = max(semanal, diario); Normal = Total - Extra */
 function calcWeek(w){
-  var days=[], prevReg=0, T={tot:0,reg:0,ot:0,mi:0};
+  var days=[], prevReg=0, T={tot:0,reg:0,ot:0,mi:0,dias:0};
   var dOn=!!w.dailyOn, dH=+w.dailyHrs||8, wOn=!!w.weeklyOn, wH=+w.weeklyHrs||40;
   for(var i=0;i<7;i++){
     var d=(w.days&&w.days[i])||{};
@@ -168,12 +170,13 @@ function calcWeek(w){
     var lunch=0; if(mins(d.b)!==null&&mins(d.c)!==null) lunch=r2(pairHrs(d.b,d.c));
     var mi=parseFloat(String(d.miles||'').replace(',','.')); if(!isFinite(mi)) mi=0;
     days.push({g:g,reg:reg,ot:ot,lunch:lunch,mi:mi});
-    T.tot+=g; T.reg+=reg; T.ot+=ot; T.mi+=mi;
+    if(g>0) T.dias++; T.tot+=g; T.reg+=reg; T.ot+=ot; T.mi+=mi;
   }
   T.tot=r2(T.tot); T.reg=r2(T.reg); T.ot=r2(T.ot); T.mi=r2(T.mi);
   var rate=parseFloat(String(w.rate||'').replace(',','.')); if(!isFinite(rate)) rate=0;
   var mult=parseFloat(String(w.otMult||'1.5').replace(',','.')); if(!isFinite(mult)||mult<=0) mult=1.5;
   T.rate=rate; T.otRate=r2(rate*mult); T.payReg=r2(rate*T.reg); T.payOt=r2(rate*mult*T.ot); T.pay=r2(T.payReg+T.payOt);
+  T.porDia=(w.rateType==='dia'); if(T.porDia){ T.otRate=0; T.payReg=r2(rate*T.dias); T.payOt=0; T.pay=T.payReg; }
   return {days:days,tot:T};
 }
 function fmtMoney(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
@@ -189,7 +192,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   var KEY='horarium.v1', DOW=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], DOWL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   var db=null, aviso='';
   function nuevoId(){return 'e'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
-  function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'25.00',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(mondayOf(new Date())),weeks:{},updated:null}}
+  function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'25.00',rateType:'hora',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(mondayOf(new Date())),weeks:{},updated:null}}
   function cargar(){
     var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
     if(!raw)return vacio();
@@ -216,7 +219,8 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function wkey(){return db.activeEmp+'|'+db.cur}
   function semana(){
     var k=wkey(),w=db.weeks[k];
-    if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[{},{},{},{},{},{},{}],notes:'',rate:e.rate||'25.00',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
+    if(w&&w._nuevo){var e0=emp(db.activeEmp);w.rate=e0.rate||'25.00';w.rateType=e0.rateType||'hora';w.dailyOn=!!e0.dailyOn;w.weeklyOn=!!e0.weeklyOn}
+    if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[{},{},{},{},{},{},{}],notes:'',rate:e.rate||'25.00',rateType:e.rateType||'hora',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
       /* se crea en memoria; solo se guarda cuando el usuario escribe algo */ w._nuevo=true;db.weeks[k]=w}
     return w}
   function isoWk(d){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-((d.getDay()+6)%7));var y=t.getFullYear(),j=new Date(y,0,4);return {w:1+Math.round(((t-j)/86400000-3+((j.getDay()+6)%7))/7),y:y}}
@@ -246,14 +250,15 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
         c.querySelector('.lonche').textContent=x.lunch>0?'lonche: '+Math.round(x.lunch*60)+' min (no se paga)':''}
       var T=r.tot;$('tTot').textContent=n2(T.tot);$('tReg').textContent=n2(T.reg);$('tOt').textContent=n2(T.ot);$('tMi').textContent=n2(T.mi);
       $('pReg').textContent=fmtMoney(T.payReg);$('pOt').textContent=fmtMoney(T.payOt);$('pTot').textContent=fmtMoney(T.pay);
-      if(!T.rate&&T.tot>0)aviso2='Falta la tarifa por hora para calcular el pago.'
+      if(!T.rate&&T.tot>0)aviso2='Falta la tarifa para calcular el pago.'
     }catch(e){aviso2='Esta semana tuvo un error de cálculo ('+e.message+'). Tus datos siguen guardados; las demás semanas no se afectan.'}
     $('avisoSem').textContent=aviso2;return aviso2}
+  function etiquetas(){var w=semana(),d=(w.rateType==='dia');$('rtype').value=d?'dia':'hora';$('rateLab').innerHTML='Tarifa por '+(d?'día':'hora')+'<span class="sub">$</span>';$('multRow').style.display=d?'none':'';$('otRow').style.display=d?'none':'';$('pReg').previousElementSibling.textContent=d?'Pago (días trabajados × tarifa)':'Pago normal'}
   function pintarCampos(){
     var w=semana(),ini=parseIso(db.cur),fin=addDays(ini,6);
     $('semNum').value=isoWk(ini).w;$('rango').textContent='Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear();
     $('dOn').checked=!!w.dailyOn;$('dH').value=w.dailyHrs;$('wOn').checked=!!w.weeklyOn;$('wH').value=w.weeklyHrs;
-    $('rate').value=w.rate;$('mult').value=w.otMult;$('notas').value=w.notes||'';pintarDias();recalc()}
+    $('rate').value=w.rate;etiquetas();$('mult').value=w.otMult;$('notas').value=w.notes||'';pintarDias();recalc()}
   function tocar(){var w=semana();delete w._nuevo;guardar(false)}
   function irA(iso){db.cur=iso;pintarCampos();guardar(false)}
   $('semNum').addEventListener('change',function(){var n=parseInt($('semNum').value,10);if(!(n>=1&&n<=53)){$('semNum').value=isoWk(parseIso(db.cur)).w;return}irA(isoDate(lunesDeSemana(isoWk(parseIso(db.cur)).y,n)))});
@@ -265,7 +270,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   $('dias').addEventListener('change',function(e){var t=e.target;if(!t.dataset.t)return;var card=t.closest('.day'),n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;var w=semana();w.days[+card.dataset.i][t.dataset.f]=n;tocar();recalc()});
   $('dias').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var i=+b.dataset.copy,w=semana(),p=w.days[i-1]||{},d=w.days[i]||(w.days[i]={});['a','b','c','d'].forEach(function(k){d[k]=p[k]||''});tocar();pintarDias();recalc()});
   function ligar(id,campo,tipo){$(id).addEventListener('input',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()});$(id).addEventListener('change',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()})}
-  ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');ligar('mult','otMult');ligar('notas','notes');
+  ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');$('rtype').addEventListener('change',function(){var w=semana();w.rateType=$('rtype').value;tocar();etiquetas();recalc()});ligar('mult','otMult');ligar('notas','notes');
   /* historial */
   function pintarHist(){
     var ks=Object.keys(db.weeks).filter(function(k){var w=db.weeks[k];return !w._nuevo&&semanaConDatos(w)}).sort().reverse();
@@ -273,17 +278,18 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     if(!ks.length){$('hLista').innerHTML='<div class="note">Aún no hay semanas guardadas.</div>';return}
     var h='';ks.forEach(function(k){var w=db.weeks[k],t;try{t=calcWeek(w).tot}catch(e){t=null}
       var ini=parseIso(w.start),fin=addDays(ini,6);
-      h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
+      h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+(t.porDia?t.dias+' días × '+fmtMoney(t.rate)+' = ':fmtMoney(t.rate)+'/h → ')+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
     $('hLista').innerHTML=h}
   function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.a||d.b||d.c||d.d||d.job||d.miles)})||!!w.notes}
   $('hLista').addEventListener('click',function(e){var b=e.target.closest('.hist');if(!b)return;var w=db.weeks[b.dataset.k];if(!w)return;db.activeEmp=w.emp;db.cur=w.start;pintarSelectores();pintarCampos();guardar(false);ir('pSem')});
   /* empresas */
-  function pintarEmp(){var e=emp($('empSel').value||db.activeEmp);$('eNom').value=e.name;$('eDir').value=e.addr;$('eTel').value=e.phone;$('eEmpl').value=e.employee;$('eGer').value=e.manager;$('eCam').value=e.truck;$('eRate').value=e.rate;$('eD').checked=!!e.dailyOn;$('eW').checked=!!e.weeklyOn}
+  function pintarEmp(){var e=emp($('empSel').value||db.activeEmp);$('eNom').value=e.name;$('eDir').value=e.addr;$('eTel').value=e.phone;$('eEmpl').value=e.employee;$('eGer').value=e.manager;$('eCam').value=e.truck;$('eRate').value=e.rate;$('eType').value=e.rateType||'hora';$('eRateLab').innerHTML='Tarifa por '+((e.rateType==='dia')?'día':'hora')+'<span class="sub">$ (para semanas nuevas)</span>';$('eD').checked=!!e.dailyOn;$('eW').checked=!!e.weeklyOn}
   $('empSel').onchange=function(){pintarEmp()};
   [['eNom','name'],['eDir','addr'],['eTel','phone'],['eEmpl','employee'],['eGer','manager'],['eCam','truck'],['eRate','rate']].forEach(function(p){$(p[0]).addEventListener('input',function(){emp($("empSel").value)[p[1]]=$(p[0]).value;guardar(false);var sel=$('empSel').value;if(p[1]==='name'){pintarSelectores();$('empSel').value=sel;$('selEmp').value=db.activeEmp}})});
+  $('eType').onchange=function(){emp($('empSel').value).rateType=$('eType').value;guardar(false);pintarEmp()};
   $('eD').onchange=function(){emp($('empSel').value).dailyOn=$('eD').checked;guardar(false)};
   $('eW').onchange=function(){emp($('empSel').value).weeklyOn=$('eW').checked;guardar(false)};
-  $('empNueva').onclick=function(){var id=nuevoId();db.employers.push({id:id,name:'',addr:'',phone:'',employee:db.employers[0].employee,manager:'',truck:'',rate:'25.00',dailyOn:false,weeklyOn:false});pintarSelectores();$('empSel').value=id;pintarEmp();guardar(true)};
+  $('empNueva').onclick=function(){var id=nuevoId();db.employers.push({id:id,name:'',addr:'',phone:'',employee:db.employers[0].employee,manager:'',truck:'',rate:'25.00',rateType:'hora',dailyOn:false,weeklyOn:false});pintarSelectores();$('empSel').value=id;pintarEmp();guardar(true)};
   /* respaldo */
   function infoResp(){var b=ultimoRespaldo();$('respInfo').textContent='Semanas guardadas: '+Object.keys(db.weeks).filter(function(k){return !db.weeks[k]._nuevo}).length+'. Último respaldo automático interno: '+(b?b.replace('horarium.bak.',''):'ninguno')+'.'}
   $('bResp').onclick=function(){guardar(true);var txt=JSON.stringify(db,null,1),f=new File([txt],'horarium_respaldo_'+isoDate(new Date())+'.json',{type:'application/json'});
@@ -304,11 +310,11 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
      +'<div><b>From:</b> '+(ini.getMonth()+1)+'/'+ini.getDate()+'/'+ini.getFullYear()+' <b>to</b> '+(fin.getMonth()+1)+'/'+fin.getDate()+'/'+fin.getFullYear()+'</div>'
      +'<table><tr><th>Day</th><th>Time In</th><th>Time Out<br>(lunch)</th><th>Time In<br>(lunch)</th><th>Time Out</th><th>Total Hrs</th><th>Regular Hrs</th><th>O/T Hrs</th><th>Job Name</th><th>Miles</th></tr>'+rows
      +'<tr><td colspan="5" style="text-align:right"><b>Total Hrs:</b></td><td><b>'+n2(T.tot)+'</b></td><td><b>'+n2(T.reg)+'</b></td><td><b>'+n2(T.ot)+'</b></td><td></td><td><b>'+n2(T.mi)+'</b></td></tr></table>'
-     +'<div style="margin-top:8px"><b>Rate/Hr:</b> '+fmtMoney(T.rate)+' &nbsp; <b>O/T Rate:</b> '+fmtMoney(T.otRate)+'</div><div><b>Regular Pay:</b> '+fmtMoney(T.payReg)+' &nbsp; <b>O/T Pay:</b> '+fmtMoney(T.payOt)+'</div><div style="font-size:15px;margin-top:4px"><b>Grand Total Pay: '+fmtMoney(T.pay)+'</b></div>'
+     +(T.porDia?'<div style="margin-top:8px"><b>Rate/Day:</b> '+fmtMoney(T.rate)+' &nbsp; <b>Days worked:</b> '+T.dias+'</div>':'<div style="margin-top:8px"><b>Rate/Hr:</b> '+fmtMoney(T.rate)+' &nbsp; <b>O/T Rate:</b> '+fmtMoney(T.otRate)+'</div><div><b>Regular Pay:</b> '+fmtMoney(T.payReg)+' &nbsp; <b>O/T Pay:</b> '+fmtMoney(T.payOt)+'</div>')+'<div style="font-size:15px;margin-top:4px"><b>Grand Total Pay: '+fmtMoney(T.pay)+'</b></div>'
      +(w.notes?'<div style="margin-top:6px"><b>Notes:</b> '+esc(w.notes)+'</div>':'')
      +'<div class="sg"><div>Employee Signature</div><div>Date</div></div><div class="sg"><div>Manager Signature</div><div>Date</div></div>';
     window.print()};
-  function ir(id){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.dataset.p===id)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});if(id==='pHist')pintarHist();if(id==='pEmp')pintarEmp();if(id==='pResp')infoResp();window.scrollTo(0,0)}
+  function ir(id){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.dataset.p===id)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});if(id==='pSem')pintarCampos();if(id==='pHist')pintarHist();if(id==='pEmp')pintarEmp();if(id==='pResp')infoResp();window.scrollTo(0,0)}
   document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){ir(b.dataset.p)})});
   db=cargar();if(aviso)alert(aviso);
   /* si el navegador lo permite, pide que el almacenamiento no se borre solo */
