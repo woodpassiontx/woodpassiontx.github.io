@@ -189,7 +189,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   var KEY='horarium.v1', DOW=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], DOWL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   var db=null, aviso='';
   function nuevoId(){return 'e'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
-  function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(mondayOf(new Date())),weeks:{},updated:null}}
+  function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'25.00',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(mondayOf(new Date())),weeks:{},updated:null}}
   function cargar(){
     var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
     if(!raw)return vacio();
@@ -216,7 +216,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function wkey(){return db.activeEmp+'|'+db.cur}
   function semana(){
     var k=wkey(),w=db.weeks[k];
-    if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[{},{},{},{},{},{},{}],notes:'',rate:e.rate||'',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
+    if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[{},{},{},{},{},{},{}],notes:'',rate:e.rate||'25.00',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
       /* se crea en memoria; solo se guarda cuando el usuario escribe algo */ w._nuevo=true;db.weeks[k]=w}
     return w}
   function isoWk(d){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-((d.getDay()+6)%7));var y=t.getFullYear(),j=new Date(y,0,4);return {w:1+Math.round(((t-j)/86400000-3+((j.getDay()+6)%7))/7),y:y}}
@@ -281,7 +281,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   [['eNom','name'],['eDir','addr'],['eTel','phone'],['eEmpl','employee'],['eGer','manager'],['eCam','truck'],['eRate','rate']].forEach(function(p){$(p[0]).addEventListener('input',function(){emp($("empSel").value)[p[1]]=$(p[0]).value;guardar(false);var sel=$('empSel').value;if(p[1]==='name'){pintarSelectores();$('empSel').value=sel;$('selEmp').value=db.activeEmp}})});
   $('eD').onchange=function(){emp($('empSel').value).dailyOn=$('eD').checked;guardar(false)};
   $('eW').onchange=function(){emp($('empSel').value).weeklyOn=$('eW').checked;guardar(false)};
-  $('empNueva').onclick=function(){var id=nuevoId();db.employers.push({id:id,name:'',addr:'',phone:'',employee:db.employers[0].employee,manager:'',truck:'',rate:'',dailyOn:false,weeklyOn:false});pintarSelectores();$('empSel').value=id;pintarEmp();guardar(true)};
+  $('empNueva').onclick=function(){var id=nuevoId();db.employers.push({id:id,name:'',addr:'',phone:'',employee:db.employers[0].employee,manager:'',truck:'',rate:'25.00',dailyOn:false,weeklyOn:false});pintarSelectores();$('empSel').value=id;pintarEmp();guardar(true)};
   /* respaldo */
   function infoResp(){var b=ultimoRespaldo();$('respInfo').textContent='Semanas guardadas: '+Object.keys(db.weeks).filter(function(k){return !db.weeks[k]._nuevo}).length+'. Último respaldo automático interno: '+(b?b.replace('horarium.bak.',''):'ninguno')+'.'}
   $('bResp').onclick=function(){guardar(true);var txt=JSON.stringify(db,null,1),f=new File([txt],'horarium_respaldo_'+isoDate(new Date())+'.json',{type:'application/json'});
