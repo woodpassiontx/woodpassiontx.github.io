@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- MODULO_LATIN: MUSIVUM (el mosaico) · WOODIE//:>mosaico · C_CHAT 11 dic 2026 -->
+<meta name="woodie:modulo" content="MUSIVUM">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Woodie Mosaico">
+<meta name="theme-color" content="#14100d">
+<title>ADA CORE/OS | WoodPassionTX — WOODIE//:>Mosaico</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Arma un mosaico: una imagen o texto hecho de cuadritos con tus propias fotos del iPhone. Todo se hace en el teléfono, sin subir fotos. Estilo oscuro en tonos madera y dorado.">
+<style>
+  :root{--bg:#14100d;--panel:#1e1813;--card:#282019;--input:#17120e;--gold:#d49a42;--amber:#b87324;--cream:#f4ece1;--muted:#a69583;--green:#22c55e;--red:#ef6a4a;--border:#3d3024}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--cream);line-height:1.4;padding-bottom:40px}
+  .brand-header{background:linear-gradient(135deg,#1b140f 0%,#2a1f16 60%,#19130e 100%);border-bottom:2px solid var(--gold);padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+  .ada-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .ada-tag{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--green);background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 6px var(--green)}
+  .brand-title{font-size:18px;font-weight:800;color:var(--gold);margin:4px 0 2px}
+  .brand-module{font-family:ui-monospace,Menlo,monospace;color:var(--cream);font-weight:600;font-size:14px}
+  .brand-author{font-size:12px;color:var(--muted)}
+  .container{max-width:720px;margin:0 auto;padding:14px}
+  .tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .tab{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);border:0;background:transparent;cursor:pointer}
+  .tab.on{background:var(--gold);color:#14100d}
+  .panel{display:none}.panel.on{display:block}
+  .bar{background:linear-gradient(90deg,var(--amber),#7c4912);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .card{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:12px;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(61,48,36,.6);gap:10px}
+  .row:last-child{border-bottom:none}
+  .lab{font-size:14px;font-weight:600}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  input[type=text],select{background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:9px 10px;border-radius:8px;font-size:16px;font-weight:700;width:150px;text-align:right;outline:none}
+  select{text-align:left;width:100%;margin-top:6px}
+  input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .res{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:9px 10px}
+  .res.hl{border-left-color:var(--green);background:rgba(34,197,94,.08)}
+  .res.full{grid-column:1/-1}
+  .rt{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .rv{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .res.hl .rv{color:var(--green)}
+  .rs{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+  .verdict{border-radius:10px;padding:12px;font-weight:800;font-size:15px;margin-bottom:10px;text-align:center;border:1px solid var(--border);background:var(--card);color:var(--muted)}
+  .verdict.ok{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+  .verdict.bad{background:rgba(239,106,74,.14);border-color:var(--red);color:var(--red)}
+  .verdict small{display:block;font-weight:600;font-size:12px;margin-top:4px;color:var(--cream)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .chip{flex:1;min-width:70px;background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 4px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}
+  .btn{width:100%;background:var(--gold);color:#14100d;border:0;padding:12px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer}
+  svg{width:100%;height:170px;display:block;background:#090706;border-radius:8px;border:1px solid var(--border);margin-bottom:12px}
+  .note{font-size:12px;color:var(--muted);padding:2px 2px 0}
+  .err{color:var(--red);font-size:13px;font-weight:700}
+  .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .tbl th{font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+  .tbl th:last-child,.tbl td:last-child{text-align:right}
+  .tbl td{padding:8px;border-bottom:1px solid rgba(61,48,36,.6);font-size:15px;font-weight:700}
+  .tbl tr.mid td{color:var(--green)}
+  .warn{background:rgba(212,154,66,.12);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
+  svg{height:200px}
+  .g3{grid-template-columns:repeat(3,1fr)}.g3 .rv{font-size:17px}.g3 .rt{font-size:10px}
+
+  textarea{font-family:inherit}
+  button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<header class="brand-header">
+  <a href="../woodie/" style="display:inline-block;margin:0 0 8px;padding:6px 12px;border:1px solid #d49a42;border-radius:999px;color:#d49a42;font:800 13px -apple-system,sans-serif;text-decoration:none;background:rgba(212,154,66,.10)">‹ WOODIE</a>
+  <div class="ada-top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO MOSAICO</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">WOODIE//:&gt;Mosaico</span></div>
+  <div class="brand-author">por: Carlos A. Carranco • <a href="tel:+19794008475" style="color:inherit;text-decoration:none">979.400.8475</a> <a href="mailto:carlos.carranco@woodpassiontx.com" style="color:inherit;text-decoration:none">carlos.carranco@woodpassiontx.com</a></div>
+</header>
+
+<div class="container">
+  <div class="bar"><span>1 · Imagen principal</span><span id="stMain">falta</span></div>
+  <div class="card">
+    <div class="tabs" style="margin-bottom:10px">
+      <button class="tab on" data-m="foto" type="button">Una foto</button>
+      <button class="tab" data-m="texto" type="button">Un texto</button>
+    </div>
+    <div id="pFoto" class="panel on">
+      <label class="btn" style="display:block;text-align:center">Elegir la foto principal<input id="fMain" type="file" accept="image/*" hidden></label>
+    </div>
+    <div id="pTexto" class="panel">
+      <textarea id="txt" rows="2" placeholder="Escribe el texto (una línea o dos)" style="width:100%;background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:10px;border-radius:8px;font-size:16px;font-weight:700;outline:none"></textarea>
+      <button id="bTxt" class="btn" type="button" style="margin-top:8px">Usar este texto</button>
+      <div class="note">Con texto, pon la mezcla en 35–45 % para que se lea bien.</div>
+    </div>
+    <canvas id="prev" width="10" height="10" style="display:none;width:100%;max-height:220px;object-fit:contain;margin-top:10px;border:1px solid var(--border);border-radius:8px;background:#090706"></canvas>
+  </div>
+
+  <div class="bar"><span>2 · Tus fotos</span><span id="stFotos">0 fotos</span></div>
+  <div class="card">
+    <label class="btn" style="display:block;text-align:center">Elegir fotos de tu iPhone<input id="fTiles" type="file" accept="image/*" multiple hidden></label>
+    <div class="note">Mientras más fotos, menos se repiten. Las fotos no salen de tu teléfono: todo se hace aquí.</div>
+    <div id="warn" class="note" style="color:var(--gold)"></div>
+  </div>
+
+  <div class="bar"><span>3 · Medidas</span></div>
+  <div class="card">
+    <div class="row"><span class="lab">Ancho<span class="sub">pulgadas</span></span><input id="wIn" type="text" inputmode="decimal" value="16"></div>
+    <div class="row"><span class="lab">Alto<span class="sub">pulgadas</span></span><input id="hIn" type="text" inputmode="decimal" value="16"></div>
+    <div class="row"><span class="lab">Cuadritos de ancho<span class="sub">más = más detalle</span></span><input id="cols" type="text" inputmode="numeric" value="50"></div>
+    <div class="row"><span class="lab">Mezcla<span class="sub">% de la imagen sobre los cuadritos</span></span><input id="mix" type="text" inputmode="numeric" value="25"></div>
+    <div class="row"><span class="lab">Calidad</span>
+      <select id="dpi" style="width:150px;margin:0"><option value="100">Normal</option><option value="150" selected>Buena</option><option value="250">Alta</option></select></div>
+    <div id="info" class="note"></div>
+  </div>
+
+  <button id="go" class="btn" type="button" style="padding:16px;font-size:16px;margin-bottom:10px">Crear mosaico</button>
+  <div id="msg" class="note" style="margin-bottom:10px"></div>
+
+  <div id="outBox" style="display:none">
+    <div class="bar"><span>Resultado</span><span id="outInfo"></span></div>
+    <div class="card">
+      <canvas id="out" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#090706"></canvas>
+      <div class="grid" style="margin-top:10px">
+        <button id="bShare" class="btn" type="button">Guardar / Compartir</button>
+        <button id="bOpen" class="btn" type="button" style="background:var(--card);color:var(--gold);border:1px solid var(--gold)">Abrir imagen</button>
+      </div>
+      <div class="note">Si «Abrir imagen» se ve en otra pestaña, mantén presionada la imagen y toca «Guardar en Fotos».</div>
+    </div>
+  </div>
+  <div class="note" style="text-align:center;margin-top:18px">MUSIVUM (el mosaico) · se instala en la pantalla de inicio y funciona sin señal.</div>
+</div>
+
+<script>
+var MODULO_LATIN='MUSIVUM (el mosaico)';
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var mainCanvas=null, tiles=[], busy=false, MAXPX=4096;
+  function num(v,d){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:d}
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    $('pFoto').classList.toggle('on',b.dataset.m==='foto');$('pTexto').classList.toggle('on',b.dataset.m==='texto');});});
+  function loadImg(file){return new Promise(function(ok,no){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){ok({im:im,u:u})};im.onerror=function(){URL.revokeObjectURL(u);no(new Error('img'))};im.src=u;});}
+  function cover(im,w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');
+    var iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;
+    x.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,w,h);return c;}
+  function showPrev(){var p=$('prev');p.width=mainCanvas.width;p.height=mainCanvas.height;p.getContext('2d').drawImage(mainCanvas,0,0);p.style.display='block';
+    $('stMain').textContent='lista';$('stMain').style.color='#22c55e';}
+  $('fMain').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
+    loadImg(f).then(function(r){var s=Math.min(1,1600/Math.max(r.im.naturalWidth,r.im.naturalHeight));
+      var c=document.createElement('canvas');c.width=Math.round(r.im.naturalWidth*s);c.height=Math.round(r.im.naturalHeight*s);
+      c.getContext('2d').drawImage(r.im,0,0,c.width,c.height);URL.revokeObjectURL(r.u);mainCanvas=c;
+      var w=num($('wIn').value,16),h=num($('hIn').value,16);
+      if(c.width/c.height>0&&Math.abs(c.width/c.height-w/h)>0.05){var a=(c.width/c.height);
+        if(Math.abs(w/h-1)<0.001){ $('hIn').value=fmt(w/a); }}
+      showPrev();upd();}).catch(function(){$('msg').textContent='No pude abrir esa foto.';});});
+  function fmt(n){return String(Math.round(n*100)/100)}
+  $('bTxt').addEventListener('click',function(){var t=$('txt').value.trim();if(!t){$('msg').textContent='Escribe un texto primero.';return}
+    var w=num($('wIn').value,16),h=num($('hIn').value,16),W=1400,H=Math.round(W*h/w);
+    var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
+    var lines=t.split(/\n/).slice(0,3),fs=H/lines.length;x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';
+    function font(s){x.font='900 '+s+'px "Arial Black",Helvetica,Arial,sans-serif'}
+    font(fs);var mx=0;lines.forEach(function(l){mx=Math.max(mx,x.measureText(l).width)});
+    var s=Math.min(fs*0.8,fs*0.92*(W*0.94)/mx);font(s);
+    lines.forEach(function(l,i){x.fillText(l,W/2,H*(i+0.5)/lines.length)});
+    mainCanvas=c;showPrev();$('msg').textContent='';upd();});
+  $('fTiles').addEventListener('change',function(e){var fs=Array.prototype.slice.call(e.target.files);if(!fs.length)return;
+    if(busy)return;busy=true;tiles=[];var n=fs.length,i=0,bad=0;$('go').disabled=true;
+    var T=96;
+    function step(){
+      if(i>=n){busy=false;$('go').disabled=false;$('stFotos').textContent=tiles.length+' fotos'+(bad?' ('+bad+' no se pudieron abrir)':'');$('msg').textContent='';upd();return}
+      var f=fs[i++];
+      loadImg(f).then(function(r){var c=cover(r.im,T,T);r.im.src='';URL.revokeObjectURL(r.u);
+        var s=document.createElement('canvas');s.width=8;s.height=8;var sx=s.getContext('2d');sx.drawImage(c,0,0,8,8);
+        var d=sx.getImageData(0,0,8,8).data,R=0,G=0,B=0;for(var k=0;k<d.length;k+=4){R+=d[k];G+=d[k+1];B+=d[k+2]}
+        var m=d.length/4;tiles.push({c:c,r:R/m,g:G/m,b:B/m});}).catch(function(){bad++}).then(function(){
+        if(i%5===0||i===n){$('msg').textContent='Leyendo fotos… '+i+' de '+n}
+        setTimeout(step,0)});}
+    step();});
+  function dims(){var w=num($('wIn').value,16),h=num($('hIn').value,16),cols=Math.max(10,Math.min(150,Math.round(num($('cols').value,50))));
+    var rows=Math.max(1,Math.round(cols*h/w)),dpi=num($('dpi').value,150),ppi=Math.min(dpi,MAXPX/Math.max(w,h));
+    return {w:w,h:h,cols:cols,rows:rows,ow:Math.round(w*ppi),oh:Math.round(h*ppi),ppi:ppi,dpi:dpi};}
+  function upd(){var d=dims(),cells=d.cols*d.rows;
+    $('info').textContent=d.cols+' × '+d.rows+' = '+cells+' cuadritos · imagen de '+d.ow+' × '+d.oh+' px'+(d.ppi<d.dpi?' (limitada para que el iPhone aguante)':'');
+    var wn='';if(tiles.length&&tiles.length<cells/4)wn='Tienes '+tiles.length+' fotos para '+cells+' cuadritos: se van a repetir mucho. Baja los cuadritos o agrega fotos.';
+    $('warn').textContent=wn;}
+  ['wIn','hIn','cols','mix','dpi'].forEach(function(i){$(i).addEventListener('input',upd);$(i).addEventListener('change',upd)});upd();
+  function pause(){return new Promise(function(r){setTimeout(r,0)})}
+  $('go').addEventListener('click',function(){
+    if(busy)return;if(!mainCanvas){$('msg').textContent='Falta la imagen principal (paso 1).';return}
+    if(tiles.length<2){$('msg').textContent='Faltan fotos (paso 2): mínimo 2.';return}
+    busy=true;$('go').disabled=true;var d=dims(),mix=Math.max(0,Math.min(80,num($('mix').value,25)))/100;
+    (async function(){
+      $('msg').textContent='Calculando…';await pause();
+      var g=cover(mainCanvas,d.cols,d.rows),gd=g.getContext('2d').getImageData(0,0,d.cols,d.rows).data;
+      var N=d.cols*d.rows,pick=new Int32Array(N).fill(-1),uses=new Int32Array(tiles.length),order=[];
+      for(var i=0;i<N;i++)order.push(i);for(i=N-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}
+      var rep=4000/Math.max(1,Math.sqrt(tiles.length)),P=tiles.length;
+      for(var q=0;q<N;q++){var cell=order[q],cx=cell%d.cols,cy=(cell-cx)/d.cols,tr=gd[cell*4],tg=gd[cell*4+1],tb=gd[cell*4+2];
+        var nb=[];if(cx>0)nb.push(pick[cell-1]);if(cx<d.cols-1)nb.push(pick[cell+1]);if(cy>0)nb.push(pick[cell-d.cols]);if(cy<d.rows-1)nb.push(pick[cell+d.cols]);
+        var best=-1,bc=1e18;for(var p=0;p<P;p++){var T=tiles[p],dr=T.r-tr,dg=T.g-tg,db=T.b-tb,cost=dr*dr+dg*dg+db*db+rep*uses[p];
+          if(nb.indexOf(p)>=0)cost+=1e6;if(cost<bc){bc=cost;best=p}}
+        pick[cell]=best;uses[best]++;
+        if(q%400===0){$('msg').textContent='Eligiendo fotos… '+Math.round(q*100/N)+' %';await pause()}}
+      $('msg').textContent='Armando la imagen…';await pause();
+      var out=$('out');out.width=d.ow;out.height=d.oh;var x=out.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,d.ow,d.oh);
+      x.imageSmoothingQuality='high';
+      for(var k=0;k<N;k++){var cx2=k%d.cols,cy2=(k-cx2)/d.cols,x0=Math.round(cx2*d.ow/d.cols),x1=Math.round((cx2+1)*d.ow/d.cols),y0=Math.round(cy2*d.oh/d.rows),y1=Math.round((cy2+1)*d.oh/d.rows);
+        x.drawImage(tiles[pick[k]].c,x0,y0,x1-x0,y1-y0);if(k%300===0)await pause()}
+      if(mix>0){x.globalAlpha=mix;x.drawImage(mainCanvas,0,0,d.ow,d.oh);x.globalAlpha=1}
+      var distintas=0;for(var u=0;u<P;u++)if(uses[u]>0)distintas++;
+      $('outBox').style.display='block';$('outInfo').textContent=d.ow+'×'+d.oh+' px';
+      $('msg').textContent='Listo. Usó '+distintas+' fotos distintas.';$('outBox').scrollIntoView({behavior:'smooth'});
+    })().catch(function(e){$('msg').textContent='No alcanzó la memoria. Baja la calidad o los cuadritos.'}).then(function(){busy=false;$('go').disabled=false});});
+  function blobOut(cb){$('out').toBlob(function(b){cb(b)},'image/jpeg',0.92)}
+  $('bShare').addEventListener('click',function(){blobOut(function(b){if(!b){$('msg').textContent='No pude crear el archivo.';return}
+    var f=new File([b],'mosaico.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+    else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mosaico.jpg';document.body.appendChild(a);a.click();a.remove()}})});
+  $('bOpen').addEventListener('click',function(){blobOut(function(b){if(b)window.open(URL.createObjectURL(b),'_blank')})});
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
+
+</script>
+</body>
+</html>
