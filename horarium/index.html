@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- MODULO_LATIN: HORARIUM (el registro de horas) · C_CHAT 12 dic 2026 -->
+<meta name="ada:modulo" content="HORARIUM">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Horarium">
+<meta name="theme-color" content="#14100d">
+<title>ADA CORE/OS | WoodPassionTX — HORARIUM</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Registro de horas de trabajo por semana (lunes a domingo): entrada, lonche sin pago, salida, horas extra después de 8 al día o 40 a la semana, trabajo del día, millas, pago y hoja para entregar. Se guarda solo en el teléfono, con historial y respaldo.">
+<style>:root{--bg:#14100d;--panel:#1e1813;--card:#282019;--input:#17120e;--gold:#d49a42;--amber:#b87324;--cream:#f4ece1;--muted:#a69583;--green:#22c55e;--red:#ef6a4a;--border:#3d3024}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--cream);line-height:1.35;padding-bottom:60px}
+.brand-header{background:linear-gradient(135deg,#1b140f 0%,#2a1f16 60%,#19130e 100%);border-bottom:2px solid var(--gold);padding:12px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.65)}
+.ada-tag{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--green);background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);padding:2px 8px;border-radius:4px}
+.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;box-shadow:0 0 6px var(--green)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand-title{font-size:18px;font-weight:800;color:var(--gold);margin:6px 0 2px}.brand-module{font-family:ui-monospace,Menlo,monospace;color:var(--cream);font-weight:600;font-size:15px}
+.brand-author{font-size:12px;color:var(--muted)}.brand-author a{color:inherit;text-decoration:none}
+.container{max-width:720px;margin:0 auto;padding:12px}
+.tabs{display:flex;background:var(--input);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.tab{flex:1;padding:12px 2px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);border:0;background:transparent;cursor:pointer}
+.tab.on{background:var(--gold);color:#14100d}
+.panel{display:none}.panel.on{display:block}
+.bar{background:linear-gradient(90deg,var(--amber),#7c4912);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--panel);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:12px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(61,48,36,.6);gap:10px}.row:last-child{border-bottom:none}
+.lab{font-size:14px;font-weight:600}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+input[type=text],input[type=time],input[type=date],input[type=number],select,textarea{background:var(--input);border:1.5px solid var(--amber);color:var(--cream);padding:9px 10px;border-radius:8px;font-size:16px;font-weight:700;outline:none;width:100%}
+input[type=time]{min-height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.row input[type=text],.row input[type=number]{width:150px;text-align:right}
+.wk{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.wk .nav{flex:0 0 48px;background:var(--card);border:1px solid var(--gold);color:var(--gold);border-radius:8px;font-size:22px;font-weight:800;padding:8px 0;cursor:pointer}
+.wk .lbl{flex:1;text-align:center;font-weight:800;font-size:16px}
+.day{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;padding:10px}
+.day.hoy{border-color:var(--gold)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.dh b{font-size:16px;color:var(--gold)}.dh small{color:var(--muted)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tl{font-size:11px;color:var(--muted);text-transform:uppercase;margin:0 0 2px}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.rc{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:6px 8px}
+.rc.ot{border-left-color:var(--red)}.rc.hl{border-left-color:var(--green)}
+.rc .rt{font-size:10px;color:var(--muted);text-transform:uppercase}.rc .rv{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.btn{width:100%;background:var(--gold);color:#14100d;border:0;padding:13px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;margin-top:8px;display:block;text-align:center}
+.btn.ghost{background:var(--card);color:var(--gold);border:1px solid var(--gold)}
+.mini{background:var(--card);border:1px solid var(--gold);color:var(--gold);border-radius:6px;font-size:12px;font-weight:700;padding:5px 8px;cursor:pointer;margin-top:6px}
+.note{font-size:12px;color:var(--muted)}.err{color:var(--red);font-weight:700;font-size:13px}.okk{color:var(--green);font-weight:700;font-size:12px}
+.hist{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;color:var(--cream);cursor:pointer}
+.hist b{color:var(--gold)}.hist span{display:block;font-size:12px;color:var(--muted)}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}.chk input{width:22px;height:22px}
+#sheet{display:none}
+@media print{
+  body{background:#fff;color:#000;padding:0}.brand-header,.container{display:none!important}
+  #sheet{display:block;color:#000;font-family:Arial,Helvetica,sans-serif;padding:14px;font-size:12px}
+  #sheet h2{margin:0;font-size:20px}#sheet table{width:100%;border-collapse:collapse;margin-top:10px}
+  #sheet th,#sheet td{border:1px solid #000;padding:4px 5px;text-align:center;font-size:11px}#sheet td.l{text-align:left}
+  #sheet .sg{display:flex;gap:30px;margin-top:34px}#sheet .sg div{flex:1;border-top:1px solid #000;padding-top:3px;font-size:11px}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="brand-header">
+  <div class="top"><span class="ada-tag"><span class="dot"></span>ADA CORE/OS</span><span style="font-size:11px;color:var(--muted);font-family:monospace">MÓDULO HORARIUM</span></div>
+  <div class="brand-title">WoodPassionTX | <span class="brand-module">HORARIUM</span></div>
+  <div class="brand-author">por: Carlos A. Carranco • <a href="tel:+19794008475">979.400.8475</a> <a href="mailto:carlos.carranco@woodpassiontx.com">carlos.carranco@woodpassiontx.com</a></div>
+</header>
+<div class="container">
+  <div class="tabs">
+    <button class="tab on" data-p="pSem" type="button">Semana</button>
+    <button class="tab" data-p="pHist" type="button">Historial</button>
+    <button class="tab" data-p="pEmp" type="button">Empresas</button>
+    <button class="tab" data-p="pResp" type="button">Respaldo</button>
+  </div>
+
+  <div id="pSem" class="panel on">
+    <div class="wk"><button class="nav" id="prev" type="button">‹</button><div class="lbl" id="rango"></div><button class="nav" id="next" type="button">›</button></div>
+    <div class="g2" style="margin-bottom:10px">
+      <select id="selEmp" aria-label="Empresa"></select>
+      <button class="mini" id="hoy" type="button" style="margin:0">Ir a esta semana</button>
+    </div>
+    <div id="dias"></div>
+
+    <div class="bar"><span>Horas extra</span></div>
+    <div class="card">
+      <div class="row"><label class="chk"><input type="checkbox" id="dOn"> Extra después de</label><span><input type="number" id="dH" inputmode="decimal" style="width:80px;text-align:right"> horas al día</span></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="wOn"> Extra después de</label><span><input type="number" id="wH" inputmode="decimal" style="width:80px;text-align:right"> horas a la semana</span></div>
+      <div class="note">Si prendes las dos, cada día cuenta la extra que sea mayor.</div>
+    </div>
+
+    <div class="bar"><span>Resumen de la semana</span><span id="guardado" class="okk"></span></div>
+    <div class="card">
+      <div class="res3">
+        <div class="rc"><div class="rt">Total horas</div><div class="rv" id="tTot">0</div></div>
+        <div class="rc"><div class="rt">Normales</div><div class="rv" id="tReg">0</div></div>
+        <div class="rc ot"><div class="rt">Extra</div><div class="rv" id="tOt">0</div></div>
+      </div>
+      <div class="row"><span class="lab">Millas</span><b id="tMi">0</b></div>
+      <div class="row"><span class="lab">Tarifa por hora<span class="sub">$</span></span><input type="text" id="rate" inputmode="decimal"></div>
+      <div class="row"><span class="lab">Extra se paga ×<span class="sub">1.5 = tiempo y medio</span></span><input type="text" id="mult" inputmode="decimal"></div>
+      <div class="row"><span class="lab">Pago normal</span><b id="pReg">$0.00</b></div>
+      <div class="row"><span class="lab">Pago extra</span><b id="pOt">$0.00</b></div>
+      <div class="row"><span class="lab" style="font-size:16px">PAGO TOTAL</span><b id="pTot" style="font-size:22px;color:var(--green)">$0.00</b></div>
+      <textarea id="notas" rows="2" placeholder="Notas de la semana (opcional)" style="margin-top:8px"></textarea>
+      <div id="avisoSem" class="err"></div>
+      <button class="btn" id="imprimir" type="button">Imprimir / guardar PDF para entregar</button>
+    </div>
+  </div>
+
+  <div id="pHist" class="panel"><div class="bar"><span>Semanas guardadas</span><span id="hCuenta"></span></div><div class="card" id="hLista"></div></div>
+
+  <div id="pEmp" class="panel">
+    <div class="bar"><span>Empresas</span></div>
+    <div class="card">
+      <select id="empSel" aria-label="Empresa a editar"></select>
+      <div class="row"><span class="lab">Nombre de la empresa</span><input type="text" id="eNom"></div>
+      <div class="row"><span class="lab">Dirección</span><input type="text" id="eDir"></div>
+      <div class="row"><span class="lab">Teléfono</span><input type="text" id="eTel" inputmode="tel"></div>
+      <div class="row"><span class="lab">Tu nombre</span><input type="text" id="eEmpl"></div>
+      <div class="row"><span class="lab">Gerente</span><input type="text" id="eGer"></div>
+      <div class="row"><span class="lab">Camión #</span><input type="text" id="eCam"></div>
+      <div class="row"><span class="lab">Tarifa por hora<span class="sub">$ (para semanas nuevas)</span></span><input type="text" id="eRate" inputmode="decimal"></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="eD"> Extra después de 8 h al día</label></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="eW"> Extra después de 40 h a la semana</label></div>
+      <button class="btn ghost" id="empNueva" type="button">+ Agregar otra empresa</button>
+      <div class="note" style="margin-top:8px">Los cambios de tarifa no afectan semanas ya guardadas.</div>
+    </div>
+  </div>
+
+  <div id="pResp" class="panel">
+    <div class="bar"><span>Respaldo</span></div>
+    <div class="card">
+      <div class="note">Todo se guarda solo en este teléfono cada vez que escribes. Además, aquí puedes sacar una copia por si el teléfono borra datos.</div>
+      <div id="respInfo" class="note" style="margin:8px 0"></div>
+      <button class="btn" id="bResp" type="button">Guardar copia de respaldo (archivo)</button>
+      <label class="btn ghost" style="cursor:pointer">Restaurar desde un archivo<input type="file" id="fRest" accept=".json,application/json" hidden></label>
+      <div id="respMsg" class="note" style="margin-top:8px"></div>
+    </div>
+  </div>
+</div>
+<div id="sheet"></div>
+
+<script>
+/* HORARIUM - logica pura (sin pantalla) */
+function mins(t){ if(!t||!/^\d{1,2}:\d{2}$/.test(t)) return null; var p=t.split(':'); return (+p[0])*60+(+p[1]); }
+function pairHrs(a,b){ var x=mins(a),y=mins(b); if(x===null||y===null) return 0; var d=y-x; if(d<0) d+=1440; return d/60; }
+function r2(n){ return Math.round((n+1e-9)*100)/100; }
+/* Igual que la hoja de Numbers: Total = turno1 + turno2; Extra = max(semanal, diario); Normal = Total - Extra */
+function calcWeek(w){
+  var days=[], prevReg=0, T={tot:0,reg:0,ot:0,mi:0};
+  var dOn=!!w.dailyOn, dH=+w.dailyHrs||8, wOn=!!w.weeklyOn, wH=+w.weeklyHrs||40;
+  for(var i=0;i<7;i++){
+    var d=(w.days&&w.days[i])||{};
+    var g=r2(pairHrs(d.a,d.b)+pairHrs(d.c,d.d));
+    var weekly = wOn ? Math.max(0, prevReg+g-wH) : 0;
+    var daily = dOn ? (g>dH ? g-dH : 0) : 0;
+    var ot=r2(Math.max(weekly,daily)); if(ot>g) ot=g;
+    var reg=r2(g-ot); prevReg+=reg;
+    var lunch=0; if(mins(d.b)!==null&&mins(d.c)!==null) lunch=r2(pairHrs(d.b,d.c));
+    var mi=parseFloat(String(d.miles||'').replace(',','.')); if(!isFinite(mi)) mi=0;
+    days.push({g:g,reg:reg,ot:ot,lunch:lunch,mi:mi});
+    T.tot+=g; T.reg+=reg; T.ot+=ot; T.mi+=mi;
+  }
+  T.tot=r2(T.tot); T.reg=r2(T.reg); T.ot=r2(T.ot); T.mi=r2(T.mi);
+  var rate=parseFloat(String(w.rate||'').replace(',','.')); if(!isFinite(rate)) rate=0;
+  var mult=parseFloat(String(w.otMult||'1.5').replace(',','.')); if(!isFinite(mult)||mult<=0) mult=1.5;
+  T.rate=rate; T.otRate=r2(rate*mult); T.payReg=r2(rate*T.reg); T.payOt=r2(rate*mult*T.ot); T.pay=r2(T.payReg+T.payOt);
+  return {days:days,tot:T};
+}
+function fmtMoney(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function pad(n){ return (n<10?'0':'')+n; }
+function isoDate(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseIso(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function mondayOf(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); var wd=(x.getDay()+6)%7; x.setDate(x.getDate()-wd); return x; }
+function addDays(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
+
+var MODULO_LATIN='HORARIUM (el registro de horas)';
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var KEY='horarium.v1', DOW=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], DOWL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var db=null, aviso='';
+  function nuevoId(){return 'e'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
+  function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(mondayOf(new Date())),weeks:{},updated:null}}
+  function cargar(){
+    var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+    if(!raw)return vacio();
+    try{var d=JSON.parse(raw);if(!d||!d.employers||!d.employers.length||!d.weeks)throw new Error('forma');return d}
+    catch(e){try{localStorage.setItem('horarium.corrupt.'+Date.now(),raw)}catch(x){}
+      var bk=ultimoRespaldo();if(bk){try{var b=JSON.parse(localStorage.getItem(bk));if(b&&b.employers&&b.employers.length&&b.weeks){aviso='Los datos principales estaban dañados. Se recuperó el respaldo automático del '+bk.replace('horarium.bak.','')+' (puede faltar lo último que escribiste). Se apartó una copia de lo dañado.';return b}}catch(x2){}}
+      aviso='Los datos guardados estaban dañados y no hay respaldo automático; se apartó una copia y se empezó limpio.';return vacio()}
+  }
+  function ultimoRespaldo(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('horarium.bak.')===0)ks.push(k)}ks.sort();return ks.length?ks[ks.length-1]:null}catch(e){return null}}
+  var tGuardar=null;
+  function guardar(ya){
+    db.updated=new Date().toISOString();
+    var go=function(){tGuardar=null;try{
+        localStorage.setItem(KEY,JSON.stringify(db));
+        var hoy=new Date(),bk='horarium.bak.'+isoDate(hoy);localStorage.setItem(bk,JSON.stringify(db));
+        var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('horarium.bak.')===0)ks.push(k)}ks.sort();while(ks.length>14){localStorage.removeItem(ks.shift())}
+        var h=hoy.getHours(),m=hoy.getMinutes();$('guardado').textContent='Guardado '+((h%12)||12)+':'+(m<10?'0':'')+m+(h<12?' a. m.':' p. m.');
+      }catch(e){$('guardado').innerHTML='<span class="err">NO se pudo guardar: '+(e&&e.name||'error')+'</span>'}};
+    if(ya){clearTimeout(tGuardar);go()}else{clearTimeout(tGuardar);tGuardar=setTimeout(go,250)}
+  }
+  window.addEventListener('pagehide',function(){if(tGuardar)guardar(true)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&tGuardar)guardar(true)});
+  function emp(id){for(var i=0;i<db.employers.length;i++)if(db.employers[i].id===id)return db.employers[i];return db.employers[0]}
+  function wkey(){return db.activeEmp+'|'+db.cur}
+  function semana(){
+    var k=wkey(),w=db.weeks[k];
+    if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[{},{},{},{},{},{},{}],notes:'',rate:e.rate||'',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
+      /* se crea en memoria; solo se guarda cuando el usuario escribe algo */ w._nuevo=true;db.weeks[k]=w}
+    return w}
+  function fechaCorta(d){return d.getDate()+' '+MES[d.getMonth()]}
+  function pintarSelectores(){
+    var h='';db.employers.forEach(function(e){h+='<option value="'+e.id+'">'+esc(e.name||'(empresa sin nombre)')+'</option>'});
+    $('selEmp').innerHTML=h;$('selEmp').value=db.activeEmp;$('empSel').innerHTML=h;$('empSel').value=db.activeEmp}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function pintarDias(){
+    var w=semana(),ini=parseIso(db.cur),h='',hoy=isoDate(new Date());
+    for(var i=0;i<7;i++){var f=addDays(ini,i),d=w.days[i]||(w.days[i]={});
+      h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+' '+fechaCorta(f)+'</b><small class="lonche"></small></div>'
+       +'<div class="g2"><div><p class="tl">Entrada</p><input type="time" data-f="a" value="'+esc(d.a)+'"></div><div><p class="tl">Salida a lonche</p><input type="time" data-f="b" value="'+esc(d.b)+'"></div>'
+       +'<div><p class="tl">Regreso de lonche</p><input type="time" data-f="c" value="'+esc(d.c)+'"></div><div><p class="tl">Salida final</p><input type="time" data-f="d" value="'+esc(d.d)+'"></div></div>'
+       +'<div style="margin-top:8px"><p class="tl">Trabajo / dónde trabajé</p><input type="text" data-f="job" value="'+esc(d.job)+'" placeholder="Descripción del trabajo y lugar"></div>'
+       +'<div class="g2" style="margin-top:8px"><div><p class="tl">Millas</p><input type="text" inputmode="decimal" data-f="miles" value="'+esc(d.miles)+'"></div><div style="align-self:end">'+(i>0?'<button class="mini" data-copy="'+i+'" type="button" style="width:100%;margin:0;padding:11px 4px">Copiar horario de ayer</button>':'')+'</div></div>'
+       +'<div class="res3"><div class="rc"><div class="rt">Total</div><div class="rv rg">0</div></div><div class="rc"><div class="rt">Normal</div><div class="rv rr">0</div></div><div class="rc ot"><div class="rt">Extra</div><div class="rv ro">0</div></div></div></div>'}
+    $('dias').innerHTML=h}
+  function n2(n){return (Math.round(n*100)/100).toString()}
+  function recalc(){
+    var w=semana(),aviso2='';
+    try{var r=calcWeek(w);
+      var cards=$('dias').children;
+      for(var i=0;i<7;i++){var c=cards[i],x=r.days[i];c.querySelector('.rg').textContent=n2(x.g);c.querySelector('.rr').textContent=n2(x.reg);c.querySelector('.ro').textContent=n2(x.ot);
+        c.querySelector('.lonche').textContent=x.lunch>0?'lonche: '+Math.round(x.lunch*60)+' min (no se paga)':''}
+      var T=r.tot;$('tTot').textContent=n2(T.tot);$('tReg').textContent=n2(T.reg);$('tOt').textContent=n2(T.ot);$('tMi').textContent=n2(T.mi);
+      $('pReg').textContent=fmtMoney(T.payReg);$('pOt').textContent=fmtMoney(T.payOt);$('pTot').textContent=fmtMoney(T.pay);
+      if(!T.rate&&T.tot>0)aviso2='Falta la tarifa por hora para calcular el pago.'
+    }catch(e){aviso2='Esta semana tuvo un error de cálculo ('+e.message+'). Tus datos siguen guardados; las demás semanas no se afectan.'}
+    $('avisoSem').textContent=aviso2;return aviso2}
+  function pintarCampos(){
+    var w=semana(),ini=parseIso(db.cur),fin=addDays(ini,6);
+    $('rango').textContent=fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear();
+    $('dOn').checked=!!w.dailyOn;$('dH').value=w.dailyHrs;$('wOn').checked=!!w.weeklyOn;$('wH').value=w.weeklyHrs;
+    $('rate').value=w.rate;$('mult').value=w.otMult;$('notas').value=w.notes||'';pintarDias();recalc()}
+  function tocar(){var w=semana();delete w._nuevo;guardar(false)}
+  function irA(iso){db.cur=iso;pintarCampos();guardar(false)}
+  $('prev').onclick=function(){irA(isoDate(addDays(parseIso(db.cur),-7)))};
+  $('next').onclick=function(){irA(isoDate(addDays(parseIso(db.cur),7)))};
+  $('hoy').onclick=function(){irA(isoDate(mondayOf(new Date())))};
+  $('selEmp').onchange=function(){db.activeEmp=$('selEmp').value;$('empSel').value=db.activeEmp;pintarCampos();guardar(false)};
+  $('dias').addEventListener('input',function(e){var t=e.target,card=t.closest('.day');if(!card||!t.dataset.f)return;var w=semana();w.days[+card.dataset.i][t.dataset.f]=t.value;tocar();recalc()});
+  $('dias').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var i=+b.dataset.copy,w=semana(),p=w.days[i-1]||{},d=w.days[i]||(w.days[i]={});['a','b','c','d'].forEach(function(k){d[k]=p[k]||''});tocar();pintarDias();recalc()});
+  function ligar(id,campo,tipo){$(id).addEventListener('input',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()});$(id).addEventListener('change',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()})}
+  ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');ligar('mult','otMult');ligar('notas','notes');
+  /* historial */
+  function pintarHist(){
+    var ks=Object.keys(db.weeks).filter(function(k){var w=db.weeks[k];return !w._nuevo&&semanaConDatos(w)}).sort().reverse();
+    $('hCuenta').textContent=ks.length+' semanas';
+    if(!ks.length){$('hLista').innerHTML='<div class="note">Aún no hay semanas guardadas.</div>';return}
+    var h='';ks.forEach(function(k){var w=db.weeks[k],t;try{t=calcWeek(w).tot}catch(e){t=null}
+      var ini=parseIso(w.start),fin=addDays(ini,6);
+      h+='<button class="hist" data-k="'+esc(k)+'"><b>'+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
+    $('hLista').innerHTML=h}
+  function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.a||d.b||d.c||d.d||d.job||d.miles)})||!!w.notes}
+  $('hLista').addEventListener('click',function(e){var b=e.target.closest('.hist');if(!b)return;var w=db.weeks[b.dataset.k];if(!w)return;db.activeEmp=w.emp;db.cur=w.start;pintarSelectores();pintarCampos();guardar(false);ir('pSem')});
+  /* empresas */
+  function pintarEmp(){var e=emp($('empSel').value||db.activeEmp);$('eNom').value=e.name;$('eDir').value=e.addr;$('eTel').value=e.phone;$('eEmpl').value=e.employee;$('eGer').value=e.manager;$('eCam').value=e.truck;$('eRate').value=e.rate;$('eD').checked=!!e.dailyOn;$('eW').checked=!!e.weeklyOn}
+  $('empSel').onchange=function(){pintarEmp()};
+  [['eNom','name'],['eDir','addr'],['eTel','phone'],['eEmpl','employee'],['eGer','manager'],['eCam','truck'],['eRate','rate']].forEach(function(p){$(p[0]).addEventListener('input',function(){emp($("empSel").value)[p[1]]=$(p[0]).value;guardar(false);var sel=$('empSel').value;if(p[1]==='name'){pintarSelectores();$('empSel').value=sel;$('selEmp').value=db.activeEmp}})});
+  $('eD').onchange=function(){emp($('empSel').value).dailyOn=$('eD').checked;guardar(false)};
+  $('eW').onchange=function(){emp($('empSel').value).weeklyOn=$('eW').checked;guardar(false)};
+  $('empNueva').onclick=function(){var id=nuevoId();db.employers.push({id:id,name:'',addr:'',phone:'',employee:db.employers[0].employee,manager:'',truck:'',rate:'',dailyOn:false,weeklyOn:false});pintarSelectores();$('empSel').value=id;pintarEmp();guardar(true)};
+  /* respaldo */
+  function infoResp(){var b=ultimoRespaldo();$('respInfo').textContent='Semanas guardadas: '+Object.keys(db.weeks).filter(function(k){return !db.weeks[k]._nuevo}).length+'. Último respaldo automático interno: '+(b?b.replace('horarium.bak.',''):'ninguno')+'.'}
+  $('bResp').onclick=function(){guardar(true);var txt=JSON.stringify(db,null,1),f=new File([txt],'horarium_respaldo_'+isoDate(new Date())+'.json',{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+    else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+    $('respMsg').textContent='Copia creada. Guárdala en Archivos o iCloud.'};
+  $('fRest').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.employers||!d.weeks)throw new Error('no es un respaldo de HORARIUM');
+      var n=0;Object.keys(d.weeks).forEach(function(k){var a=d.weeks[k],b=db.weeks[k];if(!b||b._nuevo||(a.created&&b.created&&a.created>b.created)||!semanaConDatos(b)){db.weeks[k]=a;n++}});
+      d.employers.forEach(function(x){if(!db.employers.some(function(y){return y.id===x.id}))db.employers.push(x)});
+      guardar(true);pintarSelectores();pintarCampos();pintarEmp();infoResp();$('respMsg').textContent='Restauradas '+n+' semanas (no se borró nada de lo que ya tenías).'}catch(x){$('respMsg').innerHTML='<span class="err">No pude leer ese archivo: '+esc(x.message)+'</span>'}};r.readAsText(f)};
+  /* hoja para entregar (ingles, como la original) */
+  $('imprimir').onclick=function(){
+    var w=semana(),e=emp(db.activeEmp),r=calcWeek(w),ini=parseIso(db.cur),fin=addDays(ini,6),T=r.tot;
+    function t12(t){var m=mins(t);if(m===null)return '';var h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+':'+(mm<10?'0':'')+mm+(h<12?' AM':' PM')}
+    var rows='';for(var i=0;i<7;i++){var d=w.days[i]||{},x=r.days[i],f=addDays(ini,i);
+      rows+='<tr><td class="l">'+DOWL[i]+' '+(f.getMonth()+1)+'/'+f.getDate()+'</td><td>'+t12(d.a)+'</td><td>'+t12(d.b)+'</td><td>'+t12(d.c)+'</td><td>'+t12(d.d)+'</td><td>'+(x.g?n2(x.g):'')+'</td><td>'+(x.g?n2(x.reg):'')+'</td><td>'+(x.ot?n2(x.ot):'')+'</td><td class="l">'+esc(d.job)+'</td><td>'+esc(d.miles)+'</td></tr>'}
+    $('sheet').innerHTML='<h2>'+esc(e.name)+'</h2><div>'+esc(e.addr)+' '+esc(e.phone)+'</div><div style="margin-top:8px"><b>Employee Name:</b> '+esc(e.employee)+' &nbsp; <b>Manager:</b> '+esc(e.manager)+' &nbsp; <b>Truck#:</b> '+esc(e.truck)+'</div>'
+     +'<div><b>From:</b> '+(ini.getMonth()+1)+'/'+ini.getDate()+'/'+ini.getFullYear()+' <b>to</b> '+(fin.getMonth()+1)+'/'+fin.getDate()+'/'+fin.getFullYear()+'</div>'
+     +'<table><tr><th>Day</th><th>Time In</th><th>Time Out<br>(lunch)</th><th>Time In<br>(lunch)</th><th>Time Out</th><th>Total Hrs</th><th>Regular Hrs</th><th>O/T Hrs</th><th>Job Name</th><th>Miles</th></tr>'+rows
+     +'<tr><td colspan="5" style="text-align:right"><b>Total Hrs:</b></td><td><b>'+n2(T.tot)+'</b></td><td><b>'+n2(T.reg)+'</b></td><td><b>'+n2(T.ot)+'</b></td><td></td><td><b>'+n2(T.mi)+'</b></td></tr></table>'
+     +'<div style="margin-top:8px"><b>Rate/Hr:</b> '+fmtMoney(T.rate)+' &nbsp; <b>O/T Rate:</b> '+fmtMoney(T.otRate)+'</div><div><b>Regular Pay:</b> '+fmtMoney(T.payReg)+' &nbsp; <b>O/T Pay:</b> '+fmtMoney(T.payOt)+'</div><div style="font-size:15px;margin-top:4px"><b>Grand Total Pay: '+fmtMoney(T.pay)+'</b></div>'
+     +(w.notes?'<div style="margin-top:6px"><b>Notes:</b> '+esc(w.notes)+'</div>':'')
+     +'<div class="sg"><div>Employee Signature</div><div>Date</div></div><div class="sg"><div>Manager Signature</div><div>Date</div></div>';
+    window.print()};
+  function ir(id){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.dataset.p===id)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});if(id==='pHist')pintarHist();if(id==='pEmp')pintarEmp();if(id==='pResp')infoResp();window.scrollTo(0,0)}
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){ir(b.dataset.p)})});
+  db=cargar();if(aviso)alert(aviso);
+  /* si el navegador lo permite, pide que el almacenamiento no se borre solo */
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  pintarSelectores();pintarCampos();
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+  window.__hdb=function(){return db};
+})();
+
+</script>
+</body>
+</html>
