@@ -83,6 +83,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
 
   <div id="pSem" class="panel on">
     <div class="wk"><button class="nav" id="prev" type="button">‹</button><div class="lbl" id="rango"></div><button class="nav" id="next" type="button">›</button></div>
+    <div class="row" style="margin-bottom:6px"><span class="lab">Semana #<span class="sub">escribe el número y se pone de qué fecha a qué fecha</span></span><input type="number" id="semNum" inputmode="numeric" min="1" max="53" style="width:90px"></div>
     <div class="g2" style="margin-bottom:10px">
       <select id="selEmp" aria-label="Empresa"></select>
       <button class="mini" id="hoy" type="button" style="margin:0">Ir a esta semana</button>
@@ -218,6 +219,8 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[{},{},{},{},{},{},{}],notes:'',rate:e.rate||'',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
       /* se crea en memoria; solo se guarda cuando el usuario escribe algo */ w._nuevo=true;db.weeks[k]=w}
     return w}
+  function isoWk(d){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-((d.getDay()+6)%7));var y=t.getFullYear(),j=new Date(y,0,4);return {w:1+Math.round(((t-j)/86400000-3+((j.getDay()+6)%7))/7),y:y}}
+  function lunesDeSemana(y,w){var j=new Date(y,0,4);return addDays(new Date(y,0,4-((j.getDay()+6)%7)),(w-1)*7)}
   function fechaCorta(d){return d.getDate()+' '+MES[d.getMonth()]}
   function pintarSelectores(){
     var h='';db.employers.forEach(function(e){h+='<option value="'+e.id+'">'+esc(e.name||'(empresa sin nombre)')+'</option>'});
@@ -247,11 +250,12 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     $('avisoSem').textContent=aviso2;return aviso2}
   function pintarCampos(){
     var w=semana(),ini=parseIso(db.cur),fin=addDays(ini,6);
-    $('rango').textContent=fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear();
+    $('semNum').value=isoWk(ini).w;$('rango').textContent='Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear();
     $('dOn').checked=!!w.dailyOn;$('dH').value=w.dailyHrs;$('wOn').checked=!!w.weeklyOn;$('wH').value=w.weeklyHrs;
     $('rate').value=w.rate;$('mult').value=w.otMult;$('notas').value=w.notes||'';pintarDias();recalc()}
   function tocar(){var w=semana();delete w._nuevo;guardar(false)}
   function irA(iso){db.cur=iso;pintarCampos();guardar(false)}
+  $('semNum').addEventListener('change',function(){var n=parseInt($('semNum').value,10);if(!(n>=1&&n<=53)){$('semNum').value=isoWk(parseIso(db.cur)).w;return}irA(isoDate(lunesDeSemana(isoWk(parseIso(db.cur)).y,n)))});
   $('prev').onclick=function(){irA(isoDate(addDays(parseIso(db.cur),-7)))};
   $('next').onclick=function(){irA(isoDate(addDays(parseIso(db.cur),7)))};
   $('hoy').onclick=function(){irA(isoDate(mondayOf(new Date())))};
@@ -267,7 +271,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     if(!ks.length){$('hLista').innerHTML='<div class="note">Aún no hay semanas guardadas.</div>';return}
     var h='';ks.forEach(function(k){var w=db.weeks[k],t;try{t=calcWeek(w).tot}catch(e){t=null}
       var ini=parseIso(w.start),fin=addDays(ini,6);
-      h+='<button class="hist" data-k="'+esc(k)+'"><b>'+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
+      h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
     $('hLista').innerHTML=h}
   function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.a||d.b||d.c||d.d||d.job||d.miles)})||!!w.notes}
   $('hLista').addEventListener('click',function(e){var b=e.target.closest('.hist');if(!b)return;var w=db.weeks[b.dataset.k];if(!w)return;db.activeEmp=w.emp;db.cur=w.start;pintarSelectores();pintarCampos();guardar(false);ir('pSem')});
