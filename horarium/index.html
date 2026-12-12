@@ -230,12 +230,13 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     var w=semana(),ini=parseIso(db.cur),h='',hoy=isoDate(new Date());
     for(var i=0;i<7;i++){var f=addDays(ini,i),d=w.days[i]||(w.days[i]={});
       h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+' '+fechaCorta(f)+'</b><small class="lonche"></small></div>'
-       +'<div class="g2"><div><p class="tl">Entrada</p><input type="time" data-f="a" value="'+esc(d.a)+'"></div><div><p class="tl">Salida a lonche</p><input type="time" data-f="b" value="'+esc(d.b)+'"></div>'
-       +'<div><p class="tl">Regreso de lonche</p><input type="time" data-f="c" value="'+esc(d.c)+'"></div><div><p class="tl">Salida final</p><input type="time" data-f="d" value="'+esc(d.d)+'"></div></div>'
+       +'<div class="g2"><div><p class="tl">Entrada</p><input type="text" inputmode="numeric" maxlength="5" placeholder="07:00" data-t="1" data-f="a" value="'+esc(d.a)+'"></div><div><p class="tl">Salida a lonche</p><input type="text" inputmode="numeric" maxlength="5" placeholder="16:00" data-t="1" data-f="b" value="'+esc(d.b)+'"></div>'
+       +'<div><p class="tl">Regreso de lonche</p><input type="text" inputmode="numeric" maxlength="5" placeholder="16:00" data-t="1" data-f="c" value="'+esc(d.c)+'"></div><div><p class="tl">Salida final</p><input type="text" inputmode="numeric" maxlength="5" placeholder="16:00" data-t="1" data-f="d" value="'+esc(d.d)+'"></div></div>'
        +'<div style="margin-top:8px"><p class="tl">Trabajo / dónde trabajé</p><input type="text" data-f="job" value="'+esc(d.job)+'" placeholder="Descripción del trabajo y lugar"></div>'
        +'<div class="g2" style="margin-top:8px"><div><p class="tl">Millas</p><input type="text" inputmode="decimal" data-f="miles" value="'+esc(d.miles)+'"></div><div style="align-self:end">'+(i>0?'<button class="mini" data-copy="'+i+'" type="button" style="width:100%;margin:0;padding:11px 4px">Copiar horario de ayer</button>':'')+'</div></div>'
        +'<div class="res3"><div class="rc"><div class="rt">Total</div><div class="rv rg">0</div></div><div class="rc"><div class="rt">Normal</div><div class="rv rr">0</div></div><div class="rc ot"><div class="rt">Extra</div><div class="rv ro">0</div></div></div></div>'}
     $('dias').innerHTML=h}
+  function norm24(v){v=String(v||'').trim();if(!v)return '';var m=v.match(/^(\d{1,2})[:.]?(\d{2})$/)||v.match(/^(\d{1,2})$/);if(!m)return null;var h=+m[1],mi=m[2]?+m[2]:0;if(h>23||mi>59)return null;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
   function n2(n){return (Math.round(n*100)/100).toString()}
   function recalc(){
     var w=semana(),aviso2='';
@@ -261,6 +262,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   $('hoy').onclick=function(){irA(isoDate(mondayOf(new Date())))};
   $('selEmp').onchange=function(){db.activeEmp=$('selEmp').value;$('empSel').value=db.activeEmp;pintarCampos();guardar(false)};
   $('dias').addEventListener('input',function(e){var t=e.target,card=t.closest('.day');if(!card||!t.dataset.f)return;var w=semana();w.days[+card.dataset.i][t.dataset.f]=t.value;tocar();recalc()});
+  $('dias').addEventListener('change',function(e){var t=e.target;if(!t.dataset.t)return;var card=t.closest('.day'),n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;var w=semana();w.days[+card.dataset.i][t.dataset.f]=n;tocar();recalc()});
   $('dias').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var i=+b.dataset.copy,w=semana(),p=w.days[i-1]||{},d=w.days[i]||(w.days[i]={});['a','b','c','d'].forEach(function(k){d[k]=p[k]||''});tocar();pintarDias();recalc()});
   function ligar(id,campo,tipo){$(id).addEventListener('input',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()});$(id).addEventListener('change',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()})}
   ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');ligar('mult','otMult');ligar('notas','notes');
@@ -295,7 +297,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   /* hoja para entregar (ingles, como la original) */
   $('imprimir').onclick=function(){
     var w=semana(),e=emp(db.activeEmp),r=calcWeek(w),ini=parseIso(db.cur),fin=addDays(ini,6),T=r.tot;
-    function t12(t){var m=mins(t);if(m===null)return '';var h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+':'+(mm<10?'0':'')+mm+(h<12?' AM':' PM')}
+    function t12(t){var m=mins(t);if(m===null)return '';var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
     var rows='';for(var i=0;i<7;i++){var d=w.days[i]||{},x=r.days[i],f=addDays(ini,i);
       rows+='<tr><td class="l">'+DOWL[i]+' '+(f.getMonth()+1)+'/'+f.getDate()+'</td><td>'+t12(d.a)+'</td><td>'+t12(d.b)+'</td><td>'+t12(d.c)+'</td><td>'+t12(d.d)+'</td><td>'+(x.g?n2(x.g):'')+'</td><td>'+(x.g?n2(x.reg):'')+'</td><td>'+(x.ot?n2(x.ot):'')+'</td><td class="l">'+esc(d.job)+'</td><td>'+esc(d.miles)+'</td></tr>'}
     $('sheet').innerHTML='<h2>'+esc(e.name)+'</h2><div>'+esc(e.addr)+' '+esc(e.phone)+'</div><div style="margin-top:8px"><b>Employee Name:</b> '+esc(e.employee)+' &nbsp; <b>Manager:</b> '+esc(e.manager)+' &nbsp; <b>Truck#:</b> '+esc(e.truck)+'</div>'
