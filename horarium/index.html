@@ -161,7 +161,7 @@ function mins(t){ if(!t||!/^\d{1,2}:\d{2}$/.test(t)) return null; var p=t.split(
 function pairHrs(a,b){ var x=mins(a),y=mins(b); if(x===null||y===null) return 0; var d=y-x; if(d<0) d+=1440; return d/60; }
 /* Dia nuevo: varios tramos (entrada, salida, lugar) y lonche si/no con minutos. Los dias viejos (turno1+turno2) se convierten sin borrar nada. */
 function normDay(d){
-  if(d.segs) return d;
+  if(d.segs){ if(d.on===undefined) d.on=!!d.segs.some(function(s){return s.a||s.b}); return d; }
   var hasOld=!!(d.a||d.b||d.c||d.d||d.job), segs=[], lunchOn=!hasOld, lunchMin=30;
   if(mins(d.a)!==null&&mins(d.b)!==null&&mins(d.c)!==null&&mins(d.d)!==null){
     var gap=Math.round(pairHrs(d.b,d.c)*60), oldH=pairHrs(d.a,d.b)+pairHrs(d.c,d.d), newH=pairHrs(d.a,d.d)-gap/60;
@@ -173,7 +173,7 @@ function normDay(d){
     if(hasOld) lunchOn=false;
   }
   if(!segs.length) segs=[{a:'',b:'',p:d.job||''}];
-  d.segs=segs; d.lunchOn=lunchOn; d.lunchMin=lunchMin; return d;
+  d.segs=segs; d.lunchOn=lunchOn; d.lunchMin=lunchMin; if(d.on===undefined) d.on=!!segs.some(function(s){return s.a||s.b}); return d;
 }
 function r2(n){ return Math.round((n+1e-9)*100)/100; }
 /* Igual que la hoja de Numbers: Total = turno1 + turno2; Extra = max(semanal, diario); Normal = Total - Extra */
@@ -241,7 +241,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function wkey(){return db.activeEmp+'|'+db.cur}
   function semana(){
     /* dia por defecto: Entrada 7:30, Salida 17:30, Lonche 1:00 (pedido de OWNER 13 dic: que el menu ya muestre su horario sin recorrer horas) */
-    function dd(){return {segs:[{a:'07:30',b:'17:30',p:''}],lunchOn:true,lunchMin:60};}
+    function dd(){return {segs:[{a:'07:30',b:'17:30',p:''}],lunchOn:true,lunchMin:60,on:false};}
     var k=wkey(),w=db.weeks[k];
     if(w&&w._nuevo){var e0=emp(db.activeEmp);w.rate=e0.rate||'25.00';w.rateType=e0.rateType||'hora';w.dailyOn=!!e0.dailyOn;w.weeklyOn=!!e0.weeklyOn}
     if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[dd(),dd(),dd(),dd(),dd(),dd(),dd()],notes:'',rate:e.rate||'25.00',rateType:e.rateType||'hora',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
