@@ -41,6 +41,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
 .wk .lbl{flex:1;text-align:center;font-weight:800;font-size:16px}
 .day{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;padding:10px}
 .day.hoy{border-color:var(--gold)}
+.day.off{opacity:.45}
+.day.off .day-work{filter:grayscale(.6)}
+.offtog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0 0 8px;cursor:pointer;user-select:none}
+.offtog input{width:18px;height:18px;flex:none}
 .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .dh b{font-size:16px;color:var(--gold)}.dh small{color:var(--muted)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -178,15 +182,15 @@ function calcWeek(w){
   var dOn=!!w.dailyOn, dH=+w.dailyHrs||8, wOn=!!w.weeklyOn, wH=+w.weeklyHrs||40;
   for(var i=0;i<7;i++){
     var d=normDay((w.days&&w.days[i])||{});
-    var sum=0; for(var j=0;j<d.segs.length;j++) sum+=pairHrs(d.segs[j].a,d.segs[j].b);
-    var lh=d.lunchOn?((parseFloat(d.lunchMin)||0)/60):0; if(lh>sum) lh=sum;
+    var sum=0; if(d.on){ for(var j=0;j<d.segs.length;j++) sum+=pairHrs(d.segs[j].a,d.segs[j].b); }
+    var lh=(d.on&&d.lunchOn)?((parseFloat(d.lunchMin)||0)/60):0; if(lh>sum) lh=sum;
     var g=r2(sum-lh);
     var weekly = wOn ? Math.max(0, prevReg+g-wH) : 0;
     var daily = dOn ? (g>dH ? g-dH : 0) : 0;
     var ot=r2(Math.max(weekly,daily)); if(ot>g) ot=g;
     var reg=r2(g-ot); prevReg+=reg;
     var lunch=r2(lh);
-    var mi=parseFloat(String(d.miles||'').replace(',','.')); if(!isFinite(mi)) mi=0;
+    var mi=parseFloat(String(d.miles||'').replace(',','.')); if(!isFinite(mi)||!d.on) mi=0;
     days.push({g:g,reg:reg,ot:ot,lunch:lunch,mi:mi});
     if(g>0) T.dias++; T.tot+=g; T.reg+=reg; T.ot+=ot; T.mi+=mi;
   }
@@ -236,9 +240,11 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function emp(id){for(var i=0;i<db.employers.length;i++)if(db.employers[i].id===id)return db.employers[i];return db.employers[0]}
   function wkey(){return db.activeEmp+'|'+db.cur}
   function semana(){
+    /* dia por defecto: Entrada 7:30, Salida 17:30, Lonche 1:00 (pedido de OWNER 13 dic: que el menu ya muestre su horario sin recorrer horas) */
+    function dd(){return {segs:[{a:'07:30',b:'17:30',p:''}],lunchOn:true,lunchMin:60};}
     var k=wkey(),w=db.weeks[k];
     if(w&&w._nuevo){var e0=emp(db.activeEmp);w.rate=e0.rate||'25.00';w.rateType=e0.rateType||'hora';w.dailyOn=!!e0.dailyOn;w.weeklyOn=!!e0.weeklyOn}
-    if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[{},{},{},{},{},{},{}],notes:'',rate:e.rate||'25.00',rateType:e.rateType||'hora',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
+    if(!w){var e=emp(db.activeEmp);w={emp:db.activeEmp,start:db.cur,days:[dd(),dd(),dd(),dd(),dd(),dd(),dd()],notes:'',rate:e.rate||'25.00',rateType:e.rateType||'hora',otMult:'1.5',dailyOn:!!e.dailyOn,dailyHrs:'8',weeklyOn:!!e.weeklyOn,weeklyHrs:'40',created:new Date().toISOString()};
       /* se crea en memoria; solo se guarda cuando el usuario escribe algo */ w._nuevo=true;db.weeks[k]=w}
     return w}
   function isoWk(d){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-((d.getDay()+6)%7));var y=t.getFullYear(),j=new Date(y,0,4);return {w:1+Math.round(((t-j)/86400000-3+((j.getDay()+6)%7))/7),y:y}}
@@ -265,7 +271,8 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function pintarDias(){
     var w=semana(),ini=parseIso(db.cur),h='',hoy=isoDate(new Date());
     for(var i=0;i<7;i++){var f=addDays(ini,i),d=normDay(w.days[i]||(w.days[i]={}));
-      h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+', '+f.getDate()+' '+MES[f.getMonth()].charAt(0).toUpperCase()+MES[f.getMonth()].slice(1)+' '+f.getFullYear()+'</b><small class="lonche"></small></div>'
+      h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+(d.on?'':' off')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+', '+f.getDate()+' '+MES[f.getMonth()].charAt(0).toUpperCase()+MES[f.getMonth()].slice(1)+' '+f.getFullYear()+'</b><small class="lonche"></small></div>'
+       +'<label class="offtog"><input type="checkbox" data-on="'+i+'"'+(d.on?' checked':'')+'> '+(d.on?'S&iacute; se trabaj&oacute;':'NO SE TRABAJ&Oacute;')+'</label>'
        +segHtml(d,i)
        +'<div class="g2" style="margin-top:8px"><button class="mini" data-add="'+i+'" type="button" style="margin:0;padding:11px 4px">+ Otro lugar</button>'+(d.segs.length>1?'<button class="mini" data-rem="'+i+'" type="button" style="margin:0;padding:11px 4px">Quitar el último</button>':'<span></span>')+'</div>'
        +'<div class="g2" style="margin-top:8px"><div><p class="tl">Millas</p><input type="text" inputmode="decimal" data-f="miles" value="'+esc(d.miles)+'"></div><div style="align-self:end">'+(i>0?'<button class="mini" data-copy="'+i+'" type="button" style="width:100%;margin:0;padding:11px 4px">Copiar horario de ayer</button>':'')+'</div></div>'
@@ -299,17 +306,18 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   $('selEmp').onchange=function(){db.activeEmp=$('selEmp').value;$('empSel').value=db.activeEmp;pintarCampos();guardar(false)};
   function dia(card){var w=semana();return normDay(w.days[+card.dataset.i]||(w.days[+card.dataset.i]={}))}
   $('dias').addEventListener('input',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
-    if(t.dataset.s){if(t.dataset.t)return;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=t.value}
+    if(t.dataset.s){if(t.dataset.t)return;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=t.value;d.on=true}
     else if(t.dataset.l==='min'){d.lunchMin=t.value}
     else if(t.dataset.f){d[t.dataset.f]=t.value}else return;
     tocar();recalc()});
   $('dias').addEventListener('change',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
-    if(t.dataset.l==='sel'){var lm=parseInt(t.value,10)||0;d.lunchOn=lm>0;d.lunchMin=lm>0?lm:30;tocar();recalc();return}
-    if(!t.dataset.t)return;var n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=n;tocar();recalc()});
+    if(t.dataset.on!==undefined){d.on=t.checked;if(d.on&&!(d.segs&&d.segs.some(function(s){return s.a||s.b}))){d.segs=[{a:'07:30',b:'17:30',p:(d.segs&&d.segs[0]?d.segs[0].p:'')||''}];d.lunchOn=true;d.lunchMin=60}tocar();pintarDias();recalc();return}
+    if(t.dataset.l==='sel'){var lm=parseInt(t.value,10)||0;d.lunchOn=lm>0;d.lunchMin=lm>0?lm:30;var wo=!d.on;d.on=true;tocar();if(wo)pintarDias();recalc();return}
+    if(!t.dataset.t)return;var n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;var wo=!d.on;d.on=true;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=n;tocar();if(wo)pintarDias();recalc()});
   $('dias').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var w=semana();
-    if(b.dataset.add!==undefined){var d=normDay(w.days[+b.dataset.add]);if(d.segs.length<8){d.segs.push({a:'',b:'',p:''});tocar();pintarDias();recalc()}return}
+    if(b.dataset.add!==undefined){var d=normDay(w.days[+b.dataset.add]);if(d.segs.length<8){d.segs.push({a:'',b:'',p:''});d.on=true;tocar();pintarDias();recalc()}return}
     if(b.dataset.rem!==undefined){var d2=normDay(w.days[+b.dataset.rem]);var s=d2.segs[d2.segs.length-1];if(d2.segs.length>1&&(!(s.a||s.b||s.p)||confirm('¿Quitar el último lugar de este día?'))){d2.segs.pop();tocar();pintarDias();recalc()}return}
-    if(b.dataset.copy!==undefined){var i=+b.dataset.copy,p=normDay(w.days[i-1]||(w.days[i-1]={})),c=normDay(w.days[i]||(w.days[i]={}));c.segs=p.segs.map(function(s){return {a:s.a,b:s.b,p:''}});c.lunchOn=p.lunchOn;c.lunchMin=p.lunchMin;tocar();pintarDias();recalc()}});
+    if(b.dataset.copy!==undefined){var i=+b.dataset.copy,p=normDay(w.days[i-1]||(w.days[i-1]={})),c=normDay(w.days[i]||(w.days[i]={}));c.segs=p.segs.map(function(s){return {a:s.a,b:s.b,p:''}});c.lunchOn=p.lunchOn;c.lunchMin=p.lunchMin;c.on=true;tocar();pintarDias();recalc()}});
   function ligar(id,campo,tipo){$(id).addEventListener('input',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()});$(id).addEventListener('change',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()})}
   ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');$('rtype').addEventListener('change',function(){var w=semana();w.rateType=$('rtype').value;tocar();etiquetas();recalc()});ligar('mult','otMult');ligar('notas','notes');
   /* historial */
@@ -321,7 +329,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
       var ini=parseIso(w.start),fin=addDays(ini,6);
       h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+(t.porDia?t.dias+' días × '+fmtMoney(t.rate)+' = ':fmtMoney(t.rate)+'/h → ')+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
     $('hLista').innerHTML=h}
-  function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.a||d.b||d.c||d.d||d.job||d.miles||(d.segs&&d.segs.some(function(s){return s.a||s.b||s.p})))})||!!w.notes}
+  function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.on||d.a||d.b||d.c||d.d||d.job||d.miles||(d.segs&&d.segs.some(function(s){return s.a||s.b||s.p})))})||!!w.notes}
   $('hLista').addEventListener('click',function(e){var b=e.target.closest('.hist');if(!b)return;var w=db.weeks[b.dataset.k];if(!w)return;db.activeEmp=w.emp;db.cur=w.start;pintarSelectores();pintarCampos();guardar(false);ir('pSem')});
   /* empresas */
   function pintarEmp(){var e=emp($('empSel').value||db.activeEmp);$('eNom').value=e.name;$('eDir').value=e.addr;$('eTel').value=e.phone;$('eEmpl').value=e.employee;$('eGer').value=e.manager;$('eCam').value=e.truck;$('eRate').value=e.rate;$('eType').value=e.rateType||'hora';$('eRateLab').innerHTML='Tarifa por '+((e.rateType==='dia')?'día':'hora')+'<span class="sub">$ (para semanas nuevas)</span>';$('eD').checked=!!e.dailyOn;$('eW').checked=!!e.weeklyOn}
@@ -346,6 +354,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     var w=semana(),e=emp(db.activeEmp),r=calcWeek(w),ini=parseIso(db.cur),fin=addDays(ini,6),T=r.tot;
     function t12(t){var m=mins(t);if(m===null)return '';var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
     var rows='';for(var i=0;i<7;i++){var d=normDay(w.days[i]||{}),x=r.days[i],f=addDays(ini,i),k=d.segs.length,lun=(d.lunchOn&&x.lunch>0)?Math.round(x.lunch*60)+' min':'No';
+      if(!d.on){continue;}
       d.segs.forEach(function(s,j){rows+='<tr>'+(j===0?'<td class="l" rowspan="'+k+'">'+DOWL[i]+' '+(f.getMonth()+1)+'/'+f.getDate()+'</td>':'')+'<td>'+t12(s.a)+'</td><td>'+t12(s.b)+'</td><td class="l">'+esc(s.p)+'</td>'+(j===0?'<td rowspan="'+k+'">'+(x.g||x.lunch?lun:'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.g):'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.reg):'')+'</td><td rowspan="'+k+'">'+(x.ot?n2(x.ot):'')+'</td><td rowspan="'+k+'">'+esc(d.miles)+'</td>':'')+'</tr>'})}
     $('sheet').innerHTML='<h2>'+esc(e.name)+'</h2><div>'+esc(e.addr)+' '+esc(e.phone)+'</div><div style="margin-top:8px"><b>Employee Name:</b> '+esc(e.employee)+' &nbsp; <b>Manager:</b> '+esc(e.manager)+' &nbsp; <b>Truck#:</b> '+esc(e.truck)+'</div>'
      +'<div><b>From:</b> '+(ini.getMonth()+1)+'/'+ini.getDate()+'/'+ini.getFullYear()+' <b>to</b> '+(fin.getMonth()+1)+'/'+fin.getDate()+'/'+fin.getFullYear()+'</div>'
