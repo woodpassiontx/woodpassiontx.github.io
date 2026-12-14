@@ -248,18 +248,26 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     var h='';db.employers.forEach(function(e){h+='<option value="'+e.id+'">'+esc(e.name||'(empresa sin nombre)')+'</option>'});
     $('selEmp').innerHTML=h;$('selEmp').value=db.activeEmp;$('empSel').innerHTML=h;$('empSel').value=db.activeEmp}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  /* V7 (C-MINI, dibujo de OWNER 13 dic ~20:00 CST): menús de hora de 15 en 15 (Entrada, Salida) y de lonche; debajo el lugar. Los datos se guardan igual que en V6. */
+  function etqHora(v){var m=mins(v);if(m===null)return '';return pad(Math.floor(m/60))+':'+pad(m%60)} /* 24 h completo: 06:00 … 23:45 (OWNER) */
+  function horaSel(campo,val){var h='<select data-t="1" data-s="'+campo+'"><option value="">—</option>',hay=false;
+    for(var m=0;m<1440;m+=15){var v=pad(Math.floor(m/60))+':'+pad(m%60);if(v===val)hay=true;h+='<option value="'+v+'"'+(v===val?' selected':'')+'>'+etqHora(v)+'</option>'}
+    if(val&&!hay&&mins(val)!==null)h+='<option value="'+esc(val)+'" selected>'+etqHora(val)+'</option>'; /* hora vieja que no cae en 15 min: no se pierde */
+    return h+'</select>'}
+  function loncheSel(d){var cur=d.lunchOn?Math.round(parseFloat(d.lunchMin)||0):0,h='<select data-l="sel">',hay=false;
+    for(var m=0;m<=120;m+=15){if(m===cur)hay=true;h+='<option value="'+m+'"'+(m===cur?' selected':'')+'>'+(m===0?'Sin lonche':Math.floor(m/60)+':'+pad(m%60))+'</option>'}
+    if(!hay)h+='<option value="'+cur+'" selected>'+Math.floor(cur/60)+':'+pad(cur%60)+'</option>';
+    return h+'</select>'}
   function segHtml(d,i){var h='';d.segs.forEach(function(s,j){
-      h+='<div class="seg" data-j="'+j+'" style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px"><div class="g2"><div><p class="tl">Entrada</p><input type="text" inputmode="numeric" maxlength="5" placeholder="07:00" data-t="1" data-s="a" value="'+esc(s.a)+'"></div><div><p class="tl">Salida</p><input type="text" inputmode="numeric" maxlength="5" placeholder="16:00" data-t="1" data-s="b" value="'+esc(s.b)+'"></div></div>'
-        +'<div style="margin-top:6px"><p class="tl">Lugar / trabajo</p><input type="text" data-s="p" value="'+esc(s.p)+'" placeholder="Dirección o trabajo"></div></div>'});
+      h+='<div class="seg" data-j="'+j+'" style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><p class="tl">Entrada</p>'+horaSel('a',s.a)+'</div><div><p class="tl">Salida</p>'+horaSel('b',s.b)+'</div><div>'+(j===0?'<p class="tl">Lonche</p>'+loncheSel(d):'')+'</div></div>'
+        +'<div style="margin-top:6px"><p class="tl">Lugar de trabajo</p><input type="text" data-s="p" value="'+esc(s.p)+'" placeholder="Dirección o trabajo"></div></div>'});
     return h}
   function pintarDias(){
     var w=semana(),ini=parseIso(db.cur),h='',hoy=isoDate(new Date());
     for(var i=0;i<7;i++){var f=addDays(ini,i),d=normDay(w.days[i]||(w.days[i]={}));
-      h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+' '+fechaCorta(f)+'</b><small class="lonche"></small></div>'
+      h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+', '+f.getDate()+' '+MES[f.getMonth()].charAt(0).toUpperCase()+MES[f.getMonth()].slice(1)+' '+f.getFullYear()+'</b><small class="lonche"></small></div>'
        +segHtml(d,i)
        +'<div class="g2" style="margin-top:8px"><button class="mini" data-add="'+i+'" type="button" style="margin:0;padding:11px 4px">+ Otro lugar</button>'+(d.segs.length>1?'<button class="mini" data-rem="'+i+'" type="button" style="margin:0;padding:11px 4px">Quitar el último</button>':'<span></span>')+'</div>'
-       +'<div class="g2" style="margin-top:8px;align-items:end"><div><p class="tl">¿Hubo lonche?</p><select data-l="on"><option value="1"'+(d.lunchOn?' selected':'')+'>Sí</option><option value="0"'+(d.lunchOn?'':' selected')+'>No</option></select></div>'
-       +(d.lunchOn?'<div><p class="tl">Minutos de lonche</p><input type="text" inputmode="numeric" data-l="min" value="'+esc(d.lunchMin)+'"></div>':'<span></span>')+'</div>'
        +'<div class="g2" style="margin-top:8px"><div><p class="tl">Millas</p><input type="text" inputmode="decimal" data-f="miles" value="'+esc(d.miles)+'"></div><div style="align-self:end">'+(i>0?'<button class="mini" data-copy="'+i+'" type="button" style="width:100%;margin:0;padding:11px 4px">Copiar horario de ayer</button>':'')+'</div></div>'
        +'<div class="res3"><div class="rc"><div class="rt">Total</div><div class="rv rg">0</div></div><div class="rc"><div class="rt">Normal</div><div class="rv rr">0</div></div><div class="rc ot"><div class="rt">Extra</div><div class="rv ro">0</div></div></div></div>'}
     $('dias').innerHTML=h}
@@ -296,7 +304,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     else if(t.dataset.f){d[t.dataset.f]=t.value}else return;
     tocar();recalc()});
   $('dias').addEventListener('change',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
-    if(t.dataset.l==='on'){d.lunchOn=(t.value==='1');if(d.lunchOn&&!(parseFloat(d.lunchMin)>=0))d.lunchMin=30;tocar();pintarDias();recalc();return}
+    if(t.dataset.l==='sel'){var lm=parseInt(t.value,10)||0;d.lunchOn=lm>0;d.lunchMin=lm>0?lm:30;tocar();recalc();return}
     if(!t.dataset.t)return;var n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=n;tocar();recalc()});
   $('dias').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var w=semana();
     if(b.dataset.add!==undefined){var d=normDay(w.days[+b.dataset.add]);if(d.segs.length<8){d.segs.push({a:'',b:'',p:''});tocar();pintarDias();recalc()}return}
