@@ -210,9 +210,10 @@ function deg(r) { return (r * 180 / Math.PI).toFixed(1) + "°"; }
 const SEAT_REF=3.5;
 function plateW(){var v=$("plate").value;if(v==="otro"){var m=leerMedida($("plateOtro").value);return m>0?m:NaN;}return parseFloat(v);}
 function leerMedida(t){var v=parseImperial(t);return isFinite(v)?v:NaN;}
+function fr16(d){var n=d,m=16;while(n%2===0&&m>1&&n>0){n/=2;m/=2;}return n+"/"+m;}
 function piesPulg(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);
-  if(d===16){ent+=1;d=0;}const p=Math.floor(ent/12),i=ent-p*12;return (neg?"−":"")+p+" - "+i+(d?" "+d+"/16":"");}
-function pulgadas(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);if(d===16){ent+=1;d=0;}return (neg&&(ent||d)?"−":"")+ent+(d?" "+d+"/16":"")+'"';}
+  if(d===16){ent+=1;d=0;}const p=Math.floor(ent/12),i=ent-p*12;return (neg?"−":"")+p+" - "+i+(d?" "+fr16(d):"");}
+function pulgadas(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);if(d===16){ent+=1;d=0;}return (neg&&(ent||d)?"−":"")+ent+(d?" "+fr16(d):"")+'"';}
 const num=x=>isFinite(x)?(Math.round(x*10000)/10000).toString():"–";
 function obraTecho(e){const r={};const sec=p=>1/Math.cos(Math.atan(p/12));
   r.span=e.span;r.mitad=e.span/2;r.run=r.mitad-e.rt/2;r.rise=r.run*e.p1/12;r.endRun=r.rise/(e.p2/12);r.topRidge=r.rise+e.hap;
