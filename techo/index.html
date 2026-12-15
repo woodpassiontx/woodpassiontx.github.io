@@ -301,9 +301,13 @@ function calc() {
   }
   lastCopy = cp.trim() + "\n— www.woodpassiontx.com";
 }
+var KEY="techo.datos.v1",IDS=["tipo","iA","plate","plateOtro","p1","p2","ov","rt","oc","aj","amarres","tam","tamhip","hap","hiphap"];
+function guardar(){try{var o={};IDS.forEach(function(id){o[id]=$(id).value;});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function restaurar(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o)return;IDS.forEach(function(id){if(o[id]!==undefined&&o[id]!==null){var el=$(id);if(el.tagName==="SELECT"){var ok=Array.prototype.some.call(el.options,function(x){return x.value===String(o[id]);});if(!ok)return;}el.value=o[id];}});}catch(e){}}
 function initModule() {
-  ["iA", "p1", "p2", "ov", "rt", "oc", "aj", "hap", "hiphap", "plateOtro"].forEach(function (id) { $(id).addEventListener("input", calc); });
-  ["tipo", "amarres", "tam", "tamhip", "plate"].forEach(function (id) { $(id).addEventListener("change", calc); });
+  restaurar();
+  ["iA", "p1", "p2", "ov", "rt", "oc", "aj", "hap", "hiphap", "plateOtro"].forEach(function (id) { $(id).addEventListener("input", function(){calc();guardar();}); });
+  ["tipo", "amarres", "tam", "tamhip", "plate"].forEach(function (id) { $(id).addEventListener("change", function(){calc();guardar();}); });
   calc();
 }
 function copiar() {
