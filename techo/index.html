@@ -123,6 +123,9 @@
     <div class="row"><div class="lab">Tipo de techo<span class="sub">Con hips (4 aguas) o gable (2 aguas)</span></div>
       <select id="tipo" style="width:150px;margin-top:0"><option value="hip" selected>Con hips</option><option value="gable">Gable</option></select></div>
     <div class="row"><div class="lab">A · Span<span class="sub">Ancho, de pared a pared</span></div><input type="text" id="iA" value="24'" inputmode="text"></div>
+    <div class="row"><div class="lab">Ancho de la pared<span class="sub">Solera: 2x4 = 3 1/2 · 2x6 = 5 1/2 (Nuevo México) · u otra</span></div>
+      <select id="plate" style="width:150px;margin-top:0"><option value="3.5" selected>2x4 · 3 1/2"</option><option value="5.5">2x6 · 5 1/2"</option><option value="otro">Otra medida…</option></select></div>
+    <div class="row" id="rowPlateOtro" style="display:none"><div class="lab">Ancho de la pared (medida)<span class="sub">Ej. 4 1/2</span></div><input type="text" id="plateOtro" value="4 1/2" inputmode="text"></div>
     <div class="row"><div class="lab">B · Main pitch<span class="sub">Pendiente principal (x en 12)</span></div><input type="text" id="p1" value="7" inputmode="decimal"></div>
     <div class="row" id="rowP2"><div class="lab">End pitch<span class="sub">Pendiente del extremo (x en 12)</span></div><input type="text" id="p2" value="7" inputmode="decimal"></div>
     <div class="row"><div class="lab">Alero · Overhang<span class="sub">Horizontal; 0 si no hay</span></div><input type="text" id="ov" value="" placeholder="0" inputmode="text"></div>
@@ -135,9 +138,6 @@
       <select id="tam" style="width:150px;margin-top:0"><option value="auto" selected>Auto</option><option>2x4</option><option>2x6</option><option>2x8</option><option>2x10</option><option>2x12</option></select></div>
     <div class="row" id="rowTH"><div class="lab">Tamaño del hip<span class="sub">Auto = regla de Carlos</span></div>
       <select id="tamhip" style="width:150px;margin-top:0"><option value="auto" selected>Auto</option><option>2x4</option><option>2x6</option><option>2x8</option><option>2x10</option><option>2x12</option></select></div>
-    <div class="row"><div class="lab">Top plate = seat cut<span class="sub">Pared de 2x4 o 2x6</span></div>
-      <select id="plate" style="width:150px;margin-top:0"><option value="3.5" selected>2x4 · 3 1/2"</option><option value="5.5">2x6 · 5 1/2"</option><option value="otro">Otra medida…</option></select></div>
-    <div class="row" id="rowPlateOtro" style="display:none"><div class="lab">Asiento (seat cut)<span class="sub">Escribe la medida, ej. 4 1/2 · o el grosor de la pared</span></div><input type="text" id="plateOtro" value="4 1/2" inputmode="text"></div>
     <div class="row"><div class="lab">HAP<span class="sub">Vacío = se calcula solo</span></div><input type="text" id="hap" value="" placeholder="auto" inputmode="text"></div>
     <div class="row" id="rowHH"><div class="lab">Hip HAP<span class="sub">Vacío = se calcula solo</span></div><input type="text" id="hiphap" value="" placeholder="auto" inputmode="text"></div>
     <div class="err" id="err"></div>
@@ -207,6 +207,7 @@ function setT(id, t) { $(id).textContent = t; }
 function res(t, v, s, cls) { return '<div class="res' + (cls ? " " + cls : "") + '"><div class="rt">' + t + '</div><div class="rv">' + v + '</div>' + (s ? '<div class="rs">' + s + '</div>' : '') + '</div>'; }
 function deg(r) { return (r * 180 / Math.PI).toFixed(1) + "°"; }
 
+const SEAT_REF=3.5;
 function plateW(){var v=$("plate").value;if(v==="otro"){var m=leerMedida($("plateOtro").value);return m>0?m:NaN;}return parseFloat(v);}
 function leerMedida(t){var v=parseImperial(t);return isFinite(v)?v:NaN;}
 function piesPulg(x){if(!isFinite(x))return "–";const neg=x<0;x=Math.abs(x);let ent=Math.floor(x),d=Math.round((x-ent)*16);
@@ -252,14 +253,14 @@ function calc() {
   $("rowP2").style.display = gable ? "none" : ""; $("rowAj").style.display = gable ? "none" : ""; $("rowTH").style.display = gable ? "none" : ""; $("rowHH").style.display = gable ? "none" : ""; $("boxJ").style.display = gable ? "none" : "";
   $("rowPlateOtro").style.display = $("plate").value === "otro" ? "" : "none";
   var span = leerMedida($("iA").value), p1 = parseFloat(String($("p1").value).replace(",", ".")), p2 = gable ? p1 : parseFloat(String($("p2").value).replace(",", "."));
-  var e = { span: span, p1: p1, p2: p2, hap: leerMedida($("hap").value), rt: leerMedida($("rt").value), oc: leerMedida($("oc").value), aj: leerMedida($("aj").value) || 0, hipHap: leerMedida($("hiphap").value), w: plateW(), ov: leerMedida($("ov").value) || 0 };
+  var e = { span: span, p1: p1, p2: p2, hap: leerMedida($("hap").value), rt: leerMedida($("rt").value), oc: leerMedida($("oc").value), aj: leerMedida($("aj").value) || 0, hipHap: leerMedida($("hiphap").value), w: SEAT_REF, wall: plateW(), ov: leerMedida($("ov").value) || 0 };
   ["tbody", "tridge", "tmat", "jacks", "g3"].forEach(function (i) { $(i).innerHTML = ""; });
   $("warn").style.display = "none"; $("err").textContent = "";
   var run0 = span / 2 - (e.rt || 0) / 2, tamR = $("tam").value === "auto" ? tamanoSugerido(run0 / 12) : $("tam").value;
   e.D = PERALTE[tamR];
   var hapTuyo = isFinite(e.hap), hipTuyo = isFinite(e.hipHap);
   if (!hapTuyo) e.hap = hapCalc(e.D, e.w, e.p1 / 12);
-  if (!(span > 0 && e.p1 > 0 && e.p2 > 0 && e.rt >= 0 && e.hap >= 0 && e.oc > 0 && e.w > 0)) { $("err").textContent = "Faltan datos o hay uno inválido"; lastCopy = ""; return; }
+  if (!(span > 0 && e.p1 > 0 && e.p2 > 0 && e.rt >= 0 && e.hap >= 0 && e.oc > 0 && e.wall > 0)) { $("err").textContent = "Faltan datos o hay uno inválido"; lastCopy = ""; return; }
   var r0 = obraTecho(e), tamH = $("tamhip").value === "auto" ? tamanoSugerido(Math.sqrt(r0.run * r0.run + r0.endRun * r0.endRun) / 12) : $("tamhip").value; e.Dhip = PERALTE[tamH];
   var r = obraTecho(e), a = obraAsiento(r, e); if (!hipTuyo) r.hipHap = a.hipHap;
   var cp = "WOODIE · Techo (" + (gable ? "gable" : "con hips") + ")\nSpan " + piesPulg(span) + " · pitch " + e.p1 + "/12" + (gable ? "" : " · end " + e.p2 + "/12") + " · OC " + pulgadas(e.oc) + "\n";
@@ -271,7 +272,9 @@ function calc() {
   if (!gable) { add("End common rafter", piesPulg(r.endCommon), num(r.endCommon) + '"'); add("Hip rafter", piesPulg(r.hip), num(r.hip) + '"'); add("Hip HAP (" + tamH + (hipTuyo ? ", tuyo" : ", auto") + ")", pulgadas(r.hipHap), num(r.hipHap) + '"'); add("Main hip back bevel", num(r.bevelMain) + "°", ""); add("End hip back bevel", num(r.bevelEnd) + "°", ""); add("Main jack increment", pulgadas(r.incMain), num(r.incMain) + '"'); add("End jack increment", pulgadas(r.incEnd), num(r.incEnd) + '"'); }
   add("Pitch plumb / seat", num(r.grados1) + "° / " + num(90 - r.grados1) + "°", "");
   add("HAP common (" + tamR + (hapTuyo ? ", tuyo" : ", auto") + ")", pulgadas(e.hap), num(e.hap) + '"');
-  add("Seat cut (= top plate)", pulgadas(a.seat), num(a.seat) + '"');
+  add("Rafter sugerido (por regla, run " + piesPulg(r.run) + ")", tamanoSugerido(r.run / 12), "");
+  add("Seat cut (por regla, ref. 3 1/2)", pulgadas(a.seat), num(a.seat) + '"');
+  add("Pared " + pulgadas(e.wall) + " · el rafter apoya 3 1/2 de " + pulgadas(e.wall), "", "");
   if (!gable) { add("Seat cut del hip", pulgadas(a.seatHip), num(a.seatHip) + '"'); add("Pendiente del hip", num(a.pendHip) + "/12", ""); }
   var sugR = tamanoSugerido(r.run / 12), warns = [];
   if (PERALTE[tamR] < PERALTE[sugR]) warns.push("el rafter " + tamR + " es más chico que el sugerido " + sugR);
