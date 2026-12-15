@@ -65,7 +65,7 @@
   .tbl tr.mid td{color:var(--green)}
   .warn{background:rgba(212,154,66,.12);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
   svg{height:200px}
-  .g3{grid-template-columns:repeat(3,1fr)}.g3 .rv{font-size:17px}.g3 .rt{font-size:10px}
+  .g3{grid-template-columns:repeat(2,1fr)}.g3 .rv{font-size:17px}.g3 .rt{font-size:10px}
 </style>
 </head>
 <body>
@@ -266,7 +266,9 @@ function calc() {
   var r = obraTecho(e), a = obraAsiento(r, e); if (!hipTuyo) r.hipHap = a.hipHap;
   var cp = "WOODIE · Techo (" + (gable ? "gable" : "con hips") + ")\nSpan " + piesPulg(span) + " · pitch " + e.p1 + "/12" + (gable ? "" : " · end " + e.p2 + "/12") + " · OC " + pulgadas(e.oc) + "\n";
   var T = $("tbody"), add = function (n, v, d) { addRow(T, n, v, d); cp += n + ": " + v + "\n"; };
-  $("g3").innerHTML = res("Rise", pulgadas(r.rise), piesPulg(r.rise), "hl") + res("Common rafter", piesPulg(r.common), num(r.common) + '"') + (gable ? res("Run", piesPulg(r.run), num(r.run) + '"') : res("Hip rafter", piesPulg(r.hip), num(r.hip) + '"'));
+  var gg = obraRidge(e, $("amarres").value === "si"), mm = obraMaterial(r, e), bajo = gg.peralte ? r.topRidge - gg.peralte : NaN;
+  $("g3").innerHTML = res("Common rafter · al seat cut", piesPulg(r.common), num(r.common) + '"', "hl") + res("Common rafter · a la fascia", piesPulg(mm.lineaC), num(mm.lineaC) + '"', "hl") + res("Rise bajo el ridge board", isFinite(bajo) ? pulgadas(bajo) : "–", isFinite(bajo) ? "con ridge " + (gg.tabla || "LVL") + " · " + pulgadas(gg.peralte) : "", "hl") + (gable ? res("Run", piesPulg(r.run), num(r.run) + '"', "hl") : res("Hip rafter", piesPulg(r.hip), num(r.hip) + '"'));
+  cp += "RÁPIDO · al seat cut " + piesPulg(r.common) + " · a la fascia " + piesPulg(mm.lineaC) + " · rise bajo ridge " + (isFinite(bajo) ? pulgadas(bajo) : "–") + " · run " + piesPulg(r.run) + "\n";
   add("½ span", piesPulg(r.mitad), num(r.mitad) + '"'); add("Run", piesPulg(r.run), num(r.run) + '"'); add("Rise", piesPulg(r.rise), num(r.rise) + '"');
   if (!gable) { add("End run", piesPulg(r.endRun), num(r.endRun) + '"'); }
   add("Top of ridge", piesPulg(r.topRidge), num(r.topRidge) + '"'); add("Common rafter", piesPulg(r.common), num(r.common) + '"');
