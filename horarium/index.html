@@ -115,6 +115,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
       <div class="row"><span class="lab">Pago normal</span><b id="pReg">$0.00</b></div>
       <div class="row" id="otRow"><span class="lab">Pago extra</span><b id="pOt">$0.00</b></div>
       <div class="row"><span class="lab" style="font-size:16px">PAGO TOTAL</span><b id="pTot" style="font-size:22px;color:var(--green)">$0.00</b></div>
+      <div class="row"><span class="lab">Ya pagado</span><b id="pPag">$0.00</b></div>
+      <div class="row"><span class="lab">Falta por cobrar</span><b id="pDue" style="color:var(--gold)">$0.00</b></div>
       <textarea id="notas" rows="2" placeholder="Notas de la semana (opcional)" style="margin-top:8px"></textarea>
       <div id="avisoSem" class="err"></div>
       <button class="btn" id="imprimir" type="button">Imprimir / guardar PDF para entregar</button>
@@ -199,6 +201,12 @@ function calcWeek(w){
   var mult=parseFloat(String(w.otMult||'1.5').replace(',','.')); if(!isFinite(mult)||mult<=0) mult=1.5;
   T.rate=rate; T.otRate=r2(rate*mult); T.payReg=r2(rate*T.reg); T.payOt=r2(rate*mult*T.ot); T.pay=r2(T.payReg+T.payOt);
   T.porDia=(w.rateType==='dia'); if(T.porDia){ T.otRate=0; T.payReg=r2(rate*T.dias); T.payOt=0; T.pay=T.payReg; }
+  T.paid=0; T.due=0;
+  for(var k=0;k<7;k++){ var dk=normDay((w.days&&w.days[k])||{}), xk=days[k], pk=0;
+    if(T.porDia){ pk=xk.g>0?rate:0; } else { pk=r2(rate*xk.reg+rate*mult*xk.ot); }
+    xk.pay=pk; xk.paid=!!dk.paid;
+    if(dk.paid) T.paid+=pk; else T.due+=pk; }
+  T.paid=r2(T.paid); T.due=r2(T.due);
   return {days:days,tot:T};
 }
 function fmtMoney(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
@@ -273,6 +281,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     for(var i=0;i<7;i++){var f=addDays(ini,i),d=normDay(w.days[i]||(w.days[i]={}));
       h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+(d.on?'':' off')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+', '+f.getDate()+' '+MES[f.getMonth()].charAt(0).toUpperCase()+MES[f.getMonth()].slice(1)+' '+f.getFullYear()+'</b><small class="lonche"></small></div>'
        +'<label class="offtog"><input type="checkbox" data-on="'+i+'"'+(d.on?' checked':'')+'> '+(d.on?'S&iacute; se trabaj&oacute;':'NO SE TRABAJ&Oacute;')+'</label>'
+       +'<label class="offtog" style="'+(d.paid?'color:var(--green);font-weight:700':'')+'"><input type="checkbox" data-paid="'+i+'"'+(d.paid?' checked':'')+'> '+(d.paid?'&#10003; D&iacute;a pagado':'&iquest;Ya te pagaron este d&iacute;a?')+'</label>'
        +segHtml(d,i)
        +'<div class="g2" style="margin-top:8px"><button class="mini" data-add="'+i+'" type="button" style="margin:0;padding:11px 4px">+ Otro lugar</button>'+(d.segs.length>1?'<button class="mini" data-rem="'+i+'" type="button" style="margin:0;padding:11px 4px">Quitar el último</button>':'<span></span>')+'</div>'
        +'<div class="g2" style="margin-top:8px"><div><p class="tl">Millas</p><input type="text" inputmode="decimal" data-f="miles" value="'+esc(d.miles)+'"></div><div style="align-self:end">'+(i>0?'<button class="mini" data-copy="'+i+'" type="button" style="width:100%;margin:0;padding:11px 4px">Copiar horario de ayer</button>':'')+'</div></div>'
@@ -287,7 +296,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
       for(var i=0;i<7;i++){var c=cards[i],x=r.days[i];c.querySelector('.rg').textContent=n2(x.g);c.querySelector('.rr').textContent=n2(x.reg);c.querySelector('.ro').textContent=n2(x.ot);
         c.querySelector('.lonche').textContent=x.lunch>0?'lonche: '+Math.round(x.lunch*60)+' min (no se paga)':''}
       var T=r.tot;$('tTot').textContent=n2(T.tot);$('tReg').textContent=n2(T.reg);$('tOt').textContent=n2(T.ot);$('tMi').textContent=n2(T.mi);
-      $('pReg').textContent=fmtMoney(T.payReg);$('pOt').textContent=fmtMoney(T.payOt);$('pTot').textContent=fmtMoney(T.pay);
+      $('pReg').textContent=fmtMoney(T.payReg);$('pOt').textContent=fmtMoney(T.payOt);$('pTot').textContent=fmtMoney(T.pay);$('pPag').textContent=fmtMoney(T.paid);$('pDue').textContent=fmtMoney(T.due);
       if(!T.rate&&T.tot>0)aviso2='Falta la tarifa para calcular el pago.'
     }catch(e){aviso2='Esta semana tuvo un error de cálculo ('+e.message+'). Tus datos siguen guardados; las demás semanas no se afectan.'}
     $('avisoSem').textContent=aviso2;return aviso2}
@@ -311,6 +320,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     else if(t.dataset.f){d[t.dataset.f]=t.value}else return;
     tocar();recalc()});
   $('dias').addEventListener('change',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
+    if(t.dataset.paid!==undefined){d.paid=t.checked;tocar();pintarDias();recalc();return}
     if(t.dataset.on!==undefined){d.on=t.checked;if(d.on&&!(d.segs&&d.segs.some(function(s){return s.a||s.b}))){d.segs=[{a:'07:30',b:'17:30',p:(d.segs&&d.segs[0]?d.segs[0].p:'')||''}];d.lunchOn=true;d.lunchMin=60}tocar();pintarDias();recalc();return}
     if(t.dataset.l==='sel'){var lm=parseInt(t.value,10)||0;d.lunchOn=lm>0;d.lunchMin=lm>0?lm:30;var wo=!d.on;d.on=true;tocar();if(wo)pintarDias();recalc();return}
     if(!t.dataset.t)return;var n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;var wo=!d.on;d.on=true;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=n;tocar();if(wo)pintarDias();recalc()});
