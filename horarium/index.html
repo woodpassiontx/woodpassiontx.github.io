@@ -45,8 +45,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
 .day.off .day-work{filter:grayscale(.6)}
 .offtog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0 0 8px;cursor:pointer;user-select:none}
 .offtog input{width:18px;height:18px;flex:none}
+#futModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:99;padding:18px}
+#futModal[hidden]{display:none}
+#futModal .box{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:16px;max-width:360px;width:100%}
+#futModal p{margin:0 0 14px;font-size:16px;line-height:1.4}
+#futModal button{width:100%;margin:0 0 8px;padding:13px 6px}
 .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.dh b{font-size:16px;color:var(--gold)}.dh small{color:var(--muted)}
+.dh b{font-size:16px;color:var(--gold)}.lk{display:flex;align-items:center;gap:6px}.lk input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}.lk select{min-width:0;flex:1}.dh small{color:var(--muted)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tl{font-size:11px;color:var(--muted);text-transform:uppercase;margin:0 0 2px}
 .res3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
@@ -157,6 +162,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
 </div>
 <div id="sheet"></div>
 
+<div id="futModal" hidden><div class="box" role="alertdialog" aria-modal="true"><p id="futTxt"></p><button class="mini" id="futSi" type="button">Continuar de todos modos</button><button class="mini" id="futNo" type="button">Cerrar y corregir</button></div></div>
 <script>
 /* HORARIUM - logica pura (sin pantalla) */
 function mins(t){ if(!t||!/^\d{1,2}:\d{2}$/.test(t)) return null; var p=t.split(':'); return (+p[0])*60+(+p[1]); }
@@ -225,13 +231,19 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'25.00',rateType:'hora',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(mondayOf(new Date())),weeks:{},updated:null}}
   function cargar(){
     var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
-    if(!raw)return vacio();
+    if(!raw){espejoVacio=true;return vacio()}
     try{var d=JSON.parse(raw);if(!d||!d.employers||!d.employers.length||!d.weeks)throw new Error('forma');return d}
     catch(e){try{localStorage.setItem('horarium.corrupt.'+Date.now(),raw)}catch(x){}
       var bk=ultimoRespaldo();if(bk){try{var b=JSON.parse(localStorage.getItem(bk));if(b&&b.employers&&b.employers.length&&b.weeks){aviso='Los datos principales estaban dañados. Se recuperó el respaldo automático del '+bk.replace('horarium.bak.','')+' (puede faltar lo último que escribiste). Se apartó una copia de lo dañado.';return b}}catch(x2){}}
       aviso='Los datos guardados estaban dañados y no hay respaldo automático; se apartó una copia y se empezó limpio.';return vacio()}
   }
   function ultimoRespaldo(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('horarium.bak.')===0)ks.push(k)}ks.sort();return ks.length?ks[ks.length-1]:null}catch(e){return null}}
+  /* ESPEJO: segunda copia automatica en IndexedDB (otro almacen del telefono). Si localStorage aparece vacio, se recupera de aqui. */
+  var espejoVacio=false;
+  function idbAbrir(cb){try{var r=indexedDB.open('horarium-espejo',1);r.onupgradeneeded=function(){r.result.createObjectStore('c')};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+  function tieneDatos(d){try{if(!d||!d.weeks)return false;for(var k in d.weeks){if(d.weeks[k]&&!d.weeks[k]._nuevo)return true}}catch(e){}return false}
+  function espejar(){if(!tieneDatos(db))return;var txt=JSON.stringify(db);idbAbrir(function(x){if(!x)return;try{var st=x.transaction('c','readwrite').objectStore('c'),g=st.get('actual');g.onsuccess=function(){if(g.result&&g.result!==txt)st.put(g.result,'previo');st.put(txt,'actual')}}catch(e){}})}
+  function recuperarEspejo(){idbAbrir(function(x){if(!x)return;try{var g=x.transaction('c').objectStore('c').get('actual');g.onsuccess=function(){try{var d=g.result&&JSON.parse(g.result);if(tieneDatos(d)&&!tieneDatos(db)){localStorage.setItem(KEY,g.result);try{sessionStorage.setItem('horarium.espejo','1')}catch(e){}location.reload()}}catch(e){}}}catch(e){}})}
   var tGuardar=null;
   function guardar(ya){
     db.updated=new Date().toISOString();
@@ -239,7 +251,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
         localStorage.setItem(KEY,JSON.stringify(db));
         var hoy=new Date(),bk='horarium.bak.'+isoDate(hoy);localStorage.setItem(bk,JSON.stringify(db));
         var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('horarium.bak.')===0)ks.push(k)}ks.sort();while(ks.length>14){localStorage.removeItem(ks.shift())}
-        var h=hoy.getHours(),m=hoy.getMinutes();$('guardado').textContent='Guardado '+((h%12)||12)+':'+(m<10?'0':'')+m+(h<12?' a. m.':' p. m.');
+        espejar();var h=hoy.getHours(),m=hoy.getMinutes();$('guardado').textContent='Guardado '+((h%12)||12)+':'+(m<10?'0':'')+m+(h<12?' a. m.':' p. m.');
       }catch(e){$('guardado').innerHTML='<span class="err">NO se pudo guardar: '+(e&&e.name||'error')+'</span>'}};
     if(ya){clearTimeout(tGuardar);go()}else{clearTimeout(tGuardar);tGuardar=setTimeout(go,250)}
   }
@@ -273,8 +285,8 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     if(!hay)h+='<option value="'+cur+'" selected>'+Math.floor(cur/60)+':'+pad(cur%60)+'</option>';
     return h+'</select>'}
   function segHtml(d,i){var h='';d.segs.forEach(function(s,j){
-      h+='<div class="seg" data-j="'+j+'" style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><p class="tl">Entrada</p>'+horaSel('a',s.a)+'</div><div><p class="tl">Salida</p>'+horaSel('b',s.b)+'</div><div>'+(j===0?'<p class="tl">Lonche</p>'+loncheSel(d):'')+'</div></div>'
-        +'<div style="margin-top:6px"><p class="tl">Lugar de trabajo</p><input type="text" data-s="p" value="'+esc(s.p)+'" placeholder="Dirección o trabajo"></div></div>'});
+      h+='<div class="seg" data-j="'+j+'" style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><p class="tl">Entrada</p>'+horaSel('a',s.a)+'</div><div><p class="tl">Salida</p>'+horaSel('b',s.b)+'</div><div>'+(j===0?'<p class="tl">Lonche</p><div class="lk"><input type="checkbox" data-lk="'+i+'"'+(d.on&&d.lunchOn?' checked':'')+' aria-label="Hubo lonche">'+loncheSel(d)+'</div>':'')+'</div></div>'
+        +'<div style="margin-top:6px"><p class="tl">Lugar de trabajo</p><input type="text" data-s="p" value="'+esc(s.p)+'" placeholder="Dirección o trabajo"><button class="mini" data-aqui="1" type="button" style="margin:6px 0 0;padding:10px 4px;width:100%">&#128205; Estoy aqu&iacute;</button></div></div>'});
     return h}
   function pintarDias(){
     var w=semana(),ini=parseIso(db.cur),h='',hoy=isoDate(new Date());
@@ -294,7 +306,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     try{var r=calcWeek(w);
       var cards=$('dias').children;
       for(var i=0;i<7;i++){var c=cards[i],x=r.days[i];c.querySelector('.rg').textContent=n2(x.g);c.querySelector('.rr').textContent=n2(x.reg);c.querySelector('.ro').textContent=n2(x.ot);
-        c.querySelector('.lonche').textContent=x.lunch>0?'lonche: '+Math.round(x.lunch*60)+' min (no se paga)':''}
+        c.querySelector('.lonche').textContent=''}
       var T=r.tot;$('tTot').textContent=n2(T.tot);$('tReg').textContent=n2(T.reg);$('tOt').textContent=n2(T.ot);$('tMi').textContent=n2(T.mi);
       $('pReg').textContent=fmtMoney(T.payReg);$('pOt').textContent=fmtMoney(T.payOt);$('pTot').textContent=fmtMoney(T.pay);$('pPag').textContent=fmtMoney(T.paid);$('pDue').textContent=fmtMoney(T.due);
       if(!T.rate&&T.tot>0)aviso2='Falta la tarifa para calcular el pago.'
@@ -313,6 +325,12 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   $('next').onclick=function(){irA(isoDate(addDays(parseIso(db.cur),7)))};
   $('hoy').onclick=function(){irA(isoDate(mondayOf(new Date())))};
   $('selEmp').onchange=function(){db.activeEmp=$('selEmp').value;$('empSel').value=db.activeEmp;pintarCampos();guardar(false)};
+  var futCb=null;
+  function futuro(i,hhmm){var m=mins(hhmm);if(m===null)return false;var f=addDays(parseIso(db.cur),i);f.setHours(Math.floor(m/60),m%60,0,0);return f.getTime()>Date.now()}
+  function hayFuturo(i,d){if(!d.on)return false;for(var j=0;j<d.segs.length;j++){if(futuro(i,d.segs[j].a)||futuro(i,d.segs[j].b))return true}return false}
+  function avisoFuturo(ok,no){futCb={ok:ok,no:no};$('futTxt').textContent='Este fecha/horario que estás entrando todavía no existe. ¿Deseas continuar de cualquier manera?';$('futModal').hidden=false;$('futSi').focus()}
+  function cierraFut(si){var c=futCb;futCb=null;$('futModal').hidden=true;if(c)(si?c.ok:c.no)()}
+  $('futSi').onclick=function(){cierraFut(true)};$('futNo').onclick=function(){cierraFut(false)};
   function dia(card){var w=semana();return normDay(w.days[+card.dataset.i]||(w.days[+card.dataset.i]={}))}
   $('dias').addEventListener('input',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
     if(t.dataset.s){if(t.dataset.t)return;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=t.value;d.on=true}
@@ -321,13 +339,29 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     tocar();recalc()});
   $('dias').addEventListener('change',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
     if(t.dataset.paid!==undefined){d.paid=t.checked;tocar();pintarDias();recalc();return}
-    if(t.dataset.on!==undefined){d.on=t.checked;if(d.on&&!(d.segs&&d.segs.some(function(s){return s.a||s.b}))){d.segs=[{a:'07:30',b:'17:30',p:(d.segs&&d.segs[0]?d.segs[0].p:'')||''}];d.lunchOn=true;d.lunchMin=60}tocar();pintarDias();recalc();return}
+    if(t.dataset.on!==undefined){var iT=+card.dataset.i,antes=JSON.stringify([d.on,d.segs,d.lunchOn,d.lunchMin]);d.on=t.checked;if(d.on&&!(d.segs&&d.segs.some(function(s){return s.a||s.b}))){d.segs=[{a:'07:30',b:'17:30',p:(d.segs&&d.segs[0]?d.segs[0].p:'')||''}];d.lunchOn=true;d.lunchMin=60}
+      var finT=function(){tocar();pintarDias();recalc()};
+      if(d.on&&hayFuturo(iT,d)){avisoFuturo(finT,function(){var a=JSON.parse(antes);d.on=a[0];d.segs=a[1];d.lunchOn=a[2];d.lunchMin=a[3];pintarDias();recalc()})}else finT();return}
+    if(t.dataset.lk!==undefined){if(t.checked){var m0=parseFloat(d.lunchMin)||0;d.lunchOn=true;d.lunchMin=m0>0?m0:60}else{d.lunchOn=false}d.on=true;tocar();pintarDias();recalc();return}
     if(t.dataset.l==='sel'){var lm=parseInt(t.value,10)||0;d.lunchOn=lm>0;d.lunchMin=lm>0?lm:30;var wo=!d.on;d.on=true;tocar();if(wo)pintarDias();recalc();return}
-    if(!t.dataset.t)return;var n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;var wo=!d.on;d.on=true;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=n;tocar();if(wo)pintarDias();recalc()});
+    if(!t.dataset.t)return;var n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;var iS=+card.dataset.i,sg=d.segs[+t.closest('.seg').dataset.j],prev=sg[t.dataset.s]||'',campo=t.dataset.s;
+    var aplicar=function(){var wo=!d.on;d.on=true;sg[campo]=n;tocar();if(wo)pintarDias();recalc()};
+    if(n&&futuro(iS,n)){avisoFuturo(aplicar,function(){t.value=prev})}else aplicar()});
   $('dias').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var w=semana();
+    if(b.dataset.aqui!==undefined){var cardA=b.closest('.day'),segA=b.closest('.seg');if(!cardA||!segA)return;var dA=normDay(w.days[+cardA.dataset.i]),sgA=dA.segs[+segA.dataset.j],inp=segA.querySelector('input[data-s="p"]'),txt0=b.innerHTML;
+      if(!navigator.geolocation){b.textContent='Este aparato no da ubicaci\u00f3n';return}
+      b.disabled=true;b.textContent='Buscando ubicaci\u00f3n...';
+      var fin=function(msg){b.disabled=false;b.innerHTML=txt0;if(msg){b.textContent=msg;setTimeout(function(){b.innerHTML=txt0},4000)}};
+      navigator.geolocation.getCurrentPosition(function(pos){var la=pos.coords.latitude,lo=pos.coords.longitude,coord=la.toFixed(5)+', '+lo.toFixed(5);
+        var poner=function(t){var wo=!dA.on;sgA.lat=la;sgA.lng=lo;sgA.p=t;dA.on=true;if(inp)inp.value=t;tocar();if(wo)pintarDias();recalc();fin()};
+        var ctl=('AbortController' in window)?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},8000);
+        fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=es&lat='+la+'&lon='+lo,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);var a=(j&&j.address)||{},calle=((a.house_number?a.house_number+' ':'')+(a.road||'')).trim(),ciudad=a.city||a.town||a.village||a.hamlet||a.county||'',t=[calle,ciudad,a.state_code||a.state||''].filter(Boolean).join(', ');poner(t||coord)}).catch(function(){clearTimeout(to);poner(coord)});
+      },function(err){fin(err&&err.code===1?'Permiso de ubicaci\u00f3n negado':'No pude obtener la ubicaci\u00f3n')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});return}
     if(b.dataset.add!==undefined){var d=normDay(w.days[+b.dataset.add]);if(d.segs.length<8){d.segs.push({a:'',b:'',p:''});d.on=true;tocar();pintarDias();recalc()}return}
     if(b.dataset.rem!==undefined){var d2=normDay(w.days[+b.dataset.rem]);var s=d2.segs[d2.segs.length-1];if(d2.segs.length>1&&(!(s.a||s.b||s.p)||confirm('¿Quitar el último lugar de este día?'))){d2.segs.pop();tocar();pintarDias();recalc()}return}
-    if(b.dataset.copy!==undefined){var i=+b.dataset.copy,p=normDay(w.days[i-1]||(w.days[i-1]={})),c=normDay(w.days[i]||(w.days[i]={}));c.segs=p.segs.map(function(s){return {a:s.a,b:s.b,p:''}});c.lunchOn=p.lunchOn;c.lunchMin=p.lunchMin;c.on=true;tocar();pintarDias();recalc()}});
+    if(b.dataset.copy!==undefined){var i=+b.dataset.copy,p=normDay(w.days[i-1]||(w.days[i-1]={})),c=normDay(w.days[i]||(w.days[i]={}));var cAntes=JSON.stringify([c.on,c.segs,c.lunchOn,c.lunchMin]);c.segs=p.segs.map(function(s){return {a:s.a,b:s.b,p:''}});c.lunchOn=p.lunchOn;c.lunchMin=p.lunchMin;c.on=true;
+      var finC=function(){tocar();pintarDias();recalc()};
+      if(hayFuturo(i,c)){avisoFuturo(finC,function(){var a=JSON.parse(cAntes);c.on=a[0];c.segs=a[1];c.lunchOn=a[2];c.lunchMin=a[3];pintarDias();recalc()})}else finC()}});
   function ligar(id,campo,tipo){$(id).addEventListener('input',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()});$(id).addEventListener('change',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()})}
   ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');$('rtype').addEventListener('change',function(){var w=semana();w.rateType=$('rtype').value;tocar();etiquetas();recalc()});ligar('mult','otMult');ligar('notas','notes');
   /* historial */
@@ -376,7 +410,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     window.print()};
   function ir(id){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.dataset.p===id)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});if(id==='pSem')pintarCampos();if(id==='pHist')pintarHist();if(id==='pEmp')pintarEmp();if(id==='pResp')infoResp();window.scrollTo(0,0)}
   document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){ir(b.dataset.p)})});
-  db=cargar();if(aviso)alert(aviso);
+  db=cargar();if(aviso)alert(aviso);try{if(sessionStorage.getItem('horarium.espejo')){sessionStorage.removeItem('horarium.espejo');alert('Tus horas no estaban en esta pantalla y se recuperaron de la copia automática interna.')}}catch(e){}if(espejoVacio)recuperarEspejo();else espejar();
   /* si el navegador lo permite, pide que el almacenamiento no se borre solo */
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   pintarSelectores();pintarCampos();
