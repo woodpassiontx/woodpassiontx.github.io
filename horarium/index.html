@@ -137,7 +137,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
       <div class="row"><span class="lab">Nombre de la empresa</span><input type="text" id="eNom"></div>
       <div class="row"><span class="lab">Dirección</span><input type="text" id="eDir"></div>
       <div class="row"><span class="lab">Teléfono</span><input type="text" id="eTel" inputmode="tel"></div>
-      <div class="row"><span class="lab">Tu nombre</span><input type="text" id="eEmpl"></div>
+      <div class="row"><span class="lab">Nombre del Empleado</span><input type="text" id="eEmpl"></div>
       <div class="row"><span class="lab">Gerente</span><input type="text" id="eGer"></div>
       <div class="row"><span class="lab">Camión #</span><input type="text" id="eCam"></div>
       <div class="row"><span class="lab">Se cobra</span><select id="eType" style="width:150px"><option value="hora">por hora</option><option value="dia">por día</option></select></div>
@@ -286,8 +286,13 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     return h+'</select>'}
   function segHtml(d,i){var h='';d.segs.forEach(function(s,j){
       h+='<div class="seg" data-j="'+j+'" style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><p class="tl">Entrada</p>'+horaSel('a',s.a)+'</div><div><p class="tl">Salida</p>'+horaSel('b',s.b)+'</div><div>'+(j===0?'<p class="tl">Lonche</p><div class="lk"><input type="checkbox" data-lk="'+i+'"'+(d.on&&d.lunchOn?' checked':'')+' aria-label="Hubo lonche">'+loncheSel(d)+'</div>':'')+'</div></div>'
-        +'<div style="margin-top:6px"><p class="tl">Lugar de trabajo</p><input type="text" data-s="p" value="'+esc(s.p)+'" placeholder="Dirección o trabajo"><button class="mini" data-aqui="1" type="button" style="margin:6px 0 0;padding:10px 4px;width:100%">&#128205; Estoy aqu&iacute;</button></div></div>'});
+        +'<div style="margin-top:6px"><p class="tl">Lugar de trabajo</p><input type="text" data-s="p" value="'+esc(s.p)+'" placeholder="Dirección o trabajo" list="lugares" autocomplete="off" list="lugares" autocomplete="off"><button class="mini" data-aqui="1" type="button" style="margin:6px 0 0;padding:10px 4px;width:100%">&#128205; Estoy aqu&iacute;</button></div>'
+        +'<div style="margin-top:6px"><p class="tl">Descripci&oacute;n del trabajo</p><textarea data-s="desc" rows="2" placeholder="Qu&eacute; se hizo (opcional)">'+esc(s.desc||'')+'</textarea></div></div>'});
     return h}
+  function ultimoLugar(w,hasta){for(var i=hasta;i>=0;i--){var d=w.days&&w.days[i];if(!d)continue;d=normDay(d);if(!d.on)continue;for(var j=d.segs.length-1;j>=0;j--){if(d.segs[j].p)return d.segs[j].p}}return ''}
+  function lugarAnterior(i){var w=semana(),p=ultimoLugar(w,i-1);if(p)return p;var best=null;Object.keys(db.weeks).forEach(function(k){var x=db.weeks[k];if(!x||x._nuevo||x===w||x.emp!==w.emp||!(x.start<w.start))return;if(!best||x.start>best.start){if(ultimoLugar(x,6))best=x}});return best?ultimoLugar(best,6):''}
+  function autoLugar(i,d){if(d.segs&&d.segs[0]&&!d.segs[0].p){var p=lugarAnterior(i);if(p)d.segs[0].p=p}}
+  function lugaresGuardados(){var seen={},out=[];Object.keys(db.weeks).sort().reverse().forEach(function(k){var w=db.weeks[k];if(!w||w._nuevo||!w.days)return;for(var i=6;i>=0;i--){var d=w.days[i];if(!d)continue;d=normDay(d);d.segs.forEach(function(sg){var p=(sg.p||'').trim(),q=p.toLowerCase();if(p&&!seen[q]&&out.length<40){seen[q]=1;out.push(p)}})}});return out}
   function pintarDias(){
     var w=semana(),ini=parseIso(db.cur),h='',hoy=isoDate(new Date());
     for(var i=0;i<7;i++){var f=addDays(ini,i),d=normDay(w.days[i]||(w.days[i]={}));
@@ -298,6 +303,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
        +'<div class="g2" style="margin-top:8px"><button class="mini" data-add="'+i+'" type="button" style="margin:0;padding:11px 4px">+ Otro lugar</button>'+(d.segs.length>1?'<button class="mini" data-rem="'+i+'" type="button" style="margin:0;padding:11px 4px">Quitar el último</button>':'<span></span>')+'</div>'
        +'<div class="g2" style="margin-top:8px"><div><p class="tl">Millas</p><input type="text" inputmode="decimal" data-f="miles" value="'+esc(d.miles)+'"></div><div style="align-self:end">'+(i>0?'<button class="mini" data-copy="'+i+'" type="button" style="width:100%;margin:0;padding:11px 4px">Copiar horario de ayer</button>':'')+'</div></div>'
        +'<div class="res3"><div class="rc"><div class="rt">Total</div><div class="rv rg">0</div></div><div class="rc"><div class="rt">Normal</div><div class="rv rr">0</div></div><div class="rc ot"><div class="rt">Extra</div><div class="rv ro">0</div></div></div></div>'}
+    h+='<datalist id="lugares">'+lugaresGuardados().map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>';
     $('dias').innerHTML=h}
   function norm24(v){v=String(v||'').trim();if(!v)return '';var m=v.match(/^(\d{1,2})[:.]?(\d{2})$/)||v.match(/^(\d{1,2})$/);if(!m)return null;var h=+m[1],mi=m[2]?+m[2]:0;if(h>23||mi>59)return null;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
   function n2(n){return (Math.round(n*100)/100).toString()}
@@ -331,22 +337,26 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function avisoFuturo(ok,no){futCb={ok:ok,no:no};$('futTxt').textContent='Este fecha/horario que estás entrando todavía no existe. ¿Deseas continuar de cualquier manera?';$('futModal').hidden=false;$('futSi').focus()}
   function cierraFut(si){var c=futCb;futCb=null;$('futModal').hidden=true;if(c)(si?c.ok:c.no)()}
   $('futSi').onclick=function(){cierraFut(true)};$('futNo').onclick=function(){cierraFut(false)};
+  function encenderTarjeta(card){if(card.classList.contains('off')){card.classList.remove('off');var cbo=card.querySelector('[data-on]');if(cbo){cbo.checked=true;if(cbo.nextSibling)cbo.nextSibling.textContent=' S\u00ed se trabaj\u00f3'}}}
   function dia(card){var w=semana();return normDay(w.days[+card.dataset.i]||(w.days[+card.dataset.i]={}))}
   $('dias').addEventListener('input',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
-    if(t.dataset.s){if(t.dataset.t)return;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=t.value;d.on=true}
+    if(t.dataset.s){if(t.dataset.t)return;d.segs[+t.closest('.seg').dataset.j][t.dataset.s]=t.value;d.on=true;encenderTarjeta(card)}
     else if(t.dataset.l==='min'){d.lunchMin=t.value}
-    else if(t.dataset.f){d[t.dataset.f]=t.value}else return;
+    else if(t.dataset.f){d[t.dataset.f]=t.value;if(t.dataset.f==='miles'&&String(t.value).trim()){d.on=true;encenderTarjeta(card)}}else return;
     tocar();recalc()});
   $('dias').addEventListener('change',function(e){var t=e.target,card=t.closest('.day');if(!card)return;var d=dia(card);
     if(t.dataset.paid!==undefined){d.paid=t.checked;tocar();pintarDias();recalc();return}
     if(t.dataset.on!==undefined){var iT=+card.dataset.i,antes=JSON.stringify([d.on,d.segs,d.lunchOn,d.lunchMin]);d.on=t.checked;if(d.on&&!(d.segs&&d.segs.some(function(s){return s.a||s.b}))){d.segs=[{a:'07:30',b:'17:30',p:(d.segs&&d.segs[0]?d.segs[0].p:'')||''}];d.lunchOn=true;d.lunchMin=60}
+      if(d.on)autoLugar(iT,d);
       var finT=function(){tocar();pintarDias();recalc()};
       if(d.on&&hayFuturo(iT,d)){avisoFuturo(finT,function(){var a=JSON.parse(antes);d.on=a[0];d.segs=a[1];d.lunchOn=a[2];d.lunchMin=a[3];pintarDias();recalc()})}else finT();return}
-    if(t.dataset.lk!==undefined){if(t.checked){var m0=parseFloat(d.lunchMin)||0;d.lunchOn=true;d.lunchMin=m0>0?m0:60}else{d.lunchOn=false}d.on=true;tocar();pintarDias();recalc();return}
-    if(t.dataset.l==='sel'){var lm=parseInt(t.value,10)||0;d.lunchOn=lm>0;d.lunchMin=lm>0?lm:30;var wo=!d.on;d.on=true;tocar();if(wo)pintarDias();recalc();return}
+    if(t.dataset.lk!==undefined){if(t.checked){var m0=parseFloat(d.lunchMin)||0;d.lunchOn=true;d.lunchMin=m0>0?m0:60}else{d.lunchOn=false}var woL=!d.on;d.on=true;if(woL)autoLugar(+card.dataset.i,d);tocar();pintarDias();recalc();return}
+    if(t.dataset.l==='sel'){var lm=parseInt(t.value,10)||0;d.lunchOn=lm>0;d.lunchMin=lm>0?lm:30;var wo=!d.on;d.on=true;if(wo)autoLugar(+card.dataset.i,d);tocar();if(wo)pintarDias();recalc();return}
     if(!t.dataset.t)return;var n=norm24(t.value);if(n===null){t.style.borderColor='var(--red)';t.value='';n=''}else{t.style.borderColor=''}t.value=n;var iS=+card.dataset.i,sg=d.segs[+t.closest('.seg').dataset.j],prev=sg[t.dataset.s]||'',campo=t.dataset.s;
-    var aplicar=function(){var wo=!d.on;d.on=true;sg[campo]=n;tocar();if(wo)pintarDias();recalc()};
+    var aplicar=function(){var wo=!d.on;d.on=true;if(wo)autoLugar(+card.dataset.i,d);sg[campo]=n;tocar();if(wo)pintarDias();recalc()};
     if(n&&futuro(iS,n)){avisoFuturo(aplicar,function(){t.value=prev})}else aplicar()});
+  /* iOS: si eliges la MISMA hora que ya se ve (07:30), el celular no avisa ningun cambio; al cerrar la lista, el dia se enciende igual */
+  $('dias').addEventListener('focusout',function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.t||t.tagName!=='SELECT')return;var card=t.closest('.day');if(card&&card.classList.contains('off'))t.dispatchEvent(new Event('change',{bubbles:true}))});
   $('dias').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var w=semana();
     if(b.dataset.aqui!==undefined){var cardA=b.closest('.day'),segA=b.closest('.seg');if(!cardA||!segA)return;var dA=normDay(w.days[+cardA.dataset.i]),sgA=dA.segs[+segA.dataset.j],inp=segA.querySelector('input[data-s="p"]'),txt0=b.innerHTML;
       if(!navigator.geolocation){b.textContent='Este aparato no da ubicaci\u00f3n';return}
@@ -358,7 +368,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
         fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=es&lat='+la+'&lon='+lo,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);var a=(j&&j.address)||{},calle=((a.house_number?a.house_number+' ':'')+(a.road||'')).trim(),ciudad=a.city||a.town||a.village||a.hamlet||a.county||'',t=[calle,ciudad,a.state_code||a.state||''].filter(Boolean).join(', ');poner(t||coord)}).catch(function(){clearTimeout(to);poner(coord)});
       },function(err){fin(err&&err.code===1?'Permiso de ubicaci\u00f3n negado':'No pude obtener la ubicaci\u00f3n')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});return}
     if(b.dataset.add!==undefined){var d=normDay(w.days[+b.dataset.add]);if(d.segs.length<8){d.segs.push({a:'',b:'',p:''});d.on=true;tocar();pintarDias();recalc()}return}
-    if(b.dataset.rem!==undefined){var d2=normDay(w.days[+b.dataset.rem]);var s=d2.segs[d2.segs.length-1];if(d2.segs.length>1&&(!(s.a||s.b||s.p)||confirm('¿Quitar el último lugar de este día?'))){d2.segs.pop();tocar();pintarDias();recalc()}return}
+    if(b.dataset.rem!==undefined){var d2=normDay(w.days[+b.dataset.rem]);var s=d2.segs[d2.segs.length-1];if(d2.segs.length>1&&(!(s.a||s.b||s.p||s.desc)||confirm('¿Quitar el último lugar de este día?'))){d2.segs.pop();tocar();pintarDias();recalc()}return}
     if(b.dataset.copy!==undefined){var i=+b.dataset.copy,p=normDay(w.days[i-1]||(w.days[i-1]={})),c=normDay(w.days[i]||(w.days[i]={}));var cAntes=JSON.stringify([c.on,c.segs,c.lunchOn,c.lunchMin]);c.segs=p.segs.map(function(s){return {a:s.a,b:s.b,p:''}});c.lunchOn=p.lunchOn;c.lunchMin=p.lunchMin;c.on=true;
       var finC=function(){tocar();pintarDias();recalc()};
       if(hayFuturo(i,c)){avisoFuturo(finC,function(){var a=JSON.parse(cAntes);c.on=a[0];c.segs=a[1];c.lunchOn=a[2];c.lunchMin=a[3];pintarDias();recalc()})}else finC()}});
@@ -373,7 +383,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
       var ini=parseIso(w.start),fin=addDays(ini,6);
       h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+(t.porDia?t.dias+' días × '+fmtMoney(t.rate)+' = ':fmtMoney(t.rate)+'/h → ')+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
     $('hLista').innerHTML=h}
-  function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.on||d.a||d.b||d.c||d.d||d.job||d.miles||(d.segs&&d.segs.some(function(s){return s.a||s.b||s.p})))})||!!w.notes}
+  function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.on||d.a||d.b||d.c||d.d||d.job||d.miles||(d.segs&&d.segs.some(function(s){return s.desc||s.a||s.b||s.p})))})||!!w.notes}
   $('hLista').addEventListener('click',function(e){var b=e.target.closest('.hist');if(!b)return;var w=db.weeks[b.dataset.k];if(!w)return;db.activeEmp=w.emp;db.cur=w.start;pintarSelectores();pintarCampos();guardar(false);ir('pSem')});
   /* empresas */
   function pintarEmp(){var e=emp($('empSel').value||db.activeEmp);$('eNom').value=e.name;$('eDir').value=e.addr;$('eTel').value=e.phone;$('eEmpl').value=e.employee;$('eGer').value=e.manager;$('eCam').value=e.truck;$('eRate').value=e.rate;$('eType').value=e.rateType||'hora';$('eRateLab').innerHTML='Tarifa por '+((e.rateType==='dia')?'día':'hora')+'<span class="sub">$ (para semanas nuevas)</span>';$('eD').checked=!!e.dailyOn;$('eW').checked=!!e.weeklyOn}
@@ -399,11 +409,11 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     function t12(t){var m=mins(t);if(m===null)return '';var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
     var rows='';for(var i=0;i<7;i++){var d=normDay(w.days[i]||{}),x=r.days[i],f=addDays(ini,i),k=d.segs.length,lun=(d.lunchOn&&x.lunch>0)?Math.round(x.lunch*60)+' min':'No';
       if(!d.on){continue;}
-      d.segs.forEach(function(s,j){rows+='<tr>'+(j===0?'<td class="l" rowspan="'+k+'">'+DOWL[i]+' '+(f.getMonth()+1)+'/'+f.getDate()+'</td>':'')+'<td>'+t12(s.a)+'</td><td>'+t12(s.b)+'</td><td class="l">'+esc(s.p)+'</td>'+(j===0?'<td rowspan="'+k+'">'+(x.g||x.lunch?lun:'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.g):'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.reg):'')+'</td><td rowspan="'+k+'">'+(x.ot?n2(x.ot):'')+'</td><td rowspan="'+k+'">'+esc(d.miles)+'</td>':'')+'</tr>'})}
+      d.segs.forEach(function(s,j){rows+='<tr>'+(j===0?'<td class="l" rowspan="'+k+'">'+DOWL[i]+' '+(f.getMonth()+1)+'/'+f.getDate()+'</td>':'')+'<td>'+t12(s.a)+'</td><td>'+t12(s.b)+'</td><td class="l">'+esc(s.p)+'</td><td class="l">'+esc(s.desc||'')+'</td>'+(j===0?'<td rowspan="'+k+'">'+(x.g||x.lunch?lun:'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.g):'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.reg):'')+'</td><td rowspan="'+k+'">'+(x.ot?n2(x.ot):'')+'</td><td rowspan="'+k+'">'+esc(d.miles)+'</td>':'')+'</tr>'})}
     $('sheet').innerHTML='<h2>'+esc(e.name)+'</h2><div>'+esc(e.addr)+' '+esc(e.phone)+'</div><div style="margin-top:8px"><b>Employee Name:</b> '+esc(e.employee)+' &nbsp; <b>Manager:</b> '+esc(e.manager)+' &nbsp; <b>Truck#:</b> '+esc(e.truck)+'</div>'
      +'<div><b>From:</b> '+(ini.getMonth()+1)+'/'+ini.getDate()+'/'+ini.getFullYear()+' <b>to</b> '+(fin.getMonth()+1)+'/'+fin.getDate()+'/'+fin.getFullYear()+'</div>'
-     +'<table><tr><th>Day</th><th>Time In</th><th>Time Out</th><th>Job / Location</th><th>Lunch</th><th>Total Hrs</th><th>Regular Hrs</th><th>O/T Hrs</th><th>Miles</th></tr>'+rows
-     +'<tr><td colspan="5" style="text-align:right"><b>Total Hrs:</b></td><td><b>'+n2(T.tot)+'</b></td><td><b>'+n2(T.reg)+'</b></td><td><b>'+n2(T.ot)+'</b></td><td><b>'+n2(T.mi)+'</b></td></tr></table>'
+     +'<table><tr><th>Day</th><th>Time In</th><th>Time Out</th><th>Job / Location</th><th>Job Description</th><th>Lunch</th><th>Total Hrs</th><th>Regular Hrs</th><th>O/T Hrs</th><th>Miles</th></tr>'+rows
+     +'<tr><td colspan="6" style="text-align:right"><b>Total Hrs:</b></td><td><b>'+n2(T.tot)+'</b></td><td><b>'+n2(T.reg)+'</b></td><td><b>'+n2(T.ot)+'</b></td><td><b>'+n2(T.mi)+'</b></td></tr></table>'
      +(T.porDia?'<div style="margin-top:8px"><b>Rate/Day:</b> '+fmtMoney(T.rate)+' &nbsp; <b>Days worked:</b> '+T.dias+'</div>':'<div style="margin-top:8px"><b>Rate/Hr:</b> '+fmtMoney(T.rate)+' &nbsp; <b>O/T Rate:</b> '+fmtMoney(T.otRate)+'</div><div><b>Regular Pay:</b> '+fmtMoney(T.payReg)+' &nbsp; <b>O/T Pay:</b> '+fmtMoney(T.payOt)+'</div>')+'<div style="font-size:15px;margin-top:4px"><b>Grand Total Pay: '+fmtMoney(T.pay)+'</b></div>'
      +(w.notes?'<div style="margin-top:6px"><b>Notes:</b> '+esc(w.notes)+'</div>':'')
      +'<div class="sg"><div>Employee Signature</div><div>Date</div></div><div class="sg"><div>Manager Signature</div><div>Date</div></div>';

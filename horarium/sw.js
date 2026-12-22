@@ -1,5 +1,5 @@
 /* HORARIUM (el registro de horas) */
-var CACHE = 'horarium-v9';
+var CACHE = 'horarium-v10';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
