@@ -120,6 +120,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
       <div class="row"><span class="lab">Pago normal</span><b id="pReg">$0.00</b></div>
       <div class="row" id="otRow"><span class="lab">Pago extra</span><b id="pOt">$0.00</b></div>
       <div class="row"><span class="lab" style="font-size:16px">PAGO TOTAL</span><b id="pTot" style="font-size:22px;color:var(--green)">$0.00</b></div>
+      <div class="row"><span class="lab">Pago recibido<span class="sub">$ lo que te dieron, sin marcar días</span></span><input type="text" id="abono" inputmode="decimal" placeholder="0.00"></div>
       <div class="row"><span class="lab">Ya pagado</span><b id="pPag">$0.00</b></div>
       <div class="row"><span class="lab">Falta por cobrar</span><b id="pDue" style="color:var(--gold)">$0.00</b></div>
       <textarea id="notas" rows="2" placeholder="Notas de la semana (opcional)" style="margin-top:8px"></textarea>
@@ -212,7 +213,9 @@ function calcWeek(w){
     if(T.porDia){ pk=xk.g>0?rate:0; } else { pk=r2(rate*xk.reg+rate*mult*xk.ot); }
     xk.pay=pk; xk.paid=!!dk.paid;
     if(dk.paid) T.paid+=pk; else T.due+=pk; }
-  T.paid=r2(T.paid); T.due=r2(T.due);
+  /* pago parcial (abono) de la semana: se suma a los dias marcados como pagados */
+  var ab=parseFloat(String(w.abono||'').replace(/[$,\s]/g,'')); if(!isFinite(ab)||ab<0) ab=0;
+  T.abono=r2(ab); T.paid=r2(T.paid+T.abono); T.sobra=r2(Math.max(0,T.paid-T.pay)); T.due=r2(Math.max(0,T.due-T.abono));
   return {days:days,tot:T};
 }
 function fmtMoney(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
@@ -315,6 +318,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
         c.querySelector('.lonche').textContent=''}
       var T=r.tot;$('tTot').textContent=n2(T.tot);$('tReg').textContent=n2(T.reg);$('tOt').textContent=n2(T.ot);$('tMi').textContent=n2(T.mi);
       $('pReg').textContent=fmtMoney(T.payReg);$('pOt').textContent=fmtMoney(T.payOt);$('pTot').textContent=fmtMoney(T.pay);$('pPag').textContent=fmtMoney(T.paid);$('pDue').textContent=fmtMoney(T.due);
+      if(T.sobra>0)aviso2='Lo pagado pasa del total por '+fmtMoney(T.sobra)+'. Revisa que no hayas marcado días y además puesto el mismo dinero como pago parcial.';
       if(!T.rate&&T.tot>0)aviso2='Falta la tarifa para calcular el pago.'
     }catch(e){aviso2='Esta semana tuvo un error de cálculo ('+e.message+'). Tus datos siguen guardados; las demás semanas no se afectan.'}
     $('avisoSem').textContent=aviso2;return aviso2}
@@ -323,7 +327,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     var w=semana(),ini=parseIso(db.cur),fin=addDays(ini,6);
     $('semNum').value=isoWk(ini).w;$('rango').textContent='Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear();
     $('dOn').checked=!!w.dailyOn;$('dH').value=w.dailyHrs;$('wOn').checked=!!w.weeklyOn;$('wH').value=w.weeklyHrs;
-    $('rate').value=w.rate;etiquetas();$('mult').value=w.otMult;$('notas').value=w.notes||'';pintarDias();recalc()}
+    $('rate').value=w.rate;$('abono').value=w.abono||'';etiquetas();$('mult').value=w.otMult;$('notas').value=w.notes||'';pintarDias();recalc()}
   function tocar(){var w=semana();delete w._nuevo;guardar(false)}
   function irA(iso){db.cur=iso;pintarCampos();guardar(false)}
   $('semNum').addEventListener('change',function(){var n=parseInt($('semNum').value,10);if(!(n>=1&&n<=53)){$('semNum').value=isoWk(parseIso(db.cur)).w;return}irA(isoDate(lunesDeSemana(isoWk(parseIso(db.cur)).y,n)))});
@@ -373,7 +377,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
       var finC=function(){tocar();pintarDias();recalc()};
       if(hayFuturo(i,c)){avisoFuturo(finC,function(){var a=JSON.parse(cAntes);c.on=a[0];c.segs=a[1];c.lunchOn=a[2];c.lunchMin=a[3];pintarDias();recalc()})}else finC()}});
   function ligar(id,campo,tipo){$(id).addEventListener('input',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()});$(id).addEventListener('change',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()})}
-  ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');$('rtype').addEventListener('change',function(){var w=semana();w.rateType=$('rtype').value;tocar();etiquetas();recalc()});ligar('mult','otMult');ligar('notas','notes');
+  ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');$('rtype').addEventListener('change',function(){var w=semana();w.rateType=$('rtype').value;tocar();etiquetas();recalc()});ligar('mult','otMult');ligar('notas','notes');ligar('abono','abono');
   /* historial */
   function pintarHist(){
     var ks=Object.keys(db.weeks).filter(function(k){var w=db.weeks[k];return !w._nuevo&&semanaConDatos(w)}).sort().reverse();
@@ -381,9 +385,9 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     if(!ks.length){$('hLista').innerHTML='<div class="note">Aún no hay semanas guardadas.</div>';return}
     var h='';ks.forEach(function(k){var w=db.weeks[k],t;try{t=calcWeek(w).tot}catch(e){t=null}
       var ini=parseIso(w.start),fin=addDays(ini,6);
-      h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+(t.porDia?t.dias+' días × '+fmtMoney(t.rate)+' = ':fmtMoney(t.rate)+'/h → ')+fmtMoney(t.pay):' · (error de cálculo, datos a salvo)')+'</span></button>'});
+      h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+(t.porDia?t.dias+' días × '+fmtMoney(t.rate)+' = ':fmtMoney(t.rate)+'/h → ')+fmtMoney(t.pay)+(t.abono?' · abono '+fmtMoney(t.abono)+' · falta '+fmtMoney(t.due):''):' · (error de cálculo, datos a salvo)')+'</span></button>'});
     $('hLista').innerHTML=h}
-  function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.on||d.a||d.b||d.c||d.d||d.job||d.miles||(d.segs&&d.segs.some(function(s){return s.desc||s.a||s.b||s.p})))})||!!w.notes}
+  function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.on||d.a||d.b||d.c||d.d||d.job||d.miles||(d.segs&&d.segs.some(function(s){return s.desc||s.a||s.b||s.p})))})||!!w.notes||!!w.abono}
   $('hLista').addEventListener('click',function(e){var b=e.target.closest('.hist');if(!b)return;var w=db.weeks[b.dataset.k];if(!w)return;db.activeEmp=w.emp;db.cur=w.start;pintarSelectores();pintarCampos();guardar(false);ir('pSem')});
   /* empresas */
   function pintarEmp(){var e=emp($('empSel').value||db.activeEmp);$('eNom').value=e.name;$('eDir').value=e.addr;$('eTel').value=e.phone;$('eEmpl').value=e.employee;$('eGer').value=e.manager;$('eCam').value=e.truck;$('eRate').value=e.rate;$('eType').value=e.rateType||'hora';$('eRateLab').innerHTML='Tarifa por '+((e.rateType==='dia')?'día':'hora')+'<span class="sub">$ (para semanas nuevas)</span>';$('eD').checked=!!e.dailyOn;$('eW').checked=!!e.weeklyOn}
@@ -415,6 +419,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
      +'<table><tr><th>Day</th><th>Time In</th><th>Time Out</th><th>Job / Location</th><th>Job Description</th><th>Lunch</th><th>Total Hrs</th><th>Regular Hrs</th><th>O/T Hrs</th><th>Miles</th></tr>'+rows
      +'<tr><td colspan="6" style="text-align:right"><b>Total Hrs:</b></td><td><b>'+n2(T.tot)+'</b></td><td><b>'+n2(T.reg)+'</b></td><td><b>'+n2(T.ot)+'</b></td><td><b>'+n2(T.mi)+'</b></td></tr></table>'
      +(T.porDia?'<div style="margin-top:8px"><b>Rate/Day:</b> '+fmtMoney(T.rate)+' &nbsp; <b>Days worked:</b> '+T.dias+'</div>':'<div style="margin-top:8px"><b>Rate/Hr:</b> '+fmtMoney(T.rate)+' &nbsp; <b>O/T Rate:</b> '+fmtMoney(T.otRate)+'</div><div><b>Regular Pay:</b> '+fmtMoney(T.payReg)+' &nbsp; <b>O/T Pay:</b> '+fmtMoney(T.payOt)+'</div>')+'<div style="font-size:15px;margin-top:4px"><b>Grand Total Pay: '+fmtMoney(T.pay)+'</b></div>'
+     +(T.abono?'<div style="margin-top:4px"><b>Payment received:</b> '+fmtMoney(T.paid)+' &nbsp; <b>Balance due:</b> '+fmtMoney(T.due)+'</div>':'')
      +(w.notes?'<div style="margin-top:6px"><b>Notes:</b> '+esc(w.notes)+'</div>':'')
      +'<div class="sg"><div>Employee Signature</div><div>Date</div></div><div class="sg"><div>Manager Signature</div><div>Date</div></div>';
     window.print()};
