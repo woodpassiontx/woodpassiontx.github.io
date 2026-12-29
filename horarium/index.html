@@ -123,6 +123,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
       <div class="row"><span class="lab">Pago recibido<span class="sub">$ lo que te dieron, sin marcar días</span></span><input type="text" id="abono" inputmode="decimal" placeholder="0.00"></div>
       <div class="row"><span class="lab">Ya pagado</span><b id="pPag">$0.00</b></div>
       <div class="row"><span class="lab">Falta por cobrar</span><b id="pDue" style="color:var(--gold)">$0.00</b></div>
+      <div class="row" id="antRow" style="display:none"><span class="lab">Saldo anterior<span class="sub">lo que te quedaron debiendo de semanas pasadas</span></span><b id="pAnt" style="color:var(--gold)">$0.00</b></div>
+      <div class="row" id="debRow" style="display:none"><span class="lab" style="font-size:16px">TOTAL QUE TE DEBEN</span><b id="pDeb" style="font-size:20px;color:var(--gold)">$0.00</b></div>
       <textarea id="notas" rows="2" placeholder="Notas de la semana (opcional)" style="margin-top:8px"></textarea>
       <div id="avisoSem" class="err"></div>
       <button class="btn" id="imprimir" type="button">Imprimir / guardar PDF para entregar</button>
@@ -310,6 +312,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     $('dias').innerHTML=h}
   function norm24(v){v=String(v||'').trim();if(!v)return '';var m=v.match(/^(\d{1,2})[:.]?(\d{2})$/)||v.match(/^(\d{1,2})$/);if(!m)return null;var h=+m[1],mi=m[2]?+m[2]:0;if(h>23||mi>59)return null;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
   function n2(n){return (Math.round(n*100)/100).toString()}
+  function saldoPrevio(w){var s=0;Object.keys(db.weeks).forEach(function(k){var x=db.weeks[k];if(!x||x===w||x._nuevo||x.emp!==w.emp||!(x.start<w.start)||!semanaConDatos(x))return;try{var t=calcWeek(x).tot;s+=t.pay-t.paid}catch(e){}});return r2(s)}
   function recalc(){
     var w=semana(),aviso2='';
     try{var r=calcWeek(w);
@@ -318,7 +321,8 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
         c.querySelector('.lonche').textContent=''}
       var T=r.tot;$('tTot').textContent=n2(T.tot);$('tReg').textContent=n2(T.reg);$('tOt').textContent=n2(T.ot);$('tMi').textContent=n2(T.mi);
       $('pReg').textContent=fmtMoney(T.payReg);$('pOt').textContent=fmtMoney(T.payOt);$('pTot').textContent=fmtMoney(T.pay);$('pPag').textContent=fmtMoney(T.paid);$('pDue').textContent=fmtMoney(T.due);
-      if(T.sobra>0)aviso2='Lo pagado pasa del total por '+fmtMoney(T.sobra)+'. Revisa que no hayas marcado días y además puesto el mismo dinero como pago parcial.';
+      var ant=saldoPrevio(w),deb=r2(Math.max(0,ant+T.pay-T.paid));$('antRow').style.display=$('debRow').style.display=ant>0?'':'none';$('pAnt').textContent=fmtMoney(Math.max(0,ant));$('pDeb').textContent=fmtMoney(deb);
+      if(T.sobra>Math.max(0,ant))aviso2='Lo pagado pasa del total por '+fmtMoney(T.sobra)+'. Revisa que no hayas marcado días y además puesto el mismo dinero como pago parcial.';
       if(!T.rate&&T.tot>0)aviso2='Falta la tarifa para calcular el pago.'
     }catch(e){aviso2='Esta semana tuvo un error de cálculo ('+e.message+'). Tus datos siguen guardados; las demás semanas no se afectan.'}
     $('avisoSem').textContent=aviso2;return aviso2}
@@ -420,6 +424,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
      +'<tr><td colspan="6" style="text-align:right"><b>Total Hrs:</b></td><td><b>'+n2(T.tot)+'</b></td><td><b>'+n2(T.reg)+'</b></td><td><b>'+n2(T.ot)+'</b></td><td><b>'+n2(T.mi)+'</b></td></tr></table>'
      +(T.porDia?'<div style="margin-top:8px"><b>Rate/Day:</b> '+fmtMoney(T.rate)+' &nbsp; <b>Days worked:</b> '+T.dias+'</div>':'<div style="margin-top:8px"><b>Rate/Hr:</b> '+fmtMoney(T.rate)+' &nbsp; <b>O/T Rate:</b> '+fmtMoney(T.otRate)+'</div><div><b>Regular Pay:</b> '+fmtMoney(T.payReg)+' &nbsp; <b>O/T Pay:</b> '+fmtMoney(T.payOt)+'</div>')+'<div style="font-size:15px;margin-top:4px"><b>Grand Total Pay: '+fmtMoney(T.pay)+'</b></div>'
      +(T.abono?'<div style="margin-top:4px"><b>Payment received:</b> '+fmtMoney(T.paid)+' &nbsp; <b>Balance due:</b> '+fmtMoney(T.due)+'</div>':'')
+     +(saldoPrevio(w)>0?'<div style="margin-top:4px"><b>Previous balance:</b> '+fmtMoney(saldoPrevio(w))+' &nbsp; <b>Total due:</b> '+fmtMoney(Math.max(0,saldoPrevio(w)+T.pay-T.paid))+'</div>':'')
      +(w.notes?'<div style="margin-top:6px"><b>Notes:</b> '+esc(w.notes)+'</div>':'')
      +'<div class="sg"><div>Employee Signature</div><div>Date</div></div><div class="sg"><div>Manager Signature</div><div>Date</div></div>';
     window.print()};
