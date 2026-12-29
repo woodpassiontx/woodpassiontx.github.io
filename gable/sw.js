@@ -1,7 +1,7 @@
 /* FASTIGIUM (el frontón, el gable) */
 /* ARCUS (el arco) */
-var CACHE = 'gable-v1';
-var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './logo.jpg'];
+var CACHE = 'gable-v2';
+var FILES = ['./', './index.html', '../puente.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './logo.jpg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });

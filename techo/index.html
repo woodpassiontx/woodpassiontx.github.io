@@ -121,7 +121,7 @@
   <div class="bar"><span>1. Medidas del techo</span><span style="font-size:11px">Ej: 3' = 36&quot;</span></div>
   <div class="card">
     <div class="row"><div class="lab">Tipo de techo<span class="sub">Con hips (4 aguas) o gable (2 aguas)</span></div>
-      <select id="tipo" style="width:150px;margin-top:0"><option value="hip" selected>Con hips</option><option value="gable">Gable</option></select></div>
+      <select id="tipo" style="width:150px;margin-top:0"><option value="gable" selected>Gable</option><option value="hip">Con hips</option></select></div>
     <div class="row"><div class="lab">A · Span<span class="sub">Ancho, de pared a pared</span></div><input type="text" id="iA" value="24'" inputmode="text"></div>
     <div class="row"><div class="lab">Ancho de la pared<span class="sub">Solera: 2x4 = 3 1/2 · 2x6 = 5 1/2 (Nuevo México) · u otra</span></div>
       <select id="plate" style="width:150px;margin-top:0"><option value="3.5" selected>2x4 · 3 1/2"</option><option value="5.5">2x6 · 5 1/2"</option><option value="otro">Otra medida…</option></select></div>
@@ -305,7 +305,7 @@ function calc() {
 }
 var KEY="techo.datos.v1",IDS=["tipo","iA","plate","plateOtro","p1","p2","ov","rt","oc","aj","amarres","tam","tamhip","hap","hiphap"];
 function guardar(){try{var o={};IDS.forEach(function(id){o[id]=$(id).value;});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-function restaurar(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o)return;IDS.forEach(function(id){if(o[id]!==undefined&&o[id]!==null){var el=$(id);if(el.tagName==="SELECT"){var ok=Array.prototype.some.call(el.options,function(x){return x.value===String(o[id]);});if(!ok)return;}el.value=o[id];}});}catch(e){}}
+function restaurar(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(!o)return;IDS.forEach(function(id){if(id!=="tipo"&&o[id]!==undefined&&o[id]!==null){var el=$(id);if(el.tagName==="SELECT"){var ok=Array.prototype.some.call(el.options,function(x){return x.value===String(o[id]);});if(!ok)return;}el.value=o[id];}});}catch(e){}}
 function initModule() {
   restaurar();
   ["iA", "p1", "p2", "ov", "rt", "oc", "aj", "hap", "hiphap", "plateOtro"].forEach(function (id) { $(id).addEventListener("input", function(){calc();guardar();}); });
@@ -330,5 +330,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
 </script>
+<script src="../puente.js"></script>
 </body>
 </html>
