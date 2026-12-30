@@ -88,6 +88,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
     <button class="tab" data-p="pHist" type="button">Historial</button>
     <button class="tab" data-p="pEmp" type="button">Empresas</button>
     <button class="tab" data-p="pResp" type="button">Respaldo</button>
+    <button class="tab" data-p="pAj" type="button">Ajustes</button>
   </div>
 
   <div id="pSem" class="panel on">
@@ -149,6 +150,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--green)}
       <div class="row"><label class="chk"><input type="checkbox" id="eW"> Extra después de 40 h a la semana</label></div>
       <button class="btn ghost" id="empNueva" type="button">+ Agregar otra empresa</button>
       <div class="note" style="margin-top:8px">Los cambios de tarifa no afectan semanas ya guardadas.</div>
+    </div>
+  </div>
+
+  <div id="pAj" class="panel">
+    <div class="bar"><span>Ajustes de HORARIUM</span></div>
+    <div class="card">
+      <div class="row"><span class="lab">La semana empieza en</span><select id="aIni" style="width:170px"><option value="0">Domingo</option><option value="1">Lunes</option></select></div>
+      <div class="row"><span class="lab">Semana 1 del año</span><select id="aNum" style="width:170px"><option value="us">La del 1 de enero (EE. UU.)</option><option value="iso">La del primer jueves</option></select></div>
+      <div class="note">Al cambiar el inicio de semana, tus días guardados se acomodan solos por su fecha. Antes se guarda una copia.</div>
     </div>
   </div>
 
@@ -230,10 +240,10 @@ function addDays(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
 var MODULO_LATIN='HORARIUM (el registro de horas)';
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var KEY='horarium.v1', DOW=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], DOWL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var KEY='horarium.v1', DOW=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   var db=null, aviso='';
   function nuevoId(){return 'e'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
-  function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'25.00',rateType:'hora',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(mondayOf(new Date())),weeks:{},updated:null}}
+  function vacio(){var id=nuevoId();return {v:1,employers:[{id:id,name:'',addr:'',phone:'',employee:'',manager:'',truck:'',rate:'25.00',rateType:'hora',dailyOn:false,weeklyOn:false}],activeEmp:id,cur:isoDate(inicioDe(new Date(),0)),cfg:{ws:0,num:'us'},weeks:{},updated:null}}
   function cargar(){
     var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
     if(!raw){espejoVacio=true;return vacio()}
@@ -274,6 +284,37 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     return w}
   function isoWk(d){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-((d.getDay()+6)%7));var y=t.getFullYear(),j=new Date(y,0,4);return {w:1+Math.round(((t-j)/86400000-3+((j.getDay()+6)%7))/7),y:y}}
   function lunesDeSemana(y,w){var j=new Date(y,0,4);return addDays(new Date(y,0,4-((j.getDay()+6)%7)),(w-1)*7)}
+  function inicioDe(d,ws){return addDays(d,-((d.getDay()-ws+7)%7))}
+  function numSem(ini){if(db.cfg.num==='iso')return isoWk(addDays(ini,db.cfg.ws===0?1:0));
+    var y=addDays(ini,6).getFullYear(),u=inicioDe(new Date(y,0,1),db.cfg.ws);return {w:1+Math.round((ini-u)/604800000),y:y}}
+  function inicioSem(y,n){if(db.cfg.num==='iso')return addDays(lunesDeSemana(y,n),db.cfg.ws===0?-1:0);return addDays(inicioDe(new Date(y,0,1),db.cfg.ws),(n-1)*7)}
+  function diaReal(d){return !!(d&&(d.on||d.paid||d.miles||(d.segs&&d.segs.some(function(s){return s.p||s.desc||(s.a&&s.a!=='07:30')||(s.b&&s.b!=='17:30')}))))}
+  function diaVacio(){return {segs:[{a:'07:30',b:'17:30',p:''}],lunchOn:true,lunchMin:60,on:false}}
+  function num(v){return parseFloat(String(v||'').replace(/[$,\s]/g,''))||0}
+  function dinero(x){var t={};Object.keys(x.weeks).forEach(function(k){var w=x.weeks[k];if(w._nuevo)return;var r=calcWeek(JSON.parse(JSON.stringify(w))).tot,e=t[w.emp]||(t[w.emp]=[0,0]);e[0]+=r.pay;e[1]+=r.paid});return t}
+  /* mete cada dia en la semana que le toca por su FECHA. Trabaja en una copia: si el dinero no queda igual, no cambia nada y avisa con error. */
+  function acomodar(x,guardaCopia){
+    if(!x.cfg)x.cfg={ws:0,num:'us'};
+    var ws=x.cfg.ws=(x.cfg.ws===1?1:0);if(x.cfg.num!=='iso')x.cfg.num='us';
+    var cur=parseIso(x.cur||isoDate(new Date())),curNuevo=isoDate(inicioDe(addDays(cur,cur.getDay()===ws?0:3),ws));
+    var ks=Object.keys(x.weeks),malas=ks.filter(function(k){var w=x.weeks[k];return !w._nuevo&&parseIso(w.start).getDay()!==ws});
+    ks.forEach(function(k){if(x.weeks[k]._nuevo)delete x.weeks[k]});
+    if(!malas.length){x.cur=curNuevo;return false}
+    var W=JSON.parse(JSON.stringify(x.weeks)),viejas=malas.map(function(k){var w=W[k];delete W[k];return w});
+    function copia(w,s){var n=JSON.parse(JSON.stringify(w));n.start=s;n.days=[];for(var i=0;i<7;i++)n.days.push(diaVacio());return n}
+    viejas.forEach(function(w){var s=isoDate(inicioDe(addDays(parseIso(w.start),3),ws)),k=w.emp+'|'+s,n=W[k];
+      if(!n){W[k]=copia(w,s);return}
+      if(w.created&&w.created===n.created&&num(w.abono)===num(n.abono))return;
+      if(num(w.abono))n.abono=String(r2(num(n.abono)+num(w.abono)));
+      if(w.notes&&w.notes!==n.notes)n.notes=n.notes?n.notes+' / '+w.notes:w.notes});
+    viejas.forEach(function(w){for(var i=0;i<7;i++){var d=w.days&&w.days[i];if(!d)continue;d=normDay(d);if(!diaReal(d))continue;
+      var f=addDays(parseIso(w.start),i),s=isoDate(inicioDe(f,ws)),k=w.emp+'|'+s,n=W[k];
+      if(!n){n=W[k]=copia(w,s);n.abono='';n.notes=''}
+      var j=(f.getDay()-ws+7)%7;if(!diaReal(n.days[j]))n.days[j]=d}});
+    var antes=dinero(x),despues=dinero({weeks:W}),e;
+    for(e in antes){if(!despues[e]||Math.abs(antes[e][0]-despues[e][0])>0.05||Math.abs(antes[e][1]-despues[e][1])>0.05)throw new Error('el dinero no queda igual')}
+    if(guardaCopia)localStorage.setItem('horarium.antes.'+Date.now(),JSON.stringify(x));
+    x.weeks=W;x.cur=curNuevo;return true}
   function fechaCorta(d){return d.getDate()+' '+MES[d.getMonth()]}
   function pintarSelectores(){
     var h='';db.employers.forEach(function(e){h+='<option value="'+e.id+'">'+esc(e.name||'(empresa sin nombre)')+'</option>'});
@@ -301,7 +342,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function pintarDias(){
     var w=semana(),ini=parseIso(db.cur),h='',hoy=isoDate(new Date());
     for(var i=0;i<7;i++){var f=addDays(ini,i),d=normDay(w.days[i]||(w.days[i]={}));
-      h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+(d.on?'':' off')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[i]+', '+f.getDate()+' '+MES[f.getMonth()].charAt(0).toUpperCase()+MES[f.getMonth()].slice(1)+' '+f.getFullYear()+'</b><small class="lonche"></small></div>'
+      h+='<div class="day'+(isoDate(f)===hoy?' hoy':'')+(d.on?'':' off')+'" data-i="'+i+'"><div class="dh"><b>'+DOW[f.getDay()]+', '+f.getDate()+' '+MES[f.getMonth()].charAt(0).toUpperCase()+MES[f.getMonth()].slice(1)+' '+f.getFullYear()+'</b><small class="lonche"></small></div>'
        +'<label class="offtog"><input type="checkbox" data-on="'+i+'"'+(d.on?' checked':'')+'> '+(d.on?'S&iacute; se trabaj&oacute;':'NO SE TRABAJ&Oacute;')+'</label>'
        +'<label class="offtog" style="'+(d.paid?'color:var(--green);font-weight:700':'')+'"><input type="checkbox" data-paid="'+i+'"'+(d.paid?' checked':'')+'> '+(d.paid?'&#10003; D&iacute;a pagado':'&iquest;Ya te pagaron este d&iacute;a?')+'</label>'
        +segHtml(d,i)
@@ -329,15 +370,15 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
   function etiquetas(){var w=semana(),d=(w.rateType==='dia');$('rtype').value=d?'dia':'hora';$('rateLab').innerHTML='Tarifa por '+(d?'día':'hora')+'<span class="sub">$</span>';$('multRow').style.display=d?'none':'';$('otRow').style.display=d?'none':'';$('pReg').previousElementSibling.textContent=d?'Pago (días trabajados × tarifa)':'Pago normal'}
   function pintarCampos(){
     var w=semana(),ini=parseIso(db.cur),fin=addDays(ini,6);
-    $('semNum').value=isoWk(ini).w;$('rango').textContent='Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear();
+    $('semNum').value=numSem(ini).w;$('rango').textContent='Sem '+numSem(ini).w+' de '+numSem(ini).y+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear();
     $('dOn').checked=!!w.dailyOn;$('dH').value=w.dailyHrs;$('wOn').checked=!!w.weeklyOn;$('wH').value=w.weeklyHrs;
     $('rate').value=w.rate;$('abono').value=w.abono||'';etiquetas();$('mult').value=w.otMult;$('notas').value=w.notes||'';pintarDias();recalc()}
   function tocar(){var w=semana();delete w._nuevo;guardar(false)}
   function irA(iso){db.cur=iso;pintarCampos();guardar(false)}
-  $('semNum').addEventListener('change',function(){var n=parseInt($('semNum').value,10);if(!(n>=1&&n<=53)){$('semNum').value=isoWk(parseIso(db.cur)).w;return}irA(isoDate(lunesDeSemana(isoWk(parseIso(db.cur)).y,n)))});
+  $('semNum').addEventListener('change',function(){var n=parseInt($('semNum').value,10);if(!(n>=1&&n<=53)){$('semNum').value=numSem(parseIso(db.cur)).w;return}irA(isoDate(inicioSem(numSem(parseIso(db.cur)).y,n)))});
   $('prev').onclick=function(){irA(isoDate(addDays(parseIso(db.cur),-7)))};
   $('next').onclick=function(){irA(isoDate(addDays(parseIso(db.cur),7)))};
-  $('hoy').onclick=function(){irA(isoDate(mondayOf(new Date())))};
+  $('hoy').onclick=function(){irA(isoDate(inicioDe(new Date(),db.cfg.ws)))};
   $('selEmp').onchange=function(){db.activeEmp=$('selEmp').value;$('empSel').value=db.activeEmp;pintarCampos();guardar(false)};
   var futCb=null;
   function futuro(i,hhmm){var m=mins(hhmm);if(m===null)return false;var f=addDays(parseIso(db.cur),i);f.setHours(Math.floor(m/60),m%60,0,0);return f.getTime()>Date.now()}
@@ -382,6 +423,9 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
       if(hayFuturo(i,c)){avisoFuturo(finC,function(){var a=JSON.parse(cAntes);c.on=a[0];c.segs=a[1];c.lunchOn=a[2];c.lunchMin=a[3];pintarDias();recalc()})}else finC()}});
   function ligar(id,campo,tipo){$(id).addEventListener('input',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()});$(id).addEventListener('change',function(){var w=semana();w[campo]=tipo==='b'?$(id).checked:$(id).value;tocar();recalc()})}
   ligar('dOn','dailyOn','b');ligar('dH','dailyHrs');ligar('wOn','weeklyOn','b');ligar('wH','weeklyHrs');ligar('rate','rate');$('rtype').addEventListener('change',function(){var w=semana();w.rateType=$('rtype').value;tocar();etiquetas();recalc()});ligar('mult','otMult');ligar('notas','notes');ligar('abono','abono');
+  function pintarAj(){$('aIni').value=String(db.cfg.ws);$('aNum').value=db.cfg.num}
+  $('aIni').onchange=function(){var antes=db.cfg.ws;db.cfg.ws=+$('aIni').value;try{acomodar(db,true)}catch(e){db.cfg.ws=antes;pintarAj();alert('No cambié nada: '+e.message+'. Tus semanas están como estaban.');return}guardar(true);pintarCampos()};
+  $('aNum').onchange=function(){db.cfg.num=$('aNum').value;guardar(true);pintarCampos()};
   /* historial */
   function pintarHist(){
     var ks=Object.keys(db.weeks).filter(function(k){var w=db.weeks[k];return !w._nuevo&&semanaConDatos(w)}).sort().reverse();
@@ -389,7 +433,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     if(!ks.length){$('hLista').innerHTML='<div class="note">Aún no hay semanas guardadas.</div>';return}
     var h='';ks.forEach(function(k){var w=db.weeks[k],t;try{t=calcWeek(w).tot}catch(e){t=null}
       var ini=parseIso(w.start),fin=addDays(ini,6);
-      h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+isoWk(ini).w+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+(t.porDia?t.dias+' días × '+fmtMoney(t.rate)+' = ':fmtMoney(t.rate)+'/h → ')+fmtMoney(t.pay)+(t.abono?' · abono '+fmtMoney(t.abono)+' · falta '+fmtMoney(t.due):''):' · (error de cálculo, datos a salvo)')+'</span></button>'});
+      h+='<button class="hist" data-k="'+esc(k)+'"><b>Sem '+numSem(ini).w+' de '+numSem(ini).y+' · '+fechaCorta(ini)+' – '+fechaCorta(fin)+' '+fin.getFullYear()+'</b><span>'+esc(emp(w.emp).name||'(empresa sin nombre)')+(t?' · '+n2(t.tot)+' h ('+n2(t.ot)+' extra) · '+(t.porDia?t.dias+' días × '+fmtMoney(t.rate)+' = ':fmtMoney(t.rate)+'/h → ')+fmtMoney(t.pay)+(t.abono?' · abono '+fmtMoney(t.abono)+' · falta '+fmtMoney(t.due):''):' · (error de cálculo, datos a salvo)')+'</span></button>'});
     $('hLista').innerHTML=h}
   function semanaConDatos(w){return (w.days||[]).some(function(d){return d&&(d.on||d.a||d.b||d.c||d.d||d.job||d.miles||(d.segs&&d.segs.some(function(s){return s.desc||s.a||s.b||s.p})))})||!!w.notes||!!w.abono}
   $('hLista').addEventListener('click',function(e){var b=e.target.closest('.hist');if(!b)return;var w=db.weeks[b.dataset.k];if(!w)return;db.activeEmp=w.emp;db.cur=w.start;pintarSelectores();pintarCampos();guardar(false);ir('pSem')});
@@ -408,6 +452,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
     $('respMsg').textContent='Copia creada. Guárdala en Archivos o iCloud.'};
   $('fRest').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.employers||!d.weeks)throw new Error('no es un respaldo de HORARIUM');
+      d.cfg={ws:db.cfg.ws,num:db.cfg.num};d.cur=db.cur;acomodar(d,false);
       var n=0;Object.keys(d.weeks).forEach(function(k){var a=d.weeks[k],b=db.weeks[k];if(!b||b._nuevo||(a.created&&b.created&&a.created>b.created)||!semanaConDatos(b)){db.weeks[k]=a;n++}});
       d.employers.forEach(function(x){if(!db.employers.some(function(y){return y.id===x.id}))db.employers.push(x)});
       guardar(true);pintarSelectores();pintarCampos();pintarEmp();infoResp();$('respMsg').textContent='Restauradas '+n+' semanas (no se borró nada de lo que ya tenías).'}catch(x){$('respMsg').innerHTML='<span class="err">No pude leer ese archivo: '+esc(x.message)+'</span>'}};r.readAsText(f)};
@@ -417,7 +462,7 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
     function t12(t){var m=mins(t);if(m===null)return '';var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
     var rows='';for(var i=0;i<7;i++){var d=normDay(w.days[i]||{}),x=r.days[i],f=addDays(ini,i),k=d.segs.length,lun=(d.lunchOn&&x.lunch>0)?Math.round(x.lunch*60)+' min':'No';
       if(!d.on){continue;}
-      d.segs.forEach(function(s,j){rows+='<tr>'+(j===0?'<td class="l" rowspan="'+k+'">'+DOWL[i]+' '+(f.getMonth()+1)+'/'+f.getDate()+'</td>':'')+'<td>'+t12(s.a)+'</td><td>'+t12(s.b)+'</td><td class="l">'+esc(s.p)+'</td><td class="l">'+esc(s.desc||'')+'</td>'+(j===0?'<td rowspan="'+k+'">'+(x.g||x.lunch?lun:'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.g):'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.reg):'')+'</td><td rowspan="'+k+'">'+(x.ot?n2(x.ot):'')+'</td><td rowspan="'+k+'">'+esc(d.miles)+'</td>':'')+'</tr>'})}
+      d.segs.forEach(function(s,j){rows+='<tr>'+(j===0?'<td class="l" rowspan="'+k+'">'+DOWL[f.getDay()]+' '+(f.getMonth()+1)+'/'+f.getDate()+'</td>':'')+'<td>'+t12(s.a)+'</td><td>'+t12(s.b)+'</td><td class="l">'+esc(s.p)+'</td><td class="l">'+esc(s.desc||'')+'</td>'+(j===0?'<td rowspan="'+k+'">'+(x.g||x.lunch?lun:'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.g):'')+'</td><td rowspan="'+k+'">'+(x.g?n2(x.reg):'')+'</td><td rowspan="'+k+'">'+(x.ot?n2(x.ot):'')+'</td><td rowspan="'+k+'">'+esc(d.miles)+'</td>':'')+'</tr>'})}
     $('sheet').innerHTML='<h2>'+esc(e.name)+'</h2><div>'+esc(e.addr)+' '+esc(e.phone)+'</div><div style="margin-top:8px"><b>Employee Name:</b> '+esc(e.employee)+' &nbsp; <b>Manager:</b> '+esc(e.manager)+' &nbsp; <b>Truck#:</b> '+esc(e.truck)+'</div>'
      +'<div><b>From:</b> '+(ini.getMonth()+1)+'/'+ini.getDate()+'/'+ini.getFullYear()+' <b>to</b> '+(fin.getMonth()+1)+'/'+fin.getDate()+'/'+fin.getFullYear()+'</div>'
      +'<table><tr><th>Day</th><th>Time In</th><th>Time Out</th><th>Job / Location</th><th>Job Description</th><th>Lunch</th><th>Total Hrs</th><th>Regular Hrs</th><th>O/T Hrs</th><th>Miles</th></tr>'+rows
@@ -428,11 +473,12 @@ var MODULO_LATIN='HORARIUM (el registro de horas)';
      +(w.notes?'<div style="margin-top:6px"><b>Notes:</b> '+esc(w.notes)+'</div>':'')
      +'<div class="sg"><div>Employee Signature</div><div>Date</div></div><div class="sg"><div>Manager Signature</div><div>Date</div></div>';
     window.print()};
-  function ir(id){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.dataset.p===id)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});if(id==='pSem')pintarCampos();if(id==='pHist')pintarHist();if(id==='pEmp')pintarEmp();if(id==='pResp')infoResp();window.scrollTo(0,0)}
+  function ir(id){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.dataset.p===id)});document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});if(id==='pSem')pintarCampos();if(id==='pHist')pintarHist();if(id==='pEmp')pintarEmp();if(id==='pResp')infoResp();if(id==='pAj')pintarAj();window.scrollTo(0,0)}
   document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){ir(b.dataset.p)})});
   db=cargar();if(aviso)alert(aviso);try{if(sessionStorage.getItem('horarium.espejo')){sessionStorage.removeItem('horarium.espejo');alert('Tus horas no estaban en esta pantalla y se recuperaron de la copia automática interna.')}}catch(e){}if(espejoVacio)recuperarEspejo();else espejar();
   /* si el navegador lo permite, pide que el almacenamiento no se borre solo */
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  try{if(acomodar(db,true)&&tieneDatos(db))guardar(true)}catch(e){db.cfg={ws:1,num:'us'};var c=parseIso(db.cur);db.cur=isoDate(inicioDe(addDays(c,c.getDay()===1?0:3),1));alert('No cambié el inicio de semana: '+e.message+'. Tus semanas están como estaban; avísale a Claude.')}
   pintarSelectores();pintarCampos();
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
   window.__hdb=function(){return db};
